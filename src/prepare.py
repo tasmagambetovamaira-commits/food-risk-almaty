@@ -2,7 +2,8 @@
 
 Что делает:
   1. Читает 12 рядов ИПЦ из «Талдау» (продукты + 11 товаров), берёт строки
-     «Республика Казахстан» и «г. Алматы», переводит индексы в проценты роста.
+     «Республика Казахстан» и «г. Алматы» (для продуктов — ещё г. Астана и г. Шымкент, D7),
+     проверяет, что соотнесение периодов — «к предыдущему периоду», переводит индексы в проценты роста.
   2. Читает индекс FAO (номинальный, месячный): общий + 5 подиндексов.
   3. Читает дневные курсы USD и RUB, оставляет только рабочие дни (пн–пт)
      и считает средний курс за месяц.
@@ -41,6 +42,9 @@ TALDAU = {
     "oil": "sunflower_oil",
 }
 REGIONS = {"РЕСПУБЛИКА КАЗАХСТАН": "rk", "Г.АЛМАТЫ": "almaty"}
+# D7: для ряда «продукты» дополнительно — Астана и Шымкент (Шымкент — отдельный регион с июня 2018)
+EXTRA_REGIONS = {"food": {"Г.АСТАНА": "astana", "Г.ШЫМКЕНТ": "shymkent"}}
+COMPARISON = "Соотнесение периодов:отчетный период к предыдущему периоду"
 
 MONTHS_RU = {
     "Январь": 1, "Февраль": 2, "Март": 3, "Апрель": 4, "Май": 5, "Июнь": 6,
@@ -68,18 +72,25 @@ def read_taldau(name, file_part):
     path = RAW / f"taldau_cpi_{file_part}_monthly_{DATE_TAG}.xls"
     raw = pd.read_excel(path, header=None, engine="calamine")
 
+    # Обязательная проверка фильтра: только «к предыдущему периоду» (наша известная ошибка — «к декабрю»)
+    meta = " ".join(str(v) for v in raw.iloc[:12, 0] if isinstance(v, str))
+    if COMPARISON not in meta:
+        raise ValueError(f"{path.name}: соотнесение периодов не «к предыдущему периоду»: "
+                         f"{meta[meta.find('Соотнесение'):][:80]!r}")
+
     # Строка с заголовками: первая ячейка «Регион», дальше месяцы
     header_row = raw.index[raw.iloc[:, 0].astype(
         str).str.strip() == "Регион"][0]
     months = [parse_month(m) for m in raw.iloc[header_row, 1:].dropna()]
 
     result = pd.DataFrame(index=pd.DatetimeIndex(months, name="month"))
+    regions = {**REGIONS, **EXTRA_REGIONS.get(name, {})}
     for i in range(header_row + 1, len(raw)):
         region = str(raw.iloc[i, 0]).strip()
-        if region in REGIONS:
+        if region in regions:
             values = [to_number(v) for v in raw.iloc[i, 1:len(months) + 1]]
             # Индекс к предыдущему месяцу (101,2) -> рост за месяц в % (1,2)
-            result[f"{name}_{REGIONS[region]}"] = np.array(values) - 100
+            result[f"{name}_{regions[region]}"] = np.array(values) - 100
     return result
 
 
@@ -137,6 +148,10 @@ def main():
         "2011-01-01"), "ИПЦ должен начинаться с января 2011"
     assert df["food_almaty"].notna().all(
     ), "в целевом ряду (продукты, Алматы) есть пропуски"
+    assert df["food_astana"].notna().all(), "пропуски в ряду продукты, Астана"
+    shym = df["food_shymkent"]
+    assert shym.first_valid_index() == pd.Timestamp("2018-06-01"), "ряд Шымкента должен начинаться с июня 2018"
+    assert shym.loc["2018-06-01":].notna().all(), "пропуски в ряду продукты, Шымкент после июня 2018"
     assert df[["fao_food", "usd_kzt", "rub_kzt"]
               ].notna().all().all(), "пропуски в FAO или курсах"
     assert df["usd_kzt"].between(100, 1000).all(
@@ -149,7 +164,7 @@ def main():
     print(f"Готово: {out_path}")
     print(
         f"Месяцев: {len(df)} ({df.index.min():%Y-%m} – {df.index.max():%Y-%m}), столбцов: {df.shape[1]}")
-    print(df[["food_almaty", "food_rk", "fao_food", "usd_kzt", "rub_kzt"]].tail(3))
+    print(df[["food_almaty", "food_astana", "food_shymkent", "food_rk", "fao_food", "usd_kzt"]].tail(3))
 
 
 if __name__ == "__main__":
