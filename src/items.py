@@ -55,7 +55,8 @@ MIN_PAST_SEASONS = 3
 
 
 def item_columns(df):
-    cols = [c[:-len("_almaty")] for c in df.columns if c.endswith("_almaty") and c != "food_almaty"]
+    # cpi_all_almaty — общий ИПЦ (шаг 4, дефлятор для IFPA), не товар
+    cols = [c[:-len("_almaty")] for c in df.columns if c.endswith("_almaty") and c not in ("food_almaty", "cpi_all_almaty")]
     missing = set(cols) - set(ITEMS_RU)
     if missing:
         sys.exit(f"нет русского названия для {missing} — добавьте в ITEMS_RU")

@@ -90,6 +90,46 @@ def ifpa_sections():
     return {"ifpa_latest": latest, "ifpa_signal": signal}
 
 
+def prices_calculator_sections():
+    """Шаг 7: цены в тенге и входные данные калькулятора (пересчёт — в браузере, calcVeg в site/app.js)."""
+    pf, cf, inf = OUTD / "prices_tenge.csv", OUTD / "prices_vs_cpi.csv", OUTD / "calculator_inputs.csv"
+    if not all(f.exists() for f in (pf, cf, inf)):
+        print("нет outputs/prices_tenge.csv / calculator_inputs.csv — разделы prices_tenge, calculator пропущены")
+        return {}
+    pr, cmp_ = pd.read_csv(pf), pd.read_csv(cf).set_index("item")
+    prices = []
+    for item, g in pr.groupby("item", sort=False):
+        g = g.sort_values("month")
+        prices.append({"item": item, "item_ru": g.item_ru.iloc[0], "retail_item": g.retail_item.iloc[0],
+                       "unit": g.unit.iloc[0], "price_month": g.price_month.iloc[0], "price_now": r_(g.price_now.iloc[0], 0),
+                       "path": [{"month": x.month, "point": r_(x.price_point, 1), "lo80": r_(x.price_lo80, 1),
+                                 "hi80": r_(x.price_hi80, 1)} for x in g.itertuples()],
+                       "n_errors": int(g.n_errors.iloc[0]), "note": g.interval_note.iloc[0] if isinstance(g.interval_note.iloc[0], str) else "",
+                       "retail_vs_cpi_corr": r_(cmp_.loc[item, "corr"], 2),
+                       "retail_vs_cpi_mean_abs_diff_pp": r_(cmp_.loc[item, "mean_abs_diff_pp"], 2)})
+    inp = pd.read_csv(inf)
+    veg = [{"item": x.item, "item_ru": x.item_ru, "population": int(x.population), "kg_per_year": float(x.kg_per_year),
+            "kg_status": x.kg_status, "loss_default": float(x.loss_default), "loss_status": x.loss_status,
+            "loss_source": x.loss_source,
+            "price_now": float(x.price_now), "price_month": x.price_month,
+            "growth_to_april_pct": float(x.growth_to_april_pct),
+            "errors_pct": [float(e) for e in x.errors_pct.split(";")], "n_errors": int(x.n_errors)} for x in inp.itertuples()]
+    x0 = inp.iloc[0]
+    calc = {"veg": veg,
+            "defaults": {"share": float(x0.share_default), "discount": float(x0.discount_default),
+                         "storage_kzt_kg_month": float(x0.storage_default), "storage_months": int(x0.storage_months),
+                         "coef": float(x0.coef), "loss_slider_max": 0.30},
+            "sources": {"share": x0.share_source, "discount": x0.discount_note, "storage": x0.storage_status,
+                        "storage_months": x0.storage_months_status, "coef": x0.coef_status,
+                        "population": f"{x0.population_source}, на {x0.population_date}"},
+            "note": "Условно: распределение экономии — по 12 прошлым ошибкам прогноза (меньше 24). "
+                    "Не учитывает логистику, стоимость денег и влияние закупки на цену.",
+            "vs_step5": "Шаг 5 сравнивает рост январь–апрель с порогом 4,88% — бывает ли весна дороже обычного. "
+                        "Калькулятор сравнивает цену в конце апреля с ценой октября: сезонный рост за это время есть почти "
+                        "всегда, поэтому окупаемость закупки решает стоимость хранения."}
+    return {"prices_tenge": prices, "calculator": calc}
+
+
 # Решение команды (29.11.2026, D19): пометка «низкая уверенность» — капуста, из-за широкого 80%-интервала наукаста
 LOW_CONFIDENCE = {"cabbage": "широкий 80%-интервал"}
 
@@ -267,6 +307,7 @@ def main():
     #    Ключ "item_forecasts", а не "items": "items" уже занят медианами товаров для графика сайта.
     art["item_forecasts"] = item_forecasts()
     art.update(ifpa_sections())
+    art.update(prices_calculator_sections())
     nc = nowcast_section()
     if nc:
         art["nowcast"] = nc

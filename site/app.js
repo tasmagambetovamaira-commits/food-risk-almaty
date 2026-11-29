@@ -165,3 +165,79 @@ function countUp(elm, to, d = 2, ms = 1400) {
     if (k < 1) requestAnimationFrame(tick);
   })(t0);
 }
+
+/* ---------- Калькулятор закупки (шаг 7). Та же формула, что src/calculator.py (проверка: tests/check_calculator.py) */
+function quantile(arr, q) {                       // как numpy.quantile (линейная интерполяция)
+  const s = [...arr].sort((a, b) => a - b), pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+  return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+}
+function calcVeg(v, p) {
+  const loss = p.loss[v.item];
+  const volT = v.population * v.kg_per_year / 12 * 3 * p.share * p.coef / 1000;
+  const buy = v.price_now * (1 - p.discount);
+  const spring = v.errors_pct.map(e => v.price_now * (1 + (v.growth_to_april_pct + e) / 100));
+  const save = spring.map(sp => volT * 1000 * ((1 - loss) * sp - buy - p.storage_kzt_kg_month * p.storage_months) / 1e6);
+  return { volume_t: volT, sold_t: volT * (1 - loss), loss: loss, purchase_mln: volT * 1000 * buy / 1e6,
+           s_star: ((1 - loss) * quantile(spring, 0.5) - buy) / p.storage_months,
+           s_star10: ((1 - loss) * quantile(spring, 0.1) - buy) / p.storage_months,
+           saving_median_mln: quantile(save, 0.5), saving_p10_mln: quantile(save, 0.1), saving_p90_mln: quantile(save, 0.9),
+           k_loss: save.filter(x => x < 0).length, n_errors: save.length };
+}
+function defaultCalcParams(C) {
+  const p = { ...C.defaults, loss: {} };
+  C.veg.forEach(v => { p.loss[v.item] = v.loss_default; });
+  return p;
+}
+function initCalculator(A) {
+  const C = A.calculator, box = $("calcBox");
+  if (!C || !box) return;
+  const p = defaultCalcParams(C);
+  const pc = x => Math.round(x * 100) + "%";
+  const sl = (id, label, min, max, step, val, fmt, note) =>
+    `<label class="calc-row"><span>${label}: <b id="${id}V">${fmt(val)}</b></span>` +
+    `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><small class="muted">${note}</small></label>`;
+  box.innerHTML =
+    `<div id="calcHead"></div>` +
+    `<p class="muted">${C.vs_step5}</p>` +
+    sl("cStor", "Хранение, ₸ за кг в месяц", 0, 30, 1, p.storage_kzt_kg_month, x => x + " ₸", "не установлено — по умолчанию 0; любое другое значение — условный сценарий") +
+    sl("cShare", "Доля трёхмесячной потребности", 0.1, 0.5, 0.05, p.share, pc, C.sources.share) +
+    sl("cDisc", "Скидка при закупке", 0, 0.3, 0.01, p.discount, pc, C.sources.discount) +
+    C.veg.map(v => sl("cLoss_" + v.item, `Потери при хранении — ${v.item_ru.toLowerCase()} (${v.loss_status})`, 0, C.defaults.loss_slider_max, 0.01,
+      v.loss_default, pc, `по умолчанию ${pc(v.loss_default)}: ${v.loss_source}. Предел ползунка ${pc(C.defaults.loss_slider_max)} — не источник. От потерь зависит S*.`)).join("") +
+    `<div class="table-wrap"><table id="calcT"><thead><tr><th>Овощ</th><th>Объём, т</th><th>Закупка, млн ₸</th><th>Потери</th>` +
+    `<th>Экономия, млн ₸ (медиана)</th><th>В 8 случаях из 10</th><th>Убыток — в скольких прошлых сезонах</th></tr></thead><tbody></tbody></table></div>` +
+    `<p class="muted">${C.note} Хранение ${p.storage_months} мес. (октябрь → конец апреля) — допущение. ` +
+    `Коэффициент к объёму — ${num(p.coef, 2)} (${C.sources.coef}).</p>`;
+  const render = () => {
+    const rs = C.veg.map(v => [v, calcVeg(v, p)]);
+    $("calcHead").innerHTML = rs.map(([v, r]) => `<p class="calc-head"><b>${v.item_ru}:</b> ` +
+      (r.s_star < 0 ? "в обычный сезон закупка не окупается даже при бесплатном хранении."
+                    : `в обычный сезон закупка окупается, если хранение дешевле ${num(r.s_star, 1)} ₸/кг в месяц.`) +
+      (r.s_star10 < 0 ? " В худшие сезоны (1 из 10) — убыток даже при бесплатном хранении, из-за потерь при хранении."
+                      : ` Даже в худшие сезоны (1 из 10) окупается при хранении дешевле ${num(r.s_star10, 1)} ₸/кг в месяц.`) +
+      ` <span class="muted">Потери ${pc(r.loss)} — ${v.loss_status}.</span></p>`).join("");
+    document.querySelector("#calcT tbody").innerHTML = rs.map(([v, r]) =>
+      `<tr><td>${v.item_ru}</td><td>${num(r.volume_t, 0)}</td><td>${num(r.purchase_mln, 0)}</td><td>${pc(r.loss)} <small class="muted">— ${v.loss_status}</small></td>` +
+      `<td>${num(r.saving_median_mln, 0)}</td><td>${num(r.saving_p10_mln, 0)} … ${num(r.saving_p90_mln, 0)}</td>` +
+      `<td>${r.k_loss} из ${r.n_errors}</td></tr>`).join("");
+  };
+  [["cShare", v => { p.share = v; }, pc], ["cDisc", v => { p.discount = v; }, pc], ["cStor", v => { p.storage_kzt_kg_month = v; }, x => x + " ₸"],
+   ...C.veg.map(veg => ["cLoss_" + veg.item, v => { p.loss[veg.item] = v; }, pc])].forEach(([id, set, fmt]) => {
+    $(id).addEventListener("input", e => { set(+e.target.value); put(id + "V", fmt(+e.target.value)); render(); });
+  });
+  render();
+}
+function initPricesTenge(A) {
+  const box = $("pricesBox");
+  if (!A.prices_tenge || !box) return;
+  const rows = A.prices_tenge.map(x => {
+    const apr = x.path[x.path.length - 1];
+    return `<tr><td>${x.item_ru}</td><td>${num(x.price_now, 0)} ₸/${x.unit}</td><td>${num(apr.point, 0)} ₸</td>` +
+      `<td>${num(apr.lo80, 0)} … ${num(apr.hi80, 0)}</td></tr>`;
+  }).join("");
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Товар</th><th>Сейчас (${A.prices_tenge[0].price_month})</th>` +
+    `<th>Конец апреля 2027</th><th>В 8 случаях из 10 (условно)</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<p class="muted">Средние розничные цены БНС в Алматы × прогноз роста ИПЦ товара. Интервал условный: 12 прошлых прогнозов из октября. ` +
+    `Говядина и молоко: рост розничной цены плохо совпадает с ИПЦ (корреляция ${num(A.prices_tenge.find(x => x.item === "beef").retail_vs_cpi_corr, 2)} и ` +
+    `${num(A.prices_tenge.find(x => x.item === "milk").retail_vs_cpi_corr, 2)}) — прогноз в тенге для них менее надёжен.</p>`;
+}

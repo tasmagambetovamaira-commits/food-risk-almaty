@@ -197,3 +197,9 @@ pre code{background:none;padding:0}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+/* шаг 6–7: пояснения и ползунки калькулятора */
+.muted{color:var(--text-2);font-size:.92em}
+.calc-row{display:block;margin:16px 0}
+.calc-row input[type=range]{width:100%;accent-color:var(--carrot)}
+.calc-row small{display:block;margin-top:2px}
+.calc-head{margin:6px 0}
