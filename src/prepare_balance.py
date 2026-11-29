@@ -20,8 +20,7 @@ status: final — окончательные данные; estimate — оцен
 
 Результат: data/processed/veg_balance_annual.csv — year, season, crop, item, value_t, source, status,
 published, comment; data/processed/veg_loss_rates.csv — crop, loss_rate, processing_rate, source, status, comment;
-data/processed/per_capita_for_calc.csv — crop, kg_per_year, year, source, method, comment: по одной строке на
-овощ, единственный файл, который читает калькулятор (выбор источников — DECISIONS D08).
+итоговые файлы для калькулятора собирает src/build_calc_inputs.py (DECISIONS D08, D09).
 Запуск: python src/prepare_balance.py
 
 AI-assisted: see AI_USE entry A22; reviewed and tested by Майра, Айтуар.
@@ -39,8 +38,6 @@ import pandas as pd
 RAW = Path("data/raw/balance")
 OUT = Path("data/processed/veg_balance_annual.csv")
 RATES_OUT = Path("data/processed/veg_loss_rates.csv")
-CALC_OUT = Path("data/processed/per_capita_for_calc.csv")   # единственный файл, который читает калькулятор
-CALC_YEAR = 2025
 HARVEST = Path("data/processed/harvest_annual.csv")
 MONTHS = {m: i for i, m in enumerate(["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа",
                                       "сентября", "октября", "ноября", "декабря"], 1)}
@@ -287,7 +284,8 @@ def own_calc(rows):
         print("нет data/processed/harvest_annual.csv — упрощённый баланс не считается")
         return
     h = pd.read_csv(HARVEST)
-    h = h[(h.region == "Республика Казахстан") & h.crop.isin(["Капуста", "Морковь столовая"])]
+    # только тома В (D3); ряды Талдау 701275 (2000–2020) сюда не подмешиваем — другой источник
+    h = h[(h.region == "Республика Казахстан") & h.crop.isin(["Капуста", "Морковь столовая"]) & (h.source == "V")]
     df = pd.DataFrame(rows)
     tr = df[df.source == "trade"]
     popu = df[(df.source == "faostat") & (df.item == "population")].set_index("year").value_t
@@ -318,39 +316,6 @@ def own_calc(rows):
                 "estimate", "", "", pc_comment)
 
 
-def per_capita_for_calc(df):
-    """По одной строке на овощ (решения DECISIONS D08):
-    картофель — БНС «личное потребление» / население (не «на душу» БНС); лук — МСХ, выпуск 29.10.2026
-    (потери уже вычтены); капуста и морковь — наш упрощённый баланс."""
-    sp = lambda x: f"{x:,.0f}".replace(",", " ")      # 926 941
-
-    def pop(year):
-        m = df[(df.item == "population") & (df.year == year) & df.source.isin(["moa", "moa_secondary"])]
-        m = m.sort_values("published", ascending=False).iloc[0]
-        return m.value_t, f"население {sp(m.value_t)} — МСХ, выпуск {m.published}"
-
-    out = []
-    c = df[(df.source == "bns") & (df.crop == "potato") & (df.item == "consumption_total") & (df.year == CALC_YEAR)]
-    n, ptxt = pop(CALC_YEAR)
-    out.append(("potato", round(c.value_t.iloc[0] / n * 1000, 1), CALC_YEAR, "bns",
-                "личное потребление / население",
-                f"БНС «возможное личное потребление населением» {sp(c.value_t.iloc[0])} т; {ptxt}; "
-                "значение БНС «на душу» (103,7 кг) не используется — внутренне не согласовано; FAOSTAT 2022–2024: 46–48 кг"))
-    o = df[(df.source == "moa_secondary") & (df.published == "2026-10-29") & (df.crop == "onion")
-           & (df.item == "consumption_per_capita_kg") & (df.year == CALC_YEAR)]
-    out.append(("onion", o.value_t.iloc[0], CALC_YEAR, "moa_secondary", "таблица МСХ «потребление на душу»",
-                "выпуск МСХ 29.10.2026 (перепечатка gurk.kz; оригинал на gov.kz не найден): потери и произв. "
-                "потребление уже вычтены; старые выпуски МСХ считают потребление без вычета потерь"))
-    for crop in ("cabbage", "carrot"):
-        r = df[(df.source == "own_calc") & (df.crop == crop) & (df.item == "consumption_per_capita_kg") & (df.year == CALC_YEAR)]
-        out.append((crop, r.value_t.iloc[0], CALC_YEAR, "own_calc",
-                    "(производство D3 + импорт − экспорт − потери) / население", r.comment.iloc[0]))
-    res = pd.DataFrame(out, columns=["crop", "kg_per_year", "year", "source", "method", "comment"])
-    res.to_csv(CALC_OUT, index=False)
-    print(f"\nOK: {CALC_OUT}")
-    print(res[["crop", "kg_per_year", "year", "source", "method"]].to_string(index=False))
-
-
 def main():
     rows, notes = [], {}
     try:
@@ -373,7 +338,7 @@ def main():
     pd.DataFrame(RATES, columns=["crop", "loss_rate", "processing_rate", "source", "status", "comment"]).to_csv(RATES_OUT, index=False)
     print(f"OK: {OUT} — {len(df)} строк; по источникам {df.source.value_counts().to_dict()}")
     print(f"OK: {RATES_OUT}")
-    per_capita_for_calc(df)
+    # per_capita_for_calc.csv теперь собирает src/build_calc_inputs.py (с учётом D5 по г. Алматы)
     for (src, pub), n in sorted(notes.items(), key=lambda kv: kv[0][1]):
         print(f"  МСХ {src} {pub}: годы {n['years']}, ставки {n['rates']}")
 

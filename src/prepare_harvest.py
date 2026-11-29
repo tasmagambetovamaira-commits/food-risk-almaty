@@ -7,6 +7,9 @@ D3. Разбор валового сбора БНС (data/raw/harvest/, скач
   Б  bns_harvest_area_yield_rk_1990-2025.xlsx — лист «Валовой сбор (РК)», тыс. тонн: только сверка А по РК.
   В  bns_harvest_crops_regions_{2022,2024,2025}.xlsx — лист 7, столбец «Все категории хозяйств», центнеры → тонны:
      морковь, лук, капуста по регионам. Картофель из В сверяется с А и в CSV не дублируется.
+  Т  taldau_harvest_701275_{дата}.json — Талдау, показатель 701275, все категории хозяйств, килограммы → тонны:
+     картофель, капуста, лук репчатый, морковь столовая, овощи по РК и областям, 2000–2020 (позже в Талдау нет);
+     source = taldau_701275, строки хранятся рядом с А (ключ уникальности — year, region, crop, source).
 Единица определяется по шапке таблицы («тысяч тонн», «центнеров»), иначе — ошибка.
 
 Разрывы:
@@ -26,6 +29,7 @@ break_before, region_harmonized, merged, source.  status = final (2026 — не 
 AI-assisted: see AI_USE entry A21; reviewed and tested by Майра, Айтуар.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -44,6 +48,10 @@ POTATO, VEG = "Картофель", "Овощи (открытый и закры�
 A_SHEETS = {"картофель": POTATO, "овощей": VEG}
 V_BLOCKS = {r"моркови": "Морковь столовая", r"лука репчатого": "Лук репчатый", r"капусты": "Капуста",
             r"картофеля": POTATO}
+# «Овощи» Талдау не берём: другое определение (к ряду А 0,95–1,13 по годам) и в 2011 значения ×1000
+# (ошибка единиц в самом «Талдау») — см. data_audit, п. 2.13. В сыром файле они есть.
+TALDAU_CROPS = {"Картофель": POTATO, "Капуста": "Капуста", "Лук репчатый": "Лук репчатый",
+                "Морковь столовая": "Морковь столовая"}
 REVISION_YEAR = 2023
 SPLIT_YEAR = 2022
 GROUPS = {  # группа в границах до разделения ← области источника
@@ -129,6 +137,34 @@ def read_v(year, path):
     return rows
 
 
+def read_taldau():
+    """Талдау, показатель 701275 (ответ API, src/download_taldau.py): килограммы → тонны, годы по date_id «12ГГГГ»."""
+    files = sorted(RAW.glob("taldau_harvest_701275_*.json"))
+    if not files:
+        print("Талдау 701275: файла нет — пропускаю (python src/download_taldau.py --preset harvest_701275)")
+        return []
+    d = json.loads(files[-1].read_text(encoding="utf-8"))
+    if d["request"]["measure"] != 11:
+        raise ValueError(f"{files[-1].name}: ожидали единицу 11 (килограмм), а не {d['request']['measure']}")
+    rows = []
+    for c in d["crops"]:
+        crop = TALDAU_CROPS.get(c["crop"])
+        if not crop:
+            continue
+        for r in c["rows"]:
+            name = r["row"].strip()
+            reg = RK if name == "РЕСПУБЛИКА КАЗАХСТАН" else (
+                "г. " + name[2:].strip().title() if name.startswith("Г.") else name.replace(" ОБЛАСТЬ", "").title())
+            reg = region_name(reg)
+            if reg is None:
+                raise ValueError(f"{files[-1].name}: неизвестный регион «{name}»")
+            rows.append((int(r["date_id"][2:]), reg, crop, num(r["value"]) / 1000, "taldau_701275"))
+    yrs = sorted({r[0] for r in rows})
+    print(f"Талдау 701275 ({files[-1].name}): единица «килограмм», годы {yrs[0]}–{yrs[-1]}, "
+          f"культуры: {', '.join(sorted({r[2] for r in rows}))}")
+    return rows
+
+
 def read_b_rk():
     df = pd.read_excel(B, sheet_name="Валовой сбор (РК)", header=None, dtype=object, engine="calamine")
     unit, k = unit_factor(df, B.name)
@@ -175,6 +211,7 @@ def main():
         a = pd.DataFrame(read_a(), columns=["year", "region", "crop", "harvest_t", "source"])
         v = pd.DataFrame([r for y, p in V.items() for r in read_v(y, p)], columns=a.columns)
         b = read_b_rk()
+        tl = pd.DataFrame(read_taldau(), columns=a.columns)
     except ValueError as e:
         sys.exit(f"ОШИБКА: {e}")
     a = a.dropna(subset=["harvest_t"])
@@ -193,21 +230,37 @@ def main():
         print(f"   {r.year} {r.region}: В {r.harvest_t_v:,.0f} т, А {r.harvest_t_a:,.0f} т")
     v = v[v.crop != POTATO]          # картофель — из А, в CSV не дублируем
 
-    df = add_yoy_and_breaks(add_groups(pd.concat([a, v], ignore_index=True)))
+    # Сверка Талдау 701275 с А (картофель, овощи) и с В (лук, морковь, капуста — если годы пересекаются)
+    tl = tl.dropna(subset=["harvest_t"])
+    if len(tl):
+        ref = pd.concat([a, v]).replace({"crop": {VEG: "Овощи (Талдау 701275)"}})
+        cmp_ = tl.merge(ref, on=["year", "region", "crop"], suffixes=("_t", "_ref"))
+        cmp_["diff"] = (cmp_.harvest_t_t / cmp_.harvest_t_ref - 1) * 100
+        for crop, g in cmp_.groupby("crop"):
+            big = g[g["diff"].abs() > 5]
+            print(f"Сверка Талдау–{'/'.join(sorted(g.source_ref.unique()))} «{crop}»: {len(g)} пар "
+                  f"{g.year.min()}–{g.year.max()}, расхождений > 5%: {len(big)}")
+            for r in big.sort_values("diff", key=abs, ascending=False).head(6).itertuples():
+                print(f"   {r.year} {r.region}: Талдау {r.harvest_t_t:,.0f} т, {r.source_ref} {r.harvest_t_ref:,.0f} т ({r.diff:+.1f}%)")
+        for crop in sorted(set(tl.crop) - set(cmp_.crop)):
+            print(f"Сверка Талдау «{crop}»: общих лет с А/В нет (Талдау {tl[tl.crop == crop].year.min()}–"
+                  f"{tl[tl.crop == crop].year.max()}, В — 2022, 2024, 2025)")
+
+    df = add_yoy_and_breaks(add_groups(pd.concat([a, v, tl], ignore_index=True)))
     df["status"] = "final"
     df["harvest_t"] = df.harvest_t.round(1)
 
     # Проверки
     errs = []
-    rk = df[(df.region == RK)]
+    rk = df[(df.region == RK) & (df.source != "taldau_701275")]
     pot25 = rk[(rk.crop == POTATO) & (rk.year == 2025)].harvest_t.iloc[0]
     onion25 = rk[(rk.crop == "Лук репчатый") & (rk.year == 2025)].harvest_t.iloc[0]
     if not 2.5e6 <= pot25 <= 3.5e6:
         errs.append(f"картофель РК 2025 = {pot25:,.0f} т вне 2,5–3,5 млн т")
     if not 0.8e6 <= onion25 <= 1.2e6:
         errs.append(f"лук РК 2025 = {onion25:,.0f} т вне 0,8–1,2 млн т")
-    if df.duplicated(["year", "region", "crop"]).any():
-        errs.append("дубли (year, region, crop)")
+    if df.duplicated(["year", "region", "crop", "source"]).any():
+        errs.append("дубли (year, region, crop, source)")
     for c in (POTATO, VEG):
         miss = sorted(set(range(2010, 2026)) - set(rk[rk.crop == c].year))
         if miss:
