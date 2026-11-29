@@ -75,6 +75,21 @@ def item_forecasts():
     return out
 
 
+def ifpa_sections():
+    """Шаг 4 (отклонение D4): светофор аномалий FAO IFPA — описательный, на модель и решение не влияет."""
+    lf, sf = OUTD / "ifpa_latest.csv", OUTD / "ifpa_signal_summary.csv"
+    if not (lf.exists() and sf.exists()):
+        print("нет outputs/ifpa_*.csv — разделы ifpa_latest, ifpa_signal пропущены (сначала python src/ifpa.py)")
+        return {}
+    lat = pd.read_csv(lf)
+    latest = [{"series": x.series, "series_ru": x.series_ru, "month": x.month, "ifpa": r_(x.ifpa, 2), "color": x.color,
+               "cqgr_pct": r_(x.cqgr_pct, 2), "norm_cqgr_pct": r_(x.norm_cqgr_pct, 2), "comment": x.comment}
+              for x in lat.itertuples()]
+    sm = pd.read_csv(sf)
+    signal = [{k: (v.item() if hasattr(v, "item") else v) for k, v in row.items()} for row in sm.to_dict("records")]
+    return {"ifpa_latest": latest, "ifpa_signal": signal}
+
+
 def r_(x, n=2):
     return None if pd.isna(x) else round(float(x), n)
 
@@ -164,6 +179,7 @@ def main():
     # 8. Прогнозы по 11 товарам (src/items.py, отклонение D2): тот же метод, ar1_seasonal.
     #    Ключ "item_forecasts", а не "items": "items" уже занят медианами товаров для графика сайта.
     art["item_forecasts"] = item_forecasts()
+    art.update(ifpa_sections())
 
     ja_point = cumulative(fc.loc["2027-01":"2027-04"])
     art["decision"]["janapr_q75"] = r(ja_point + season_err["oct"]["q75"])

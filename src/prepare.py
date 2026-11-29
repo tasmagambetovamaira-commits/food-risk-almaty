@@ -19,6 +19,8 @@
 
 from pathlib import Path
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -94,6 +96,29 @@ def read_taldau(name, file_part):
     return result
 
 
+# Шаг 4: общий ИПЦ г. Алматы (все товары и услуги) — для реальных цен в чувствительности светофора IFPA.
+# Файл — ответ внутреннего API «Талдау» (src/download_taldau.py), а не выгрузка .xls.
+CPI_ALL_FILE = "taldau_cpi_all_monthly_2026-11-29.json"
+CPI_PREV_PERIOD, CPI_TO_DEC = 2695730, 2695731      # «к предыдущему периоду» / «к декабрю прошлого года»
+CPI_ALL_GOODS = 4772381                              # «Товары и услуги»
+
+
+def read_taldau_json(fname, goods_term, region="Г.АЛМАТЫ"):
+    """JSON «Талдау» -> рост за месяц, %. Та же обязательная проверка фильтра, что для .xls: только
+    «к предыдущему периоду» (в JSON текста фильтра нет — проверяем коды в запросе)."""
+    d = json.loads((RAW / fname).read_text(encoding="utf-8"))
+    terms = d["request"]["terms"]
+    if CPI_PREV_PERIOD not in terms or CPI_TO_DEC in terms:
+        raise ValueError(f"{fname}: соотнесение периодов не «к предыдущему периоду»: terms={terms}")
+    if goods_term not in terms:
+        raise ValueError(f"{fname}: не тот товарный разрез: terms={terms}")
+    rows = [r for r in d["rows"] if r["row"] == region]
+    s = pd.Series({pd.Timestamp(year=int(r["date_id"][2:]), month=int(r["date_id"][:2]), day=1): to_number(r["value"])
+                   for r in rows}).sort_index()
+    assert len(s) == len(d["periods"]["dateList"]), f"{fname}: не все месяцы для {region}"
+    return s - 100                     # индекс к предыдущему месяцу (100,7) -> рост за месяц в % (0,7)
+
+
 def read_fao():
     """Индекс FAO, номинальный, месячный: общий и 5 подиндексов (в долларах)."""
     path = RAW / f"fao_food_price_index_monthly_{DATE_TAG}.xlsx"
@@ -142,6 +167,7 @@ def main():
     # FAO в тенге: индекс в долларах * курс доллара (масштаб не важен, важна динамика)
     df["fao_food_kzt"] = df["fao_food"] * df["usd_kzt"]
     df["fao_sugar_kzt"] = df["fao_sugar"] * df["usd_kzt"]
+    df["cpi_all_almaty"] = read_taldau_json(CPI_ALL_FILE, CPI_ALL_GOODS).reindex(df.index)
 
     # Проверки: скрипт остановится с понятной ошибкой, если что-то не так
     assert df.index.min() == pd.Timestamp(
@@ -149,6 +175,8 @@ def main():
     assert df["food_almaty"].notna().all(
     ), "в целевом ряду (продукты, Алматы) есть пропуски"
     assert df["food_astana"].notna().all(), "пропуски в ряду продукты, Астана"
+    assert df["cpi_all_almaty"].notna().all(), "пропуски в общем ИПЦ, Алматы"
+    assert df["cpi_all_almaty"].between(-5, 15).all(), "общий ИПЦ Алматы за месяц вне разумных пределов"
     shym = df["food_shymkent"]
     assert shym.first_valid_index() == pd.Timestamp("2018-06-01"), "ряд Шымкента должен начинаться с июня 2018"
     assert shym.loc["2018-06-01":].notna().all(), "пропуски в ряду продукты, Шымкент после июня 2018"

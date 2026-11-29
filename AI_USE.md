@@ -41,3 +41,9 @@ A24 (29.11.2026): учебный документ по этапу 1 docs/stage1_
 A25 (29.11.2026): прогнозы по 11 товарам — src/items.py (переиспользует модели, бенчмарки и бэктест без изменений), outputs/items_*.csv, раздел item_forecasts в model/artifact.json, строка в Makefile, отклонение D2 в prereg/deviations.md, решение D11, раздел «Прогнозы по товарам» в model/model_card.md — написал Claude; сверка с food_almaty (тот же код даёт MAE, прогноз ноября и январь–апрель из outputs) — в выводе python src/items.py --check. Проверили мы: [ДОПИСАТЬ].
 
 A26 (29.11.2026): шаг 3, комбинация моделей — функции ets_seasonal и combo_mean в src/models.py, их добавление в бэктест src/items.py (тест Diebold–Mariano с поправкой HLN, outputs/combo_comparison.csv, outputs/combo_season_2027.csv), поле combo в item_forecasts (src/export_artifact.py), диагностика ETS в src/diagnostics.py, отклонение D3, решение D14, раздел «Комбинация моделей» в model/model_card.md — написал Claude. Проверили мы: [ДОПИСАТЬ].
+
+A27 (29.11.2026): шаг 4, светофор аномалий FAO IFPA — Claude скачал метаданные ЦУР 2.c.1, составил конспект
+docs/sources/ifpa_method_notes.md (формулы, γ = 0,4, пороги, неоднозначности и наши выборы), написал src/ifpa.py
+(индекс уровня, CQGR/CAGR, норма по прошлым годам, цвета, проверка опережающего сигнала против правила квантиля 0,75,
+проверки и ручной расчёт капусты 2022-03), разделы ifpa_latest и ifpa_signal в src/export_artifact.py, строку в
+Makefile, отклонение D4, решение D16 и раздел «Светофор аномалий» в model/model_card.md; затем — загрузку общего ИПЦ Алматы (data/raw/taldau_cpi_all_monthly_2026-11-29.json, cpi_all_almaty в src/prepare.py, data_audit 2.18), расчёт по реальным ценам (outputs/ifpa_real_*.csv), решение D17 и ограничения. Проверили мы: [ДОПИСАТЬ].
