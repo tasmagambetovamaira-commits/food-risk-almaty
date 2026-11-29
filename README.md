@@ -32,6 +32,14 @@ make serve    # открыть http://localhost:8000/site/
 Скрипты обращаются к госсайтам (stat.gov.kz, gov.kz) с паузами; при частых запросах gov.kz временно блокирует IP
 (вместо страницы приходит заглушка «доступ временно ограничен» — скрипт такую страницу не сохраняет).
 
+«Талдау» скачивается без браузера, через его внутренний API (Update Drill — одна команда):
+
+```bash
+.venv/bin/python src/download_taldau.py --preset cpi_food --regions almaty,astana,shymkent
+.venv/bin/python src/download_taldau.py --preset harvest_701275
+# любой показатель: --index --period --measure --terms --dics --name (коды — src/taldau_api.py)
+```
+
 ## Зависимости
 
 - Python 3.11+ и пакеты из `requirements.txt`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
