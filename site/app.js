@@ -241,3 +241,48 @@ function initPricesTenge(A) {
     `Говядина и молоко: рост розничной цены плохо совпадает с ИПЦ (корреляция ${num(A.prices_tenge.find(x => x.item === "beef").retail_vs_cpi_corr, 2)} и ` +
     `${num(A.prices_tenge.find(x => x.item === "milk").retail_vs_cpi_corr, 2)}) — прогноз в тенге для них менее надёжен.</p>`;
 }
+
+/* ---------- Шаг 8: сценарий курса, урожай (справочно), города. Подписи — решение команды (D22, D23) */
+function initStep8(A) {
+  const box = $("step8Box");
+  if (!box) return;
+  let h = "";
+  if (A.scenarios) {
+    const S = A.scenarios, x = S.x_star;
+    h += `<h3>Если тенге подешевеет</h3><p>По оценке Нацбанка, обесценение тенге на 1% добавляет к ценам продуктов ` +
+      `${num(S.beta.low, 2)}–${num(S.beta.high, 2)} п.п. за год. Прогноз весны дойдёт до порога ${pct(S.threshold, 2)} при девальвации ` +
+      `около <b>${num(x.center, 0)}%</b> (${num(x.beta_high, 1)}–${num(x.beta_low, 1)}%). ` +
+      `<span class="muted">Верхняя оценка эффекта: весь годовой перенос отнесён на январь–апрель; β для Казахстана, не для Алматы. ` +
+      `По осторожной оценке (75-й процентиль) прогноз весны выше порога уже без девальвации.</span></p>`;
+  }
+  if (A.harvest) {
+    const p = A.harvest.y2026.find(r => r.item === "potato");
+    const on = A.harvest.moa_forecast_errors.filter(r => r.crop === "onion" && r.year === 2025);
+    const lo = Math.min(...on.map(r => r.error_pct)), hi = Math.max(...on.map(r => r.error_pct));
+    h += `<h3>Урожай (справочно)</h3>` +
+      `<p>Урожай картофеля 2026: <b>${pp(p.growth_vs_bns2025_pct, 1).replace(" п.п.", "%")}</b> к окончательным данным БНС за 2025 ` +
+      `<span class="muted">(МСХ сообщает ${pp(p.growth_vs_moa2025_pct, 1).replace(" п.п.", "%")} к своей оценке 2025). ` +
+      `Справочный индикатор: связь урожая с весенними ценами картофеля слабая (7 сезонов, незначима), в прогноз и решение он не добавляется. ` +
+      `По луку, моркови и капусте связь не подтвердилась (3 проверочных сезона).</span></p>` +
+      `<p>Ноябрьским прогнозам урожая лука МСХ доверять осторожно: в 2025 году они были выше окончательных данных на ` +
+      `${num(lo, 0)}–${num(hi, 0)}%. Окончательный урожай БНС выходит в конце января.</p>`;
+  }
+  if (A.cities) {
+    const C = A.cities, bt = (c, m) => C.backtest.find(r => r.city === c && r.moment === m);
+    const note = { almaty: "", astana: "модель без изменений не переносится, правило «всегда» устойчивее",
+                   shymkent: "3 сезона, вывод не делаем" };
+    const name = { almaty: "Алматы", astana: "Астана", shymkent: "Шымкент" };
+    const rows = ["almaty", "astana", "shymkent"].map(c => {
+      const r = bt(c, "nov");
+      return `<tr><td>${name[c]}</td><td>${r.bad} из ${r.n} (${r.seasons})</td><td>${r.R2_loss}</td><td>${r.always_loss}</td><td>${note[c]}</td></tr>`;
+    }).join("");
+    const al = C.veg_prices.find(r => r.city === "Алматы"), n = C.veg_prices.filter(r => r.rank_sum).length;
+    h += `<h3>Другие города</h3><p>Весны в Алматы, Астане и Шымкенте похожи (корреляция ${num(C.corr.almaty_astana, 2)}–${num(C.corr.astana_shymkent, 2)} — в основном за счёт шоковых лет: ` +
+      `без них связь Алматы и Шымкента слабая (${num(C.corr_calm.almaty_shymkent, 2)})). ` +
+      `Та же модель на ИПЦ каждого города, решение из ноября:</p>` +
+      `<div class="table-wrap"><table><thead><tr><th>Город</th><th>Дорогих весен</th><th>Потеря правила q75</th><th>Потеря «всегда»</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      `<p class="muted">Килограмм картофеля, лука, моркови и капусты в сумме стоил в Алматы ${num(al.sum_4veg_kzt, 0)} ₸ (${al.month}) — ` +
+      `${num(al.rank_sum, 0)}-е место из ${n} городов (дешевле всего — ${C.veg_prices[0].city}, ${num(C.veg_prices[0].sum_4veg_kzt, 0)} ₸).</p>`;
+  }
+  box.innerHTML = h;
+}

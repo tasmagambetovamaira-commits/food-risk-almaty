@@ -3130,6 +3130,785 @@
   "note": "Условно: распределение экономии — по 12 прошлым ошибкам прогноза (меньше 24). Не учитывает логистику, стоимость денег и влияние закупки на цену.",
   "vs_step5": "Шаг 5 сравнивает рост январь–апрель с порогом 4,88% — бывает ли весна дороже обычного. Калькулятор сравнивает цену в конце апреля с ценой октября: сезонный рост за это время есть почти всегда, поэтому окупаемость закупки решает стоимость хранения."
  },
+ "scenarios": {
+  "beta": {
+   "center": 0.085,
+   "low": 0.08,
+   "high": 0.09,
+   "wide_low": 0.07,
+   "wide_high": 0.13
+  },
+  "source": "НБРК, Сейдазов Б., ЭИ № 2024-12, табл. 1 (EN стр. 11 (10), RU стр. 12): продовольственные товары, 2011–2024m10 — RUB 0,09, USD 0,08 п.п. на 1% за 12 мес.; docs/sources/nbk_erpt_notes.md",
+  "threshold": 4.88,
+  "x_star": {
+   "center": 7.9,
+   "beta_high": 7.5,
+   "beta_low": 8.4,
+   "wide_high_beta": 5.2,
+   "wide_low_beta": 9.6
+  },
+  "x_star_q75": null,
+  "x_star_q75_note": "квантиль 0,75 выше порога уже без девальвации",
+  "table": [
+   {
+    "devaluation_pct": 0,
+    "point": 4.21,
+    "lo80": 3.81,
+    "hi80": 6.89,
+    "q75": 5.78,
+    "point_beta_low": 4.21,
+    "point_beta_high": 4.21
+   },
+   {
+    "devaluation_pct": 5,
+    "point": 4.63,
+    "lo80": 4.23,
+    "hi80": 7.31,
+    "q75": 6.21,
+    "point_beta_low": 4.61,
+    "point_beta_high": 4.66
+   },
+   {
+    "devaluation_pct": 10,
+    "point": 5.05,
+    "lo80": 4.66,
+    "hi80": 7.74,
+    "q75": 6.63,
+    "point_beta_low": 5.0,
+    "point_beta_high": 5.11
+   },
+   {
+    "devaluation_pct": 15,
+    "point": 5.48,
+    "lo80": 5.08,
+    "hi80": 8.16,
+    "q75": 7.06,
+    "point_beta_low": 5.41,
+    "point_beta_high": 5.55
+   },
+   {
+    "devaluation_pct": 20,
+    "point": 5.91,
+    "lo80": 5.5,
+    "hi80": 8.59,
+    "q75": 7.48,
+    "point_beta_low": 5.8,
+    "point_beta_high": 6.0
+   },
+   {
+    "devaluation_pct": 25,
+    "point": 6.33,
+    "lo80": 5.93,
+    "hi80": 9.01,
+    "q75": 7.91,
+    "point_beta_low": 6.21,
+    "point_beta_high": 6.46
+   },
+   {
+    "devaluation_pct": 30,
+    "point": 6.75,
+    "lo80": 6.36,
+    "hi80": 9.44,
+    "q75": 8.33,
+    "point_beta_low": 6.61,
+    "point_beta_high": 6.91
+   }
+  ],
+  "assumptions": [
+   "линейный эффект",
+   "весь накопленный за 12 месяцев перенос относится к сезону январь–апрель (в статье максимум на 2–3 месяц, затухание к 6-му) — скорее верхняя оценка",
+   "β — для ИПЦ продуктов по РК, не по Алматы",
+   "валюты USD и RUB по отдельности, эффективного курса нет",
+   "для отдельных товаров не считается — товарных коэффициентов в статье нет"
+  ]
+ },
+ "harvest": {
+  "rule": "D22: полезен, если b < 0 и MAE ниже ar1 в обоих вариантах; момент feb",
+  "items": [
+   {
+    "item": "potato",
+    "item_ru": "Картофель",
+    "useful_by_rule": true,
+    "main_n_eval": 7,
+    "main_b_last": -0.536,
+    "main_b_p_last": 0.412,
+    "main_mae_ar1": 12.282,
+    "main_mae_harvest": 11.452,
+    "no2023_n_eval": 6,
+    "no2023_b_last": -0.447,
+    "no2023_mae_ar1": 11.612,
+    "no2023_mae_harvest": 10.853
+   },
+   {
+    "item": "onion",
+    "item_ru": "Лук",
+    "useful_by_rule": false,
+    "main_n_eval": 3,
+    "main_b_last": 1.47,
+    "main_b_p_last": 0.483,
+    "main_mae_ar1": 21.087,
+    "main_mae_harvest": 22.065,
+    "no2023_n_eval": 3,
+    "no2023_b_last": 1.47,
+    "no2023_mae_ar1": 21.087,
+    "no2023_mae_harvest": 22.065
+   },
+   {
+    "item": "carrot",
+    "item_ru": "Морковь",
+    "useful_by_rule": false,
+    "main_n_eval": 3,
+    "main_b_last": 1.095,
+    "main_b_p_last": 0.245,
+    "main_mae_ar1": 11.277,
+    "main_mae_harvest": 11.281,
+    "no2023_n_eval": 3,
+    "no2023_b_last": 1.095,
+    "no2023_mae_ar1": 11.277,
+    "no2023_mae_harvest": 11.281
+   },
+   {
+    "item": "cabbage",
+    "item_ru": "Капуста",
+    "useful_by_rule": false,
+    "main_n_eval": 3,
+    "main_b_last": 0.279,
+    "main_b_p_last": 0.89,
+    "main_mae_ar1": 30.437,
+    "main_mae_harvest": 31.871,
+    "no2023_n_eval": 3,
+    "no2023_b_last": 0.279,
+    "no2023_mae_ar1": 30.437,
+    "no2023_mae_harvest": 31.871
+   }
+  ],
+  "moa_forecast_errors": [
+   {
+    "crop": "onion",
+    "year": 2025,
+    "published": "2025-07-29",
+    "moa_t": 1008978.0,
+    "bns_final_t": 876499.2,
+    "error_pct": 15.1
+   },
+   {
+    "crop": "onion",
+    "year": 2025,
+    "published": "2025-08-27",
+    "moa_t": 1008979.0,
+    "bns_final_t": 876499.2,
+    "error_pct": 15.1
+   },
+   {
+    "crop": "onion",
+    "year": 2025,
+    "published": "2025-09-30",
+    "moa_t": 1074214.0,
+    "bns_final_t": 876499.2,
+    "error_pct": 22.6
+   },
+   {
+    "crop": "onion",
+    "year": 2025,
+    "published": "2025-11-25",
+    "moa_t": 1062600.0,
+    "bns_final_t": 876499.2,
+    "error_pct": 21.2
+   },
+   {
+    "crop": "potato",
+    "year": 2025,
+    "published": "2025-07-29",
+    "moa_t": 2745752.0,
+    "bns_final_t": 2842189.9,
+    "error_pct": -3.4
+   },
+   {
+    "crop": "potato",
+    "year": 2025,
+    "published": "2025-08-27",
+    "moa_t": 2745752.5,
+    "bns_final_t": 2842189.9,
+    "error_pct": -3.4
+   },
+   {
+    "crop": "potato",
+    "year": 2025,
+    "published": "2025-09-30",
+    "moa_t": 2745752.5,
+    "bns_final_t": 2842189.9,
+    "error_pct": -3.4
+   },
+   {
+    "crop": "potato",
+    "year": 2025,
+    "published": "2025-11-25",
+    "moa_t": 2939000.0,
+    "bns_final_t": 2842189.9,
+    "error_pct": 3.4
+   }
+  ],
+  "y2026": [
+   {
+    "item": "potato",
+    "item_ru": "Картофель",
+    "useful_by_rule": true,
+    "moa_2026_t": 3000000.0,
+    "moa_2025_t": 2967021.0,
+    "bns_2025_t": 2842189.9,
+    "growth_vs_moa2025_pct": 1.112,
+    "growth_vs_bns2025_pct": 5.552,
+    "main_a": 7.607,
+    "main_b": -0.534,
+    "main_b_p": 0.383,
+    "main_n": 12.0,
+    "main_adj_growth_vs_moa2025_pp": 7.013,
+    "main_adj_growth_vs_bns2025_pp": 4.641,
+    "no2023_a": 6.704,
+    "no2023_b": -0.445,
+    "no2023_b_p": 0.526,
+    "no2023_n": 11.0,
+    "no2023_adj_growth_vs_moa2025_pp": 6.209,
+    "no2023_adj_growth_vs_bns2025_pp": 4.232,
+    "equation": null,
+    "note": null
+   },
+   {
+    "item": "onion",
+    "item_ru": "Лук",
+    "useful_by_rule": false,
+    "moa_2026_t": 911000.0,
+    "moa_2025_t": 876499.0,
+    "bns_2025_t": 876499.2,
+    "growth_vs_moa2025_pct": 3.936,
+    "growth_vs_bns2025_pct": 3.936,
+    "main_a": null,
+    "main_b": null,
+    "main_b_p": null,
+    "main_n": null,
+    "main_adj_growth_vs_moa2025_pp": null,
+    "main_adj_growth_vs_bns2025_pp": null,
+    "no2023_a": null,
+    "no2023_b": null,
+    "no2023_b_p": null,
+    "no2023_n": null,
+    "no2023_adj_growth_vs_moa2025_pp": null,
+    "no2023_adj_growth_vs_bns2025_pp": null,
+    "equation": "не используется (не прошёл правило D22)",
+    "note": null
+   },
+   {
+    "item": "carrot",
+    "item_ru": "Морковь",
+    "useful_by_rule": false,
+    "moa_2026_t": null,
+    "moa_2025_t": null,
+    "bns_2025_t": null,
+    "growth_vs_moa2025_pct": null,
+    "growth_vs_bns2025_pct": null,
+    "main_a": null,
+    "main_b": null,
+    "main_b_p": null,
+    "main_n": null,
+    "main_adj_growth_vs_moa2025_pp": null,
+    "main_adj_growth_vs_bns2025_pp": null,
+    "no2023_a": null,
+    "no2023_b": null,
+    "no2023_b_p": null,
+    "no2023_n": null,
+    "no2023_adj_growth_vs_moa2025_pp": null,
+    "no2023_adj_growth_vs_bns2025_pp": null,
+    "equation": "не используется (не прошёл правило D22)",
+    "note": "прогноза урожая 2026 по овощу нет (балансы МСХ — только картофель и лук)"
+   },
+   {
+    "item": "cabbage",
+    "item_ru": "Капуста",
+    "useful_by_rule": false,
+    "moa_2026_t": null,
+    "moa_2025_t": null,
+    "bns_2025_t": null,
+    "growth_vs_moa2025_pct": null,
+    "growth_vs_bns2025_pct": null,
+    "main_a": null,
+    "main_b": null,
+    "main_b_p": null,
+    "main_n": null,
+    "main_adj_growth_vs_moa2025_pp": null,
+    "main_adj_growth_vs_bns2025_pp": null,
+    "no2023_a": null,
+    "no2023_b": null,
+    "no2023_b_p": null,
+    "no2023_n": null,
+    "no2023_adj_growth_vs_moa2025_pp": null,
+    "no2023_adj_growth_vs_bns2025_pp": null,
+    "equation": "не используется (не прошёл правило D22)",
+    "note": "прогноза урожая 2026 по овощу нет (балансы МСХ — только картофель и лук)"
+   }
+  ]
+ },
+ "cities": {
+  "seasons": [
+   {
+    "season": 2011,
+    "almaty": 7.06,
+    "astana": 7.25,
+    "shymkent": null
+   },
+   {
+    "season": 2012,
+    "almaty": 1.81,
+    "astana": 3.34,
+    "shymkent": null
+   },
+   {
+    "season": 2013,
+    "almaty": 1.2,
+    "astana": 1.51,
+    "shymkent": null
+   },
+   {
+    "season": 2014,
+    "almaty": 3.85,
+    "astana": 6.66,
+    "shymkent": null
+   },
+   {
+    "season": 2015,
+    "almaty": 2.91,
+    "astana": 3.54,
+    "shymkent": null
+   },
+   {
+    "season": 2016,
+    "almaty": 4.36,
+    "astana": 4.47,
+    "shymkent": null
+   },
+   {
+    "season": 2017,
+    "almaty": 4.16,
+    "astana": 4.16,
+    "shymkent": null
+   },
+   {
+    "season": 2018,
+    "almaty": 2.83,
+    "astana": 3.34,
+    "shymkent": null
+   },
+   {
+    "season": 2019,
+    "almaty": 4.88,
+    "astana": 6.13,
+    "shymkent": 6.97
+   },
+   {
+    "season": 2020,
+    "almaty": 6.02,
+    "astana": 7.81,
+    "shymkent": 5.92
+   },
+   {
+    "season": 2021,
+    "almaty": 3.96,
+    "astana": 4.58,
+    "shymkent": 4.47
+   },
+   {
+    "season": 2022,
+    "almaty": 12.14,
+    "astana": 11.95,
+    "shymkent": 11.76
+   },
+   {
+    "season": 2023,
+    "almaty": 5.09,
+    "astana": 6.13,
+    "shymkent": 5.29
+   },
+   {
+    "season": 2024,
+    "almaty": 3.96,
+    "astana": 2.31,
+    "shymkent": 3.34
+   },
+   {
+    "season": 2025,
+    "almaty": 3.96,
+    "astana": 7.6,
+    "shymkent": 7.49
+   },
+   {
+    "season": 2026,
+    "almaty": 3.96,
+    "astana": 3.13,
+    "shymkent": 4.16
+   }
+  ],
+  "corr": {
+   "almaty_astana": 0.87,
+   "almaty_shymkent": 0.87,
+   "astana_shymkent": 0.95
+  },
+  "corr_calm": {
+   "almaty_astana": 0.75,
+   "almaty_shymkent": 0.34,
+   "astana_shymkent": 0.87
+  },
+  "backtest": [
+   {
+    "city": "almaty",
+    "city_ru": "Алматы",
+    "moment": "feb",
+    "seasons": "2018–2026",
+    "n": 9,
+    "bad": 4,
+    "s": 0.444,
+    "mae_point": 1.736,
+    "R2_hits": 3,
+    "R2_false": 2,
+    "R2_misses": 1,
+    "R2_loss": 5,
+    "always_hits": 4,
+    "always_false": 5,
+    "always_misses": 0,
+    "always_loss": 5,
+    "never_hits": 0,
+    "never_false": 0,
+    "never_misses": 4,
+    "never_loss": 12,
+    "R2_minus_always": 0
+   },
+   {
+    "city": "almaty",
+    "city_ru": "Алматы",
+    "moment": "nov",
+    "seasons": "2018–2026",
+    "n": 9,
+    "bad": 4,
+    "s": 0.444,
+    "mae_point": 1.772,
+    "R2_hits": 4,
+    "R2_false": 5,
+    "R2_misses": 0,
+    "R2_loss": 5,
+    "always_hits": 4,
+    "always_false": 5,
+    "always_misses": 0,
+    "always_loss": 5,
+    "never_hits": 0,
+    "never_false": 0,
+    "never_misses": 4,
+    "never_loss": 12,
+    "R2_minus_always": 0
+   },
+   {
+    "city": "astana",
+    "city_ru": "Астана",
+    "moment": "feb",
+    "seasons": "2018–2026",
+    "n": 9,
+    "bad": 4,
+    "s": 0.444,
+    "mae_point": 2.408,
+    "R2_hits": 0,
+    "R2_false": 2,
+    "R2_misses": 4,
+    "R2_loss": 14,
+    "always_hits": 4,
+    "always_false": 5,
+    "always_misses": 0,
+    "always_loss": 5,
+    "never_hits": 0,
+    "never_false": 0,
+    "never_misses": 4,
+    "never_loss": 12,
+    "R2_minus_always": 9
+   },
+   {
+    "city": "astana",
+    "city_ru": "Астана",
+    "moment": "nov",
+    "seasons": "2018–2026",
+    "n": 9,
+    "bad": 4,
+    "s": 0.444,
+    "mae_point": 2.533,
+    "R2_hits": 1,
+    "R2_false": 3,
+    "R2_misses": 3,
+    "R2_loss": 12,
+    "always_hits": 4,
+    "always_false": 5,
+    "always_misses": 0,
+    "always_loss": 5,
+    "never_hits": 0,
+    "never_false": 0,
+    "never_misses": 4,
+    "never_loss": 12,
+    "R2_minus_always": 7
+   },
+   {
+    "city": "shymkent",
+    "city_ru": "Шымкент",
+    "moment": "feb",
+    "seasons": "2024–2026",
+    "n": 3,
+    "bad": 1,
+    "s": 0.333,
+    "mae_point": 1.762,
+    "R2_hits": 1,
+    "R2_false": 1,
+    "R2_misses": 0,
+    "R2_loss": 1,
+    "always_hits": 1,
+    "always_false": 2,
+    "always_misses": 0,
+    "always_loss": 2,
+    "never_hits": 0,
+    "never_false": 0,
+    "never_misses": 1,
+    "never_loss": 3,
+    "R2_minus_always": -1
+   },
+   {
+    "city": "shymkent",
+    "city_ru": "Шымкент",
+    "moment": "nov",
+    "seasons": "2024–2026",
+    "n": 3,
+    "bad": 1,
+    "s": 0.333,
+    "mae_point": 2.364,
+    "R2_hits": 1,
+    "R2_false": 2,
+    "R2_misses": 0,
+    "R2_loss": 2,
+    "always_hits": 1,
+    "always_false": 2,
+    "always_misses": 0,
+    "always_loss": 2,
+    "never_hits": 0,
+    "never_false": 0,
+    "never_misses": 1,
+    "never_loss": 3,
+    "R2_minus_always": 0
+   }
+  ],
+  "veg_prices": [
+   {
+    "city": "Павлодар",
+    "month": "2026-10",
+    "potato": 142.0,
+    "onion": 107.0,
+    "carrot": 139.0,
+    "cabbage": 166.0,
+    "sum_4veg_kzt": 554.0,
+    "rank_sum": 1.0
+   },
+   {
+    "city": "Кокшетау",
+    "month": "2026-10",
+    "potato": 187.0,
+    "onion": 107.0,
+    "carrot": 161.0,
+    "cabbage": 178.0,
+    "sum_4veg_kzt": 633.0,
+    "rank_sum": 2.0
+   },
+   {
+    "city": "Туркестан",
+    "month": "2026-10",
+    "potato": 199.0,
+    "onion": 115.0,
+    "carrot": 195.0,
+    "cabbage": 140.0,
+    "sum_4veg_kzt": 649.0,
+    "rank_sum": 3.0
+   },
+   {
+    "city": "Тараз",
+    "month": "2026-10",
+    "potato": 196.0,
+    "onion": 101.0,
+    "carrot": 218.0,
+    "cabbage": 134.0,
+    "sum_4veg_kzt": 649.0,
+    "rank_sum": 3.0
+   },
+   {
+    "city": "Астана",
+    "month": "2026-10",
+    "potato": 197.0,
+    "onion": 108.0,
+    "carrot": 181.0,
+    "cabbage": 172.0,
+    "sum_4veg_kzt": 658.0,
+    "rank_sum": 5.0
+   },
+   {
+    "city": "Караганда",
+    "month": "2026-10",
+    "potato": 195.0,
+    "onion": 128.0,
+    "carrot": 192.0,
+    "cabbage": 175.0,
+    "sum_4veg_kzt": 690.0,
+    "rank_sum": 6.0
+   },
+   {
+    "city": "Талдыкорган",
+    "month": "2026-10",
+    "potato": 213.0,
+    "onion": 101.0,
+    "carrot": 215.0,
+    "cabbage": 172.0,
+    "sum_4veg_kzt": 701.0,
+    "rank_sum": 7.0
+   },
+   {
+    "city": "Республика Казахстан",
+    "month": "2026-10",
+    "potato": 211.0,
+    "onion": 125.0,
+    "carrot": 208.0,
+    "cabbage": 173.0,
+    "sum_4veg_kzt": 717.0,
+    "rank_sum": null
+   },
+   {
+    "city": "Уральск",
+    "month": "2026-10",
+    "potato": 195.0,
+    "onion": 133.0,
+    "carrot": 213.0,
+    "cabbage": 178.0,
+    "sum_4veg_kzt": 719.0,
+    "rank_sum": 8.0
+   },
+   {
+    "city": "Костанай",
+    "month": "2026-10",
+    "potato": 188.0,
+    "onion": 130.0,
+    "carrot": 211.0,
+    "cabbage": 200.0,
+    "sum_4veg_kzt": 729.0,
+    "rank_sum": 9.0
+   },
+   {
+    "city": "Шымкент",
+    "month": "2026-10",
+    "potato": 228.0,
+    "onion": 119.0,
+    "carrot": 216.0,
+    "cabbage": 168.0,
+    "sum_4veg_kzt": 731.0,
+    "rank_sum": 10.0
+   },
+   {
+    "city": "Конаев",
+    "month": "2026-10",
+    "potato": 229.0,
+    "onion": 114.0,
+    "carrot": 217.0,
+    "cabbage": 173.0,
+    "sum_4veg_kzt": 733.0,
+    "rank_sum": 11.0
+   },
+   {
+    "city": "Семей",
+    "month": "2026-10",
+    "potato": 202.0,
+    "onion": 158.0,
+    "carrot": 187.0,
+    "cabbage": 188.0,
+    "sum_4veg_kzt": 735.0,
+    "rank_sum": 12.0
+   },
+   {
+    "city": "Кызылорда",
+    "month": "2026-10",
+    "potato": 212.0,
+    "onion": 114.0,
+    "carrot": 225.0,
+    "cabbage": 185.0,
+    "sum_4veg_kzt": 736.0,
+    "rank_sum": 13.0
+   },
+   {
+    "city": "Алматы",
+    "month": "2026-10",
+    "potato": 226.0,
+    "onion": 136.0,
+    "carrot": 216.0,
+    "cabbage": 162.0,
+    "sum_4veg_kzt": 740.0,
+    "rank_sum": 14.0
+   },
+   {
+    "city": "Усть-Каменогорск",
+    "month": "2026-10",
+    "potato": 198.0,
+    "onion": 144.0,
+    "carrot": 202.0,
+    "cabbage": 208.0,
+    "sum_4veg_kzt": 752.0,
+    "rank_sum": 15.0
+   },
+   {
+    "city": "Петропавловск",
+    "month": "2026-10",
+    "potato": 222.0,
+    "onion": 140.0,
+    "carrot": 235.0,
+    "cabbage": 191.0,
+    "sum_4veg_kzt": 788.0,
+    "rank_sum": 16.0
+   },
+   {
+    "city": "Актау",
+    "month": "2026-10",
+    "potato": 228.0,
+    "onion": 118.0,
+    "carrot": 230.0,
+    "cabbage": 238.0,
+    "sum_4veg_kzt": 814.0,
+    "rank_sum": 17.0
+   },
+   {
+    "city": "Жезказган",
+    "month": "2026-10",
+    "potato": 218.0,
+    "onion": 159.0,
+    "carrot": 226.0,
+    "cabbage": 228.0,
+    "sum_4veg_kzt": 831.0,
+    "rank_sum": 18.0
+   },
+   {
+    "city": "Атырау",
+    "month": "2026-10",
+    "potato": 248.0,
+    "onion": 162.0,
+    "carrot": 230.0,
+    "cabbage": 207.0,
+    "sum_4veg_kzt": 847.0,
+    "rank_sum": 19.0
+   },
+   {
+    "city": "Актобе",
+    "month": "2026-10",
+    "potato": 252.0,
+    "onion": 184.0,
+    "carrot": 251.0,
+    "cabbage": 189.0,
+    "sum_4veg_kzt": 876.0,
+    "rank_sum": 20.0
+   }
+  ]
+ },
  "nowcast": {
   "items": [
    {

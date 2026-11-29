@@ -90,6 +90,53 @@ def ifpa_sections():
     return {"ifpa_latest": latest, "ifpa_signal": signal}
 
 
+def step8_sections():
+    """Шаг 8: сценарий курса (D23), урожай (D22), города (D23)."""
+    py = lambda v: None if (isinstance(v, float) and np.isnan(v)) else (v.item() if hasattr(v, "item") else v)
+    rec = lambda d: [{k: py(v) for k, v in row.items()} for row in d.to_dict("records")]
+    out = {}
+    f = OUTD / "scenario_fx.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        x = t.iloc[0]
+        out["scenarios"] = {
+            "beta": {"center": 0.085, "low": 0.08, "high": 0.09, "wide_low": 0.07, "wide_high": 0.13},
+            "source": x.source, "threshold": 4.88,
+            "x_star": {"center": r_(x.x_star_center, 1), "beta_high": r_(x.x_star_beta_high, 1),
+                       "beta_low": r_(x.x_star_beta_low, 1), "wide_high_beta": r_(x.x_star_wide_high_beta, 1),
+                       "wide_low_beta": r_(x.x_star_wide_low_beta, 1)},
+            "x_star_q75": None, "x_star_q75_note": "квантиль 0,75 выше порога уже без девальвации",
+            "table": [{"devaluation_pct": int(r.devaluation_pct), "point": r_(r.point), "lo80": r_(r.lo80), "hi80": r_(r.hi80),
+                       "q75": r_(r.q75), "point_beta_low": r_(r.point_beta_low), "point_beta_high": r_(r.point_beta_high)}
+                      for r in t.itertuples()],
+            "assumptions": ["линейный эффект", "весь накопленный за 12 месяцев перенос относится к сезону январь–апрель "
+                            "(в статье максимум на 2–3 месяц, затухание к 6-му) — скорее верхняя оценка",
+                            "β — для ИПЦ продуктов по РК, не по Алматы", "валюты USD и RUB по отдельности, эффективного курса нет",
+                            "для отдельных товаров не считается — товарных коэффициентов в статье нет"]}
+    hs, hv, h26 = OUTD / "harvest_signal.csv", OUTD / "harvest_vintages.csv", OUTD / "harvest_2026.csv"
+    if hs.exists() and hv.exists() and h26.exists():
+        s = pd.read_csv(hs)
+        s = s[s.moment == "feb"][["item", "item_ru", "useful_by_rule", "main_n_eval", "main_b_last", "main_b_p_last",
+                                  "main_mae_ar1", "main_mae_harvest", "no2023_n_eval", "no2023_b_last", "no2023_mae_ar1",
+                                  "no2023_mae_harvest"]].round(3)
+        v = pd.read_csv(hv)
+        v = v[v.status == "forecast"].dropna(subset=["error_pct"])[["crop", "year", "published", "moa_t", "bns_final_t", "error_pct"]].round(1)
+        out["harvest"] = {"rule": "D22: полезен, если b < 0 и MAE ниже ar1 в обоих вариантах; момент feb", "items": rec(s),
+                          "moa_forecast_errors": rec(v), "y2026": rec(pd.read_csv(h26).round(3))}
+    cs, cb, cv = OUTD / "cities_seasons.csv", OUTD / "cities_backtest.csv", OUTD / "cities_veg_prices.csv"
+    if cs.exists() and cb.exists() and cv.exists():
+        st = pd.read_csv(cs)
+        w = st.pivot(index="season", columns="city", values="janapr_growth")
+        vp = pd.read_csv(cv)[["city", "month", "potato", "onion", "carrot", "cabbage", "sum_4veg_kzt", "rank_sum"]]
+        out["cities"] = {"seasons": [{"season": int(y), **{c: r_(w.loc[y, c]) for c in w.columns}} for y in w.index],
+                         "corr": {f"{a}_{b}": r_(w[[a, b]].dropna().corr().iloc[0, 1]) for a, b in
+                                  [("almaty", "astana"), ("almaty", "shymkent"), ("astana", "shymkent")]},
+                         "corr_calm": {f"{a}_{b}": r_(w.drop([2015, 2016, 2022], errors="ignore")[[a, b]].dropna().corr().iloc[0, 1])
+                                       for a, b in [("almaty", "astana"), ("almaty", "shymkent"), ("astana", "shymkent")]},
+                         "backtest": rec(pd.read_csv(cb).round(3)), "veg_prices": rec(vp)}
+    return out
+
+
 def prices_calculator_sections():
     """Шаг 7: цены в тенге и входные данные калькулятора (пересчёт — в браузере, calcVeg в site/app.js)."""
     pf, cf, inf = OUTD / "prices_tenge.csv", OUTD / "prices_vs_cpi.csv", OUTD / "calculator_inputs.csv"
@@ -308,6 +355,7 @@ def main():
     art["item_forecasts"] = item_forecasts()
     art.update(ifpa_sections())
     art.update(prices_calculator_sections())
+    art.update(step8_sections())
     nc = nowcast_section()
     if nc:
         art["nowcast"] = nc

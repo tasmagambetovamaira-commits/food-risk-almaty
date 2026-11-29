@@ -21,6 +21,8 @@
 **Проверка №8 — состояние на 30.11.2026: не проходит.** После шага 6: главная страница = 127 КБ (index.html 21 +
 style.css 12 + app.js 9 + site/artifact.js 85). После шага 7 (разделы prices_tenge, calculator, потери и S*): index.html 22 КБ +
 style.css 13 + app.js 16 + site/artifact.js 96 = **147 КБ** (`model/artifact.json` — 121 КБ). Не урезаем.
+После шага 8 (разделы scenarios, harvest, cities): index.html 22 + style.css 13 + app.js 16 + site/artifact.js 110 =
+**161 КБ** (`model/artifact.json` — 138 КБ). После подписей шага 8 на сайте: index.html 22 + style.css 13 + app.js 21 + site/artifact.js 110 = **165 КБ** (169 049 байт). Не урезаем.
 Кривая ценности в артефакте уже урезана (D20). **Пересмотреть структуру артефакта (основной файл + детали) на шаге 9.**
 
 ## Шаг 7 — калькулятор

@@ -14,6 +14,9 @@ update:
 	$(PY) src/nowcast.py
 	$(PY) src/prices_tenge.py
 	$(PY) src/calculator.py
+	$(PY) src/scenarios.py
+	$(PY) src/harvest_signal.py
+	$(PY) src/cities.py
 	$(PY) src/export_artifact.py
 	@echo "Готово. Локальный просмотр: make serve -> http://localhost:8000/site/"
 

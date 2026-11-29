@@ -63,6 +63,11 @@
 </section>
 
 <section class="section">
+  <h2>Сценарии, урожай, города</h2>
+  <div id="step8Box"></div>
+</section>
+
+<section class="section">
   <h2>Точность на истории: прогноз на месяц вперёд</h2>
   <p>С 2014 по 2026 год мы <span id="nFc">…</span> раз давали модели только прошлые данные и сравнивали прогноз на следующий месяц с фактом. Потеря учитывает, что недооценка в 3 раза дороже переоценки. Чем меньше — тем лучше.</p>
   <div class="table-wrap"><table id="tQ">
@@ -129,6 +134,7 @@ loadArtifact().then(A => {
   const nfc = A.prereg[0].n_past_errors; put("nFc", nfc);
   initPricesTenge(A);
   initCalculator(A);
+  initStep8(A);
 
   // Экспериментальный наукаст по недельным ценам СЗПТ (шаг 6, D19): рядом с замороженным, ничего в нём не меняет
   if (A.nowcast) {
