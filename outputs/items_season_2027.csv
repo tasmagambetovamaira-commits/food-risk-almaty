@@ -1,0 +1,45 @@
+item,item_ru,model,janapr_point,janapr_lo80,janapr_hi80,janapr_q75,threshold_item,signal_point,signal_q75,peak_month_forecast,peak_month_hist_mode,peak_month_hist_share
+potato,Картофель,ar1_seasonal,17.869,6.663,36.775,28.987,33.38,False,False,1,2,0.333
+potato,Картофель,sarima,10.364,-3.207,33.832,30.774,33.38,False,False,12,2,0.333
+potato,Картофель,climatology,13.13,3.283,35.315,25.881,33.38,False,False,1,2,0.333
+potato,Картофель,seasonal_naive,21.116,-6.004,47.134,33.904,33.38,False,True,12,2,0.333
+cabbage,Капуста,ar1_seasonal,38.564,7.115,69.466,58.991,52.571,False,True,1,4,0.333
+cabbage,Капуста,sarima,10.493,8.446,68.11,58.137,52.571,False,True,1,4,0.333
+cabbage,Капуста,climatology,32.958,9.354,70.265,59.278,52.571,False,True,1,4,0.333
+cabbage,Капуста,seasonal_naive,22.384,-34.085,57.858,41.136,52.571,False,False,1,4,0.333
+onion,Лук,ar1_seasonal,15.478,-20.376,50.327,41.971,37.731,False,True,2,2,0.333
+onion,Лук,sarima,-1.673,-29.57,44.068,38.919,37.731,False,True,1,2,0.333
+onion,Лук,climatology,13.897,-22.645,44.304,37.367,37.731,False,False,12,2,0.333
+onion,Лук,seasonal_naive,-18.924,-65.513,27.359,24.734,37.731,False,False,1,2,0.333
+carrot,Морковь,ar1_seasonal,13.645,13.367,30.879,26.992,19.408,False,True,4,2,0.333
+carrot,Морковь,sarima,7.375,11.394,28.898,26.468,19.408,False,True,3,2,0.333
+carrot,Морковь,climatology,13.074,12.069,30.289,26.423,19.408,False,True,4,2,0.333
+carrot,Морковь,seasonal_naive,27.859,17.41,42.877,38.371,19.408,True,True,3,2,0.333
+sugar,Сахар,ar1_seasonal,7.116,-8.391,19.785,8.427,5.461,True,True,3,3,0.5
+sugar,Сахар,sarima,2.217,-5.219,18.819,8.593,5.461,False,True,4,3,0.5
+sugar,Сахар,climatology,2.057,-7.079,16.72,6.726,5.461,False,True,3,3,0.5
+sugar,Сахар,seasonal_naive,2.66,-31.389,21.286,15.13,5.461,False,True,3,3,0.5
+beef,Говядина,ar1_seasonal,1.225,-1.334,8.115,3.482,6.234,False,False,4,4,0.417
+beef,Говядина,sarima,2.924,-3.805,6.162,2.464,6.234,False,False,4,4,0.417
+beef,Говядина,climatology,1.356,-4.724,7.064,2.747,6.234,False,False,4,4,0.417
+beef,Говядина,seasonal_naive,1.1,-5.343,8.144,3.904,6.234,False,False,4,4,0.417
+chicken,Окорочка,ar1_seasonal,1.474,-3.223,8.583,6.373,3.95,False,True,4,1,0.333
+chicken,Окорочка,sarima,4.046,-4.326,9.097,5.633,3.95,True,True,12,1,0.333
+chicken,Окорочка,climatology,0.65,-5.022,7.845,4.382,3.95,False,True,3,1,0.333
+chicken,Окорочка,seasonal_naive,7.988,0.593,16.873,13.763,3.95,True,True,1,1,0.333
+eggs,Яйца,ar1_seasonal,2.375,-1.582,12.668,5.388,4.666,False,True,1,1,0.333
+eggs,Яйца,sarima,4.014,-0.829,13.991,6.192,4.666,False,True,3,1,0.333
+eggs,Яйца,climatology,1.4,-1.786,12.44,5.562,4.666,False,True,1,1,0.333
+eggs,Яйца,seasonal_naive,12.797,6.4,23.655,18.01,4.666,True,True,3,1,0.333
+flour,Мука,ar1_seasonal,4.128,-0.916,12.451,7.131,4.609,False,True,2,1,0.25
+flour,Мука,sarima,3.286,-1.157,11.997,5.863,4.609,False,True,3,1,0.25
+flour,Мука,climatology,2.573,-1.688,12.253,6.218,4.609,False,True,1,1,0.25
+flour,Мука,seasonal_naive,12.268,5.122,22.896,16.844,4.609,True,True,4,1,0.25
+milk,Молочные,ar1_seasonal,3.92,1.377,8.369,5.174,3.534,True,True,2,1,0.25
+milk,Молочные,sarima,2.899,0.216,6.63,4.899,3.534,False,True,12,1,0.25
+milk,Молочные,climatology,2.829,1.098,7.979,4.841,3.534,False,True,2,1,0.25
+milk,Молочные,seasonal_naive,1.398,-4.386,3.994,2.533,3.534,False,False,2,1,0.25
+oil,Масло подсолнечное,ar1_seasonal,-0.479,-9.017,7.147,6.068,3.828,False,True,2,12,0.417
+oil,Масло подсолнечное,sarima,2.285,-8.55,7.243,6.015,3.828,False,True,4,12,0.417
+oil,Масло подсолнечное,climatology,1.153,-8.958,7.838,6.081,3.828,False,True,2,12,0.417
+oil,Масло подсолнечное,seasonal_naive,6.108,-5.079,20.379,11.295,3.828,True,True,1,12,0.417

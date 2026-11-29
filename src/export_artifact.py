@@ -44,6 +44,32 @@ def r(x, n=2):
     return None if pd.isna(x) else round(float(x), n)
 
 
+def item_forecasts():
+    files = [OUTD / f for f in ("items_season_2027.csv", "items_quality_summary.csv", "items_forecast.csv")]
+    if not all(f.exists() for f in files):
+        print("нет outputs/items_*.csv — раздел item_forecasts пропущен (сначала python src/items.py)")
+        return []
+    s27 = pd.read_csv(files[0]).query("model == 'ar1_seasonal'").set_index("item")
+    q = pd.read_csv(files[1]).set_index("item")
+    fcs = pd.read_csv(files[2]).query("model == 'ar1_seasonal'")
+    out = []
+    for item, r in s27.iterrows():
+        path = fcs[fcs["item"] == item]
+        out.append({"item": item, "item_ru": r.item_ru, "janapr_point": r_(r.janapr_point),
+                    "janapr_lo80": r_(r.janapr_lo80), "janapr_hi80": r_(r.janapr_hi80), "janapr_q75": r_(r.janapr_q75),
+                    "threshold_item": r_(r.threshold_item), "signal_q75": bool(r.signal_q75),
+                    "peak_month_forecast": int(r.peak_month_forecast), "peak_month_hist_mode": int(r.peak_month_hist_mode),
+                    "peak_month_hist_share": r_(r.peak_month_hist_share), "mae_h1": r_(q.loc[item, "MAE"], 3),
+                    "skill_vs_naive": r_(q.loc[item, "skill_vs_naive"], 3), "beats_naive": q.loc[item, "beats_naive"] == "да",
+                    "forecast_path": [{"month": x.month, "point": r_(x.point), "lo80": r_(x.lo80), "hi80": r_(x.hi80)}
+                                      for x in path.itertuples()]})
+    return out
+
+
+def r_(x, n=2):
+    return None if pd.isna(x) else round(float(x), n)
+
+
 def main():
     df = add_driver_growth(pd.read_csv(DATA, index_col="month", parse_dates=True))
     models.TARGET = "food_almaty"
@@ -126,6 +152,10 @@ def main():
         "quality_h1": quality, "decision_record": record, "prereg": prereg,
         "season_errors": season_err, "decision_rules": rules,
     }
+    # 8. Прогнозы по 11 товарам (src/items.py, отклонение D2): тот же метод, ar1_seasonal.
+    #    Ключ "item_forecasts", а не "items": "items" уже занят медианами товаров для графика сайта.
+    art["item_forecasts"] = item_forecasts()
+
     ja_point = cumulative(fc.loc["2027-01":"2027-04"])
     art["decision"]["janapr_q75"] = r(ja_point + season_err["oct"]["q75"])
     art["decision"]["janapr_lo80"] = r(ja_point + season_err["oct"]["q10"])
