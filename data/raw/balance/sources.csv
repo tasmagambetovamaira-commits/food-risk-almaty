@@ -1,0 +1,16 @@
+file,url,downloaded,description
+bns_balance_potato_2021-2025.xlsx,https://stat.gov.kz/api/iblock/element/335599/file/ru/,2026-11-29,БНС: Баланс ресурсов и использования основных продуктов сельского хозяйства РК (2025 год)
+bns_balance_resources_use_2025-2026m09.xlsx,https://stat.gov.kz/api/iblock/element/355047/file/ru/,2026-11-29,БНС: Ресурсы и использование отдельных видов продукции (товаров) и сырья в РК (январь-сентябрь 2026)
+bns_trade_plants_hs4_2015-2026m09.xls,https://stat.gov.kz/api/iblock/element/4099/file/ru/,2026-11-29,БНС: динамическая таблица «Экспорт и импорт продукции растениеводства»
+faostat_fbs_asia.zip,https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Asia.zip,2026-11-29,"FAOSTAT Food Balances (2010-), bulk, Asia"
+moa_balance_onion_potato_2025-07-29.html,https://www.gov.kz/memleket/entities/moa/press/news/details/1041861?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-07-29"
+moa_balance_onion_potato_2025-07-29.pdf,https://www.gov.kz/memleket/entities/moa/press/news/details/1041861?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-07-29; PDF напечатан headless Chrome из сохранённого HTML (первая печать по ссылке дала заглушку шлюза — заменена)"
+moa_secondary_balance_onion_potato_2026-10-29.html,https://gurk.kz/news/prognoz-balansov-luka-repchatogo-i-kartofelya-v-kazahstane-29-10-2026,2026-11-29,перепечатка выпуска МСХ РК на gurk.kz (оригинал на gov.kz не найден); опубликовано 2026-10-29
+moa_secondary_balance_onion_potato_2026-10-29.pdf,https://gurk.kz/news/prognoz-balansov-luka-repchatogo-i-kartofelya-v-kazahstane-29-10-2026,2026-11-29,перепечатка выпуска МСХ РК на gurk.kz (оригинал на gov.kz не найден); опубликовано 2026-10-29; PDF напечатан headless Chrome
+faostat_fbs_kaz_2010-2024.csv,https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Asia.zip :: FoodBalanceSheets_E_Asia.csv,2026-11-29,строки Area = Kazakhstan из архива FAOSTAT (без изменений)
+moa_balance_onion_potato_2025-08-27.html,https://www.gov.kz/memleket/entities/moa/press/news/details/1057427?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-08-27"
+moa_balance_onion_potato_2025-08-27.pdf,https://www.gov.kz/memleket/entities/moa/press/news/details/1057427?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-08-27; PDF напечатан headless Chrome из сохранённого HTML (первая печать по ссылке дала заглушку шлюза — заменена)"
+moa_balance_onion_potato_2025-09-30.html,https://www.gov.kz/memleket/entities/moa/press/news/details/1077804?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-09-30"
+moa_balance_onion_potato_2025-09-30.pdf,https://www.gov.kz/memleket/entities/moa/press/news/details/1077804?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-09-30; PDF напечатан headless Chrome из сохранённого HTML (первая печать по ссылке дала заглушку шлюза — заменена)"
+moa_balance_onion_potato_2025-11-25.html,https://www.gov.kz/memleket/entities/moa/press/news/details/1111895?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-11-25; скачано curl в этой сессии до блокировки gov.kz шлюзом, файл без изменений"
+moa_balance_onion_potato_2025-11-25.pdf,https://www.gov.kz/memleket/entities/moa/press/news/details/1111895?lang=ru,2026-11-29,"МСХ РК, gov.kz; опубликовано 2025-11-25; PDF напечатан headless Chrome из сохранённого HTML"
