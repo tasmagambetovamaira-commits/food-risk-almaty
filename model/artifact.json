@@ -1007,6 +1007,18 @@
    "coverage80": 0.876
   },
   {
+   "model": "combo_mean",
+   "mae": 0.485,
+   "asym_loss": 1.028,
+   "coverage80": 0.876
+  },
+  {
+   "model": "ets_seasonal",
+   "mae": 0.55,
+   "asym_loss": 1.1,
+   "coverage80": 0.845
+  },
+  {
    "model": "sarima",
    "mae": 0.501,
    "asym_loss": 1.046,
@@ -1302,7 +1314,15 @@
      "lo80": -7.15,
      "hi80": 14.55
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 16.07,
+    "janapr_q75": 29.07,
+    "signal_q75": false,
+    "loss_h1": 14.327,
+    "combo_vs_ar1_pct": -2.8,
+    "dm_pvalue": 0.207
+   }
   },
   {
    "item": "cabbage",
@@ -1356,7 +1376,15 @@
      "lo80": -10.9,
      "hi80": 29.7
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 28.85,
+    "janapr_q75": 58.31,
+    "signal_q75": true,
+    "loss_h1": 27.626,
+    "combo_vs_ar1_pct": -1.3,
+    "dm_pvalue": 0.404
+   }
   },
   {
    "item": "onion",
@@ -1410,7 +1438,15 @@
      "lo80": -10.88,
      "hi80": 15.56
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 9.91,
+    "janapr_q75": 40.09,
+    "signal_q75": true,
+    "loss_h1": 17.81,
+    "combo_vs_ar1_pct": 0.0,
+    "dm_pvalue": 0.992
+   }
   },
   {
    "item": "carrot",
@@ -1464,7 +1500,15 @@
      "lo80": -3.39,
      "hi80": 14.32
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 11.58,
+    "janapr_q75": 27.02,
+    "signal_q75": true,
+    "loss_h1": 13.461,
+    "combo_vs_ar1_pct": -0.3,
+    "dm_pvalue": 0.851
+   }
   },
   {
    "item": "sugar",
@@ -1518,7 +1562,15 @@
      "lo80": -3.73,
      "hi80": 6.87
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 5.55,
+    "janapr_q75": 3.7,
+    "signal_q75": false,
+    "loss_h1": 7.093,
+    "combo_vs_ar1_pct": -7.8,
+    "dm_pvalue": 0.0
+   }
   },
   {
    "item": "beef",
@@ -1572,7 +1624,15 @@
      "lo80": -0.44,
      "hi80": 2.36
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 0.79,
+    "janapr_q75": 1.38,
+    "signal_q75": false,
+    "loss_h1": 1.715,
+    "combo_vs_ar1_pct": -7.8,
+    "dm_pvalue": 0.002
+   }
   },
   {
    "item": "chicken",
@@ -1626,7 +1686,15 @@
      "lo80": -1.47,
      "hi80": 5.21
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 2.36,
+    "janapr_q75": 6.09,
+    "signal_q75": true,
+    "loss_h1": 4.367,
+    "combo_vs_ar1_pct": -3.3,
+    "dm_pvalue": 0.076
+   }
   },
   {
    "item": "eggs",
@@ -1680,7 +1748,15 @@
      "lo80": -2.77,
      "hi80": 3.22
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 2.91,
+    "janapr_q75": 5.93,
+    "signal_q75": true,
+    "loss_h1": 3.498,
+    "combo_vs_ar1_pct": -0.3,
+    "dm_pvalue": 0.897
+   }
   },
   {
    "item": "flour",
@@ -1734,7 +1810,15 @@
      "lo80": -0.92,
      "hi80": 3.35
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 3.87,
+    "janapr_q75": 6.45,
+    "signal_q75": true,
+    "loss_h1": 2.889,
+    "combo_vs_ar1_pct": -7.3,
+    "dm_pvalue": 0.0
+   }
   },
   {
    "item": "milk",
@@ -1788,7 +1872,15 @@
      "lo80": -0.5,
      "hi80": 2.33
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": 3.14,
+    "janapr_q75": 4.95,
+    "signal_q75": true,
+    "loss_h1": 1.784,
+    "combo_vs_ar1_pct": -7.3,
+    "dm_pvalue": 0.002
+   }
   },
   {
    "item": "oil",
@@ -1842,7 +1934,15 @@
      "lo80": -2.7,
      "hi80": 4.09
     }
-   ]
+   ],
+   "combo": {
+    "janapr_point": -0.61,
+    "janapr_q75": 3.95,
+    "signal_q75": true,
+    "loss_h1": 4.272,
+    "combo_vs_ar1_pct": -7.1,
+    "dm_pvalue": 0.006
+   }
   }
  ]
 }

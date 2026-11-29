@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy import stats
 import pandas as pd
 
 import backtest
@@ -45,8 +46,9 @@ ITEMS_RU = {  # единственное место с русскими назв
     "sugar": "Сахар", "eggs": "Яйца", "beef": "Говядина", "chicken": "Окорочка", "milk": "Молочные",
     "oil": "Масло подсолнечное", "food": "Продовольственные товары (основной ряд)",
 }
-MODELS_USED = ["ar1_seasonal", "sarima", "seasonal_naive", "seasonal_mean3", "climatology"]
-SEASON_MODELS = ["ar1_seasonal", "sarima", "climatology", "seasonal_naive"]
+MODELS_USED = ["ar1_seasonal", "sarima", "ets_seasonal", "combo_mean", "seasonal_naive", "seasonal_mean3", "climatology"]
+SEASON_MODELS = ["ar1_seasonal", "sarima", "ets_seasonal", "combo_mean", "climatology", "seasonal_naive"]
+SINGLES = ["ar1_seasonal", "sarima", "ets_seasonal"]          # участники комбинации combo_mean (шаг 3, D14)
 PEAK_MONTHS = [12, 1, 2, 3, 4]
 ANOMALY = 50.0            # рост за месяц больше 50% — показать, не исправлять
 MIN_PAST_SEASONS = 3
@@ -86,7 +88,7 @@ def run_item(df, col):
     """Бэктест, сезонный бэктест и прогноз для одного ряда — существующими функциями без изменений."""
     use_target(col)
     bm.ALL = {k: v for k, v in bm.ALL.items() if k in MODELS_USED}
-    bm.leakage_test(df)                     # модели: ar1_seasonal, sarima (и ar1_drivers из MODELS)
+    bm.leakage_test(df)                     # модели: ar1_seasonal, sarima, ar1_drivers, ets_seasonal, combo_mean
     backtest.leakage_test(df[col])          # бенчмарки
     detail = bm.monthly_backtest(df)
     seasons = {o: bm.decision_backtest(df, o) for o in (10, 1)}
@@ -214,7 +216,7 @@ def main():
     print("Аномалии (рост > 50% за месяц, не исправлены): " +
           ("; ".join(f"{ITEMS_RU[c]} {m}: {v:+.1f}%" for c, m, v in anomalies) or "нет"))
 
-    run = items + (["food"] if a.check else [])
+    run = items + ["food"]          # food всегда: нужен для combo_comparison (шаг 3); в items_*.csv не пишется
     details, monthly, seasons_all, fc_rows, s27, dists, ja_all = [], [], [], [], [], [], {}
     for item in run:
         col = f"{item}_almaty"
@@ -242,7 +244,11 @@ def main():
     keep(dist).round(3).to_csv(OUT / "items_peak_distribution.csv", index=False)
 
     q = monthly[(monthly.h == 1)]
-    best = q.loc[q.groupby("item").asym_loss.idxmin()].set_index("item").model
+    # «Лучшая модель» — среди тех же моделей, что до шага 3 (ar1_seasonal, sarima, бенчмарки), чтобы столбец не менялся
+    # от добавления моделей; best_incl_combo — среди всех, включая ets_seasonal и combo_mean
+    pick = lambda d: d.loc[d.groupby("item").asym_loss.idxmin()].set_index("item").model
+    best = pick(q[~q.model.isin(["ets_seasonal", "combo_mean"])])
+    best_all = pick(q)
     qs = q[q.model == "ar1_seasonal"].set_index("item")
     summary = pd.DataFrame({"item": qs.index, "item_ru": [ITEMS_RU[i] for i in qs.index],
                             "MAE": qs.MAE.values, "asym_loss": qs.asym_loss.values, "coverage80": qs.coverage80.values,
@@ -250,13 +256,76 @@ def main():
     summary["beats_naive"] = np.where(summary.skill_vs_naive > 0, "да", "нет")
     summary["beats_clim"] = np.where(summary.skill_vs_clim > 0, "да", "нет")
     summary["best_model_by_asym_loss"] = summary.item.map(best)
+    summary["best_incl_combo"] = summary.item.map(best_all)
     summary["comment"] = [comment(pd.Series({"beats_naive": r.beats_naive == "да", "beats_clim": r.beats_clim == "да",
                                              "skill_clim": r.skill_vs_clim}))
                           for r in summary.itertuples()]
     keep(summary).round(3).to_csv(OUT / "items_quality_summary.csv", index=False)
     print(f"OK: outputs/items_*.csv — {len(items)} товаров")
 
-    checks(df, monthly, forecast, season27, dist, ja_all, a.check)
+    combo_outputs(detail, monthly, season27)
+    checks(df, monthly, forecast, season27, dist, ja_all, True)
+    ets_report(run)
+
+
+# ---------------------------------------------------------------- шаг 3: комбинация моделей
+def dm_test(d, h):
+    """Тест Diebold–Mariano по ряду разностей потерь d (combo − ar1); дисперсия среднего — долгосрочная
+    (HAC: автоковариации до лага h−1 — у прогнозов на h шагов ошибки перекрываются), с поправкой
+    Harvey–Leybourne–Newbold (1997) для малых выборок; p-значение двустороннее по t(T−1)."""
+    d = np.asarray(d, float)
+    T = len(d)
+    dc = d - d.mean()
+    gamma = [dc @ dc / T] + [dc[k:] @ dc[:-k] / T for k in range(1, h)]
+    lrv = gamma[0] + 2 * sum(gamma[1:])
+    if lrv <= 0:                                    # прямоугольное окно может дать отрицательную оценку
+        lrv = gamma[0] + 2 * sum((1 - k / h) * g for k, g in enumerate(gamma[1:], start=1))   # окно Бартлетта
+    dm = d.mean() / np.sqrt(lrv / T)
+    hln = dm * np.sqrt((T + 1 - 2 * h + h * (h - 1) / T) / T)
+    return hln, 2 * stats.t.sf(abs(hln), df=T - 1)
+
+
+def combo_comment(r):
+    if r.combo_vs_ar1_pct < 0 and r.dm_pvalue < 0.05:
+        return "комбинация лучше ar1_seasonal, разница значима (DM, 5%)"
+    if r.combo_vs_ar1_pct < 0:
+        return "комбинация лучше ar1_seasonal, но разница незначима (DM, 5%)"
+    if r.dm_pvalue < 0.05:
+        return "комбинация хуже ar1_seasonal, разница значима (DM, 5%)"
+    return "комбинация не лучше ar1_seasonal, разница незначима (DM, 5%)"
+
+
+def combo_outputs(detail, monthly, season27):
+    """outputs/combo_comparison.csv (h = 1 и 3) и outputs/combo_season_2027.csv — food и 11 товаров."""
+    rows = []
+    for item in [*ITEMS_RU][-1:] + [*ITEMS_RU][:-1]:              # food первым
+        for h in (1, 3):
+            q = monthly[(monthly["item"] == item) & (monthly.h == h)].set_index("model").asym_loss
+            d = detail[(detail["item"] == item) & (detail.h == h)]
+            w = d[d.model.isin(["combo_mean", "ar1_seasonal"])].pivot_table(index=["origin", "month"], columns="model",
+                                                                            values="loss")
+            dm, p = dm_test(w.combo_mean - w.ar1_seasonal, h)
+            best = q[SINGLES].idxmin()
+            rows.append({"series": item, "h": h, "loss_ar1": q.ar1_seasonal, "loss_sarima": q.sarima,
+                         "loss_ets": q.ets_seasonal, "loss_combo": q.combo_mean, "best_single": best,
+                         "combo_vs_ar1_pct": (q.combo_mean / q.ar1_seasonal - 1) * 100,
+                         "combo_vs_best_single_pct": (q.combo_mean / q[best] - 1) * 100,
+                         "dm_stat": dm, "dm_pvalue": p, "n": len(w)})
+    cmp_ = pd.DataFrame(rows)
+    cmp_["comment"] = [combo_comment(r) for r in cmp_.itertuples()]
+    cmp_.round(4).to_csv(OUT / "combo_comparison.csv", index=False)
+    s = season27[season27.model.isin(["ar1_seasonal", "combo_mean"])].rename(columns={"item": "series",
+                                                                                   "threshold_item": "threshold"})
+    s = s[["series", "model", "janapr_point", "janapr_lo80", "janapr_hi80", "janapr_q75", "threshold", "signal_q75"]]
+    s.round(3).to_csv(OUT / "combo_season_2027.csv", index=False)
+    print("OK: outputs/combo_comparison.csv, outputs/combo_season_2027.csv")
+
+
+def ets_report(run):
+    print("5. ETS не сошёлся (подставлена сезонная норма) — число origin по рядам:")
+    for item in run:
+        bad = sorted(set(models.ETS_FALLBACKS.get(f"{item}_almaty", [])))
+        print(f"   {ITEMS_RU[item]}: {len(bad)}" + (f" ({', '.join(f'{o:%Y-%m}' for o in bad[:6])}{'…' if len(bad) > 6 else ''})" if bad else ""))
 
 
 def checks(df, monthly, forecast, season27, dist, ja_all, with_food):

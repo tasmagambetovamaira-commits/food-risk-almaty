@@ -26,7 +26,11 @@ import warnings
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from statsmodels.tools.sm_exceptions import ConvergenceWarning
+from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+from benchmarks import climatology
 
 warnings.filterwarnings("ignore")  # SARIMAX пишет предупреждения о сходимости на коротких окнах
 
@@ -100,10 +104,45 @@ def sarima(df, origin, h):
     return fc
 
 
+# ---------------------------------------------------------------- шаг 3: ETS и комбинация (отклонение D3)
+ETS_FALLBACKS = {}   # {ряд: [origin, …]} — где ETS не сошёлся и подставлена сезонная норма
+
+
+def ets_seasonal(df, origin, h):
+    """ETS, одна спецификация для всех рядов, задана до просмотра результатов (решение D14, отклонение D3):
+    statsmodels ExponentialSmoothing; тренд — нет; сезонность — аддитивная, период 12 (рост цен бывает
+    отрицательным — мультипликативная не подходит); параметры сглаживания (alpha, gamma) и начальные состояния
+    оцениваются на истории до origin включительно (optimized=True); прогноз — h шагов вперёд.
+    Если оценка не сходится (ConvergenceWarning или ошибка) — прогноз сезонной нормы (climatology), случай
+    записывается в ETS_FALLBACKS — не падаем молча."""
+    y = df[TARGET][:origin].asfreq("MS")
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", ConvergenceWarning)
+            fit = ExponentialSmoothing(y, trend=None, seasonal="add", seasonal_periods=12,
+                                       initialization_method="estimated").fit(optimized=True)
+        fc = fit.forecast(h)
+        if not np.isfinite(fc).all():
+            raise ValueError("нечисловой прогноз")
+        fc.index = _future_months(origin, h)
+        return fc
+    except (ConvergenceWarning, ValueError, np.linalg.LinAlgError):
+        ETS_FALLBACKS.setdefault(TARGET, []).append(origin)
+        return climatology(df[TARGET], origin, h)
+
+
+def combo_mean(df, origin, h):
+    """Простое среднее прогнозов ar1_seasonal, sarima, ets_seasonal на каждом горизонте; веса 1/3, не подбираются
+    (решение D14). Интервалы комбинации строит бэктест из её собственных прошлых ошибок, как у других моделей."""
+    return pd.concat([ar1_seasonal(df, origin, h), sarima(df, origin, h), ets_seasonal(df, origin, h)], axis=1).mean(axis=1)
+
+
 MODELS = {
     "ar1_seasonal": ar1_seasonal,
     "sarima": sarima,
     "ar1_drivers": ar1_drivers,
+    "ets_seasonal": ets_seasonal,
+    "combo_mean": combo_mean,
 }
 
 
@@ -116,4 +155,6 @@ def fit_summary(df):
         out[name] = sm.OLS(data[TARGET], data.drop(columns=TARGET)).fit(cov_type="HAC", cov_kwds={"maxlags": 6})
     y = df[TARGET].asfreq("MS")
     out["sarima"] = SARIMAX(y, order=(1, 0, 0), seasonal_order=(1, 0, 0, 12), trend="c").fit(disp=False)
+    out["ets_seasonal"] = ExponentialSmoothing(y, trend=None, seasonal="add", seasonal_periods=12,
+                                               initialization_method="estimated").fit(optimized=True)
     return out

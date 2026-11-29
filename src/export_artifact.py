@@ -52,6 +52,10 @@ def item_forecasts():
     s27 = pd.read_csv(files[0]).query("model == 'ar1_seasonal'").set_index("item")
     q = pd.read_csv(files[1]).set_index("item")
     fcs = pd.read_csv(files[2]).query("model == 'ar1_seasonal'")
+    # Шаг 3 (отклонение D3): комбинация combo_mean — отдельным полем, существующие поля не меняются
+    cf, cc = OUTD / "combo_season_2027.csv", OUTD / "combo_comparison.csv"
+    combo27 = pd.read_csv(cf).query("model == 'combo_mean'").set_index("series") if cf.exists() else None
+    cmp1 = pd.read_csv(cc).query("h == 1").set_index("series") if cc.exists() else None
     out = []
     for item, r in s27.iterrows():
         path = fcs[fcs["item"] == item]
@@ -63,6 +67,11 @@ def item_forecasts():
                     "skill_vs_naive": r_(q.loc[item, "skill_vs_naive"], 3), "beats_naive": q.loc[item, "beats_naive"] == "да",
                     "forecast_path": [{"month": x.month, "point": r_(x.point), "lo80": r_(x.lo80), "hi80": r_(x.hi80)}
                                       for x in path.itertuples()]})
+        if combo27 is not None and cmp1 is not None:
+            c, k = combo27.loc[item], cmp1.loc[item]
+            out[-1]["combo"] = {"janapr_point": r_(c.janapr_point), "janapr_q75": r_(c.janapr_q75),
+                                "signal_q75": bool(c.signal_q75), "loss_h1": r_(k.loss_combo, 3),
+                                "combo_vs_ar1_pct": r_(k.combo_vs_ar1_pct, 1), "dm_pvalue": r_(k.dm_pvalue, 3)}
     return out
 
 

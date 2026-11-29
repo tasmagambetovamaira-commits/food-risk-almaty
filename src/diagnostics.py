@@ -41,7 +41,7 @@ def diagnose(name, fit, resid):
     lb = acorr_ljungbox(resid, lags=[3, 12], return_df=True)
     row = {"model": name, "n": len(resid),
            "lb3_p": lb.loc[3, "lb_pvalue"], "lb12_p": lb.loc[12, "lb_pvalue"]}
-    if name != "sarima":
+    if name in ("ar1_seasonal", "ar1_drivers"):          # Breusch–Godfrey — только для регрессий (OLS)
         row["bg3_p"] = acorr_breusch_godfrey(fit, nlags=3)[1]
         row["bg12_p"] = acorr_breusch_godfrey(fit, nlags=12)[1]
     row["jb_p"] = jarque_bera(resid)[1]
@@ -58,8 +58,8 @@ def main():
     rows, resids = [], {}
     for name, fit in fits.items():
         r = fit.resid.dropna()
-        if name == "sarima":
-            r = r.iloc[13:]  # первые месяцы SARIMA — разогрев фильтра, не остатки
+        if name in ("sarima", "ets_seasonal"):
+            r = r.iloc[13:]  # первые месяцы SARIMA и ETS — разогрев (сезонные состояния), не остатки
         resids[name] = r
         rows.append(diagnose(name, fit, r))
     diag = pd.DataFrame(rows).set_index("model")
@@ -72,7 +72,8 @@ def main():
     # Правило выбора из пререгистрации
     loss = pd.read_csv(OUT / "model_backtest_monthly_summary.csv").query("h == 1").set_index("model")["asym_loss"]
     diag["asym_loss_h1"] = loss.reindex(diag.index)
-    ok = diag[diag.passes_lb12]
+    # В правиле выбора — только кандидаты пререгистрации §6; ETS (отклонение D3) лишь диагностируется
+    ok = diag[diag.passes_lb12 & diag.index.isin(SIMPLER_FIRST)]
     if ok.empty:
         choice = "нет модели с белым шумом — применить разрешённые доработки §7"
     else:

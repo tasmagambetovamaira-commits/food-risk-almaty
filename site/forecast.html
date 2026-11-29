@@ -105,7 +105,8 @@ loadArtifact().then(A => {
   });
 
   const names = { ar1_seasonal: "Наша модель", sarima: "SARIMA (второй кандидат)", ar1_drivers: "Наша модель + курсы и мировые цены",
-                  climatology: "Обычная сезонная норма", seasonal_mean3: "Среднее за 3 прошлых года", seasonal_naive: "Как в прошлом году (сейчас)" };
+                  climatology: "Обычная сезонная норма", seasonal_mean3: "Среднее за 3 прошлых года", seasonal_naive: "Как в прошлом году (сейчас)",
+                  ets_seasonal: "Экспоненциальное сглаживание (ETS)", combo_mean: "Среднее трёх моделей" };
   const tpr = document.querySelector("#tPrereg tbody");
   ["ar1_seasonal", "sarima", "climatology", "seasonal_naive"].forEach(k => {
     const a = A.prereg.find(p => p.region === "almaty" && p.model === k), r = A.prereg.find(p => p.region === "rk" && p.model === k);
