@@ -11,6 +11,7 @@ update:
 	$(PY) src/diagnostics.py
 	$(PY) src/ifpa.py
 	$(PY) src/decision_value.py
+	$(PY) src/nowcast.py
 	$(PY) src/export_artifact.py
 	@echo "Готово. Локальный просмотр: make serve -> http://localhost:8000/site/"
 

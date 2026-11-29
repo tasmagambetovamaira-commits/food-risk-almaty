@@ -47,6 +47,8 @@
     <tbody></tbody>
   </table></div>
   <p id="rcStatus"><b>Факт:</b> ожидается в начале декабря 2026 (БНС). Здесь появится сравнение и разбор ошибки.</p>
+  <p id="ncExp" class="muted"></p>
+  <div id="ncItems"></div>
 </section>
 
 <section class="section">
@@ -114,6 +116,28 @@ loadArtifact().then(A => {
   });
 
   const nfc = A.prereg[0].n_past_errors; put("nFc", nfc);
+
+  // Экспериментальный наукаст по недельным ценам СЗПТ (шаг 6, D19): рядом с замороженным, ничего в нём не меняет
+  if (A.nowcast) {
+    const nc = A.nowcast.latest.find(x => x.chosen), fz = A.prereg.find(p => p.region === "almaty" && p.model === "ar1_seasonal");
+    put("ncExp", `Экспериментально: наукаст по недельным ценам СЗПТ (все недели ноября, по ${A.nowcast.last_week}) — ` +
+      `${pct(nc.point, 2)} [${num(nc.lo80, 2)}; ${num(nc.hi80, 2)}]. Интервал условный: всего 10 проверок вне выборки. ` +
+      `На проверке 2026 года наукаст не был точнее нашей модели, поэтому для Reality Check остаётся замороженный прогноз ` +
+      `${pct(fz.nov2026_point, 2)} [${num(fz.nov2026_lo80, 2)}; ${num(fz.nov2026_hi80, 2)}] — без изменений.`);
+    // Наукаст по овощам (D19): только где мост прошёл объявленное правило; картофель — пояснение без числа
+    const box = $("ncItems");
+    if (box && A.nowcast.items && A.nowcast.items.length) {
+      const rows = A.nowcast.items.map(i => `<tr><td>${i.item_ru}${i.low_confidence ? " — <b>низкая уверенность</b> (" + i.low_confidence + ")" : ""}</td>` +
+        `<td>${pct(i.point, 1)}</td><td>${num(i.lo80, 1)} … ${num(i.hi80, 1)}</td><td>${num(i.mae_bridge, 1)} / ${num(i.mae_ar1, 1)}</td></tr>`).join("");
+      const no = (A.nowcast.items_not_useful || []).map(i =>
+        `<li>${i.item_ru}: мост точнее модели, но не прошёл проверку остатков, как основной не используется.</li>`).join("");
+      box.innerHTML = `<p class="muted">Экспериментально: наукаст ноября по овощам из недельных цен (${A.nowcast.latest[0].month}). ` +
+        `Интервалы условные — по 10 проверкам вне выборки.</p>` +
+        `<div class="table-wrap"><table><thead><tr><th>Овощ</th><th>Ноябрь, м/м</th><th>В 8 случаях из 10</th>` +
+        `<th>Ошибка (MAE): недельные цены / наша модель</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+        (no ? `<ul class="muted">${no}</ul>` : "");
+    }
+  }
   const tq = document.querySelector("#tQ tbody");
   [...A.quality_h1].sort((a, b) => a.asym_loss - b.asym_loss).forEach(q => {
     tq.insertAdjacentHTML("beforeend", `<tr class="${q.model === "ar1_seasonal" ? "ours" : ""}"><td>${names[q.model] || q.model}</td><td>${num(q.mae, 2)}</td><td>${num(q.asym_loss, 2)}</td><td>${Math.round(q.coverage80 * 100)}%</td></tr>`);

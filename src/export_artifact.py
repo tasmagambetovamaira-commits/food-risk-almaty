@@ -90,6 +90,56 @@ def ifpa_sections():
     return {"ifpa_latest": latest, "ifpa_signal": signal}
 
 
+# Решение команды (29.11.2026, D19): пометка «низкая уверенность» — капуста, из-за широкого 80%-интервала наукаста
+LOW_CONFIDENCE = {"cabbage": "широкий 80%-интервал"}
+
+
+def nowcast_section():
+    """Шаг 6 (отклонение D19): наукаст по недельным СЗПТ — справочно; замороженный прогноз не меняется."""
+    files = [OUTD / f for f in ("nowcast_backtest.csv", "nowcast_ragged_edge.csv", "nowcast_latest.csv")]
+    if not all(f.exists() for f in files):
+        print("нет outputs/nowcast_*.csv — раздел nowcast пропущен (сначала python src/nowcast.py)")
+        return {}
+    bt = pd.read_csv(files[0])
+    quality = []
+    for m, g in bt.groupby("model", sort=False):
+        quality.append({"model": m, "n": int(len(g)), "mae": r_(g.error.abs().mean(), 3),
+                        "rmse": r_(float(np.sqrt((g.error ** 2).mean())), 3), "asym_loss": r_(g.loss.mean(), 3)})
+    rr = pd.read_csv(files[1]).groupby(["model", "weeks"]).abs_error.mean().reset_index()
+    lat = pd.read_csv(files[2])
+    latest = [{"model": x.model, "chosen": bool(x.chosen), "month": x.month, "point": r_(x.point), "lo80": r_(x.lo80),
+               "hi80": r_(x.hi80), "note": x.interval_note if isinstance(x.interval_note, str) else ""}
+              for x in lat.itertuples()]
+    ch = lat[lat.chosen].iloc[0]
+    # Мосты по овощам (доработка D19, правило объявлено до расчёта): в items — только товары, где мост полезен по правилу
+    vs, vl = OUTD / "nowcast_veg_summary.csv", OUTD / "nowcast_veg_latest.csv"
+    items, not_useful = [], []
+    if vs.exists() and vl.exists():
+        s_, l_ = pd.read_csv(vs).set_index("item"), pd.read_csv(vl).set_index("item")
+        for item, r in s_.iterrows():
+            if not r.useful_by_rule:
+                l = l_.loc[item]
+                not_useful.append({"item": item, "item_ru": r.item_ru, "lb12_p": r_(r.lb12_p, 3),
+                                   "reference_point": r_(l.point), "reference_lo80": r_(l.lo80), "reference_hi80": r_(l.hi80),
+                                   "mae_bridge": r_(r.mae_bridge, 2), "mae_ar1": r_(r.mae_ar1, 2),
+                                   "why": "не прошёл Ljung–Box(12) p > 0,05" if r.lb12_p <= 0.05 else "MAE не ниже ar1"})
+                continue
+            l = l_.loc[item]
+            items.append({"item": item, "item_ru": r.item_ru, "month": l.month, "point": r_(l.point), "lo80": r_(l.lo80),
+                          "hi80": r_(l.hi80), "note": l.interval_note, "b": r_(r.b, 3), "c": r_(r.c, 3),
+                          "lb12_p": r_(r.lb12_p, 3), "mae_bridge": r_(r.mae_bridge, 2), "mae_ar1": r_(r.mae_ar1, 2),
+                          "dm_abs_p": r_(r.dm_abs_p, 3), "n_oos": int(r.n_oos),
+                          "low_confidence": LOW_CONFIDENCE.get(item)})
+    return {"items": items, "items_not_useful": not_useful,
+            "items_rule": "мост полезен, если Ljung–Box(12) p > 0,05 и MAE вне выборки ниже ar1 (объявлено до расчёта, D19)","basis": "10 товаров СЗПТ с тем же определением в обеих корзинах, равные веса (весов в данных нет)",
+            "oos_months": "2026-01 … 2026-10 (10 месяцев — мало)", "chosen_model": ch.model,
+            "weeks_used": ch.weeks_used, "last_week": ch.last_week,
+            "quality_oos": quality,
+            "ragged_edge_mae": [{"model": x.model, "weeks": str(x.weeks), "mae": r_(x.abs_error, 3)} for x in rr.itertuples()],
+            "latest": latest,
+            "note": "Наукаст справочный: на проверке 2026 он не лучше ar1_seasonal; замороженный прогноз 0,82% не меняется."}
+
+
 def decision_value_section():
     """Шаг 5 (отклонение D18): ценность решений 2018–2026. Основной момент — nov (данные по октябрь).
     Главный эталон — «всегда закупать»; для каждого правила — разница потерь со «всегда» и «никогда»."""
@@ -104,8 +154,9 @@ def decision_value_section():
     rec = lambda d, cols: [{k: py(v) for k, v in row.items()} for row in d[cols].to_dict("records")]
     food = pd.read_csv(files[0])
     summ = pd.read_csv(files[1])
+    # В артефакте — только food и итог по 12 рядам (ALL), моменты nov и feb; полная кривая — outputs/value_curve.csv
     vc = pd.read_csv(files[2]).query("threshold_variant == 'T_excl' and series in ['food', 'ALL'] "
-                                     "and rule in ['R0', 'R1', 'R2', 'R2_opt']")
+                                     "and moment in ['nov', 'feb'] and rule in ['R0', 'R1', 'R2', 'R2_opt']")
     curve = [{"series": x.series, "moment": x.moment, "rule": x.rule, "alpha": r_(x.alpha), "V": r_(x.V, 3)}
              for x in vc.itertuples()]
     best = pd.read_csv(files[3])
@@ -216,6 +267,9 @@ def main():
     #    Ключ "item_forecasts", а не "items": "items" уже занят медианами товаров для графика сайта.
     art["item_forecasts"] = item_forecasts()
     art.update(ifpa_sections())
+    nc = nowcast_section()
+    if nc:
+        art["nowcast"] = nc
     dv = decision_value_section()
     if dv:
         art["decision_value"] = dv
