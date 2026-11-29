@@ -22,3 +22,33 @@ Food price risk in the off-season: forecast for Almaty stabilization fund
 make update   # сырые данные -> обработка -> бэктест -> model/artifact.json
 make serve    # открыть http://localhost:8000/site/
 ```
+
+## Загрузка данных
+
+Сырые данные скачиваются скриптами `src/download_*.py` в `data/raw/` (существующие файлы не перезаписываются),
+разбираются скриптами `src/prepare_*.py` в `data/processed/`. Откуда каждый файл — `ledger/evidence_ledger.csv`
+и `data/raw/balance/sources.csv`.
+
+Скрипты обращаются к госсайтам (stat.gov.kz, gov.kz) с паузами; при частых запросах gov.kz временно блокирует IP
+(вместо страницы приходит заглушка «доступ временно ограничен» — скрипт такую страницу не сохраняет).
+
+## Зависимости
+
+- Python 3.11+ и пакеты из `requirements.txt`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+- **bsdtar с поддержкой RAR (libarchive ≥ 3.6)** — для разбора месячных розничных цен D2 за 2016–2022:
+  42 файла БНС лежат в RAR-архивах, `src/prepare_retail.py` распаковывает их во временную папку.
+  Системный `bsdtar` на macOS (libarchive 3.5) такие архивы не читает: «Parsing filters is unsupported».
+  Без нового bsdtar `src/prepare_retail.py` на чистом клоне падает на первом же файле 2016 года.
+
+  Путь к bsdtar задаётся переменной `BSDTAR`; по умолчанию — `/opt/anaconda3/bin/bsdtar`, если он есть, иначе `bsdtar` из `PATH`.
+
+  macOS (Homebrew; libarchive ставится keg-only, поэтому путь указываем явно):
+
+  ```bash
+  brew install libarchive
+  export BSDTAR="$(brew --prefix libarchive)/bin/bsdtar"
+  "$BSDTAR" --version          # должно быть libarchive 3.6 или новее
+  .venv/bin/python src/prepare_retail.py
+  ```
+
+  Linux: `sudo apt install libarchive-tools` (пакет даёт `bsdtar`; в Ubuntu 22.04+ — libarchive 3.6+).
