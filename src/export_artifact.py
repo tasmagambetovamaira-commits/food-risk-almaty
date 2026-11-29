@@ -90,6 +90,42 @@ def ifpa_sections():
     return {"ifpa_latest": latest, "ifpa_signal": signal}
 
 
+def decision_value_section():
+    """Шаг 5 (отклонение D18): ценность решений 2018–2026. Основной момент — nov (данные по октябрь).
+    Главный эталон — «всегда закупать»; для каждого правила — разница потерь со «всегда» и «никогда»."""
+    names = ("decision_value_food.csv", "decision_value_summary.csv", "value_curve.csv", "decision_value_best_rule.csv")
+    files = [OUTD / f for f in names]
+    if not all(f.exists() for f in files):
+        print("нет outputs/decision_value_*.csv — раздел decision_value пропущен (сначала python src/decision_value.py)")
+        return {}
+    keep = ["moment", "threshold_variant", "rule", "n", "bad", "s", "hits", "misses", "false_alarms", "correct_no",
+            "loss", "loss_minus_always", "loss_minus_never"]
+    py = lambda v: v.item() if hasattr(v, "item") else v
+    rec = lambda d, cols: [{k: py(v) for k, v in row.items()} for row in d[cols].to_dict("records")]
+    food = pd.read_csv(files[0])
+    summ = pd.read_csv(files[1])
+    vc = pd.read_csv(files[2]).query("threshold_variant == 'T_excl' and series in ['food', 'ALL'] "
+                                     "and rule in ['R0', 'R1', 'R2', 'R2_opt']")
+    curve = [{"series": x.series, "moment": x.moment, "rule": x.rule, "alpha": r_(x.alpha), "V": r_(x.V, 3)}
+             for x in vc.itertuples()]
+    best = pd.read_csv(files[3])
+    return {"seasons": "2018–2026", "main_moment": "nov", "reference_rule": "always",
+            "loss_under": 3, "loss_over": 1, "alpha": 0.25,
+            "alpha_note": "α = C/L = 0,25 соответствует потере 3:1. Если частота дорогих весен s больше α, без прогноза "
+                          "рационально закупать всегда; поэтому главный эталон — «всегда закупать», а не «никогда».",
+            "moments": {"nov": "ноябрь, данные по октябрь (горизонт 3–6) — основной, как замороженный прогноз",
+                        "oct_early": "октябрь, данные по сентябрь (горизонт 4–7) — проверка устойчивости",
+                        "jan": "январь, данные по декабрь (горизонт 1–4)",
+                        "feb": "февраль, данные по январь (известный январь + горизонт 1–3), prereg §5 и D1"},
+            "rules": {"R0": "как в прошлом году", "R1": "точечный прогноз > порога", "R2": "квантиль 0,75 > порога (D1)",
+                      "always": "всегда закупать", "never": "никогда не закупать"},
+            "thresholds": {"T_excl": "без шоковых лет 2015, 2016, 2022 — основной (prereg, D2a)",
+                           "T_all": "по всем прошлым веснам — проверка"},
+            "food": rec(food, keep), "all_series": rec(summ, keep),
+            "best_rule_nov": rec(best, ["series", "series_ru", "threshold_variant", "best_rules", "best_loss", "s"]),
+            "value_curve": curve}
+
+
 def r_(x, n=2):
     return None if pd.isna(x) else round(float(x), n)
 
@@ -180,6 +216,9 @@ def main():
     #    Ключ "item_forecasts", а не "items": "items" уже занят медианами товаров для графика сайта.
     art["item_forecasts"] = item_forecasts()
     art.update(ifpa_sections())
+    dv = decision_value_section()
+    if dv:
+        art["decision_value"] = dv
 
     ja_point = cumulative(fc.loc["2027-01":"2027-04"])
     art["decision"]["janapr_q75"] = r(ja_point + season_err["oct"]["q75"])

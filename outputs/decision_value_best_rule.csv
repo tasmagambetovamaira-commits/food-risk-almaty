@@ -1,0 +1,25 @@
+series,series_ru,moment,threshold_variant,best_rules,best_loss,loss_R0,loss_R1,loss_R2,loss_always,loss_never,s,bad,n
+food,Продовольственные товары (основной ряд),nov,T_all,"R2, always",6,8,9,6,6,9,0.333,3,9
+potato,Картофель,nov,T_all,"R1, never",6,8,6,7,7,6,0.222,2,9
+cabbage,Капуста,nov,T_all,"R1, never",6,8,6,9,7,6,0.222,2,9
+onion,Лук,nov,T_all,always,6,9,9,11,6,9,0.333,3,9
+carrot,Морковь,nov,T_all,"R2, always",3,11,18,3,3,18,0.667,6,9
+flour,Мука,nov,T_all,"R2, always",5,12,12,5,5,12,0.444,4,9
+sugar,Сахар,nov,T_all,"R1, never",6,8,6,9,7,6,0.222,2,9
+eggs,Яйца,nov,T_all,always,6,11,9,11,6,9,0.333,3,9
+beef,Говядина,nov,T_all,"R1, R2, never",3,5,3,3,8,3,0.111,1,9
+chicken,Окорочка,nov,T_all,always,6,12,9,7,6,9,0.333,3,9
+milk,Молочные,nov,T_all,R1,3,5,3,5,6,9,0.333,3,9
+oil,Масло подсолнечное,nov,T_all,always,6,7,9,8,6,9,0.333,3,9
+food,Продовольственные товары (основной ряд),nov,T_excl,"R2, always",5,8,12,5,5,12,0.444,4,9
+potato,Картофель,nov,T_excl,"R1, R2, never",6,8,6,6,7,6,0.222,2,9
+cabbage,Капуста,nov,T_excl,"R1, R2, never",6,8,6,6,7,6,0.222,2,9
+onion,Лук,nov,T_excl,always,6,8,9,10,6,9,0.333,3,9
+carrot,Морковь,nov,T_excl,"R2, always",3,14,18,3,3,18,0.667,6,9
+flour,Мука,nov,T_excl,R2,3,11,9,3,6,9,0.333,3,9
+sugar,Сахар,nov,T_excl,never,6,8,8,10,7,6,0.222,2,9
+eggs,Яйца,nov,T_excl,always,6,11,9,9,6,9,0.333,3,9
+beef,Говядина,nov,T_excl,"R1, R2, never",3,4,3,3,8,3,0.111,1,9
+chicken,Окорочка,nov,T_excl,"R2, always",6,11,9,6,6,9,0.333,3,9
+milk,Молочные,nov,T_excl,R1,3,4,3,5,6,9,0.333,3,9
+oil,Масло подсолнечное,nov,T_excl,"R2, always",3,10,18,3,3,18,0.667,6,9

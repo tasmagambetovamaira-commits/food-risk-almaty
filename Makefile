@@ -10,6 +10,7 @@ update:
 	$(PY) src/items.py
 	$(PY) src/diagnostics.py
 	$(PY) src/ifpa.py
+	$(PY) src/decision_value.py
 	$(PY) src/export_artifact.py
 	@echo "Готово. Локальный просмотр: make serve -> http://localhost:8000/site/"
 

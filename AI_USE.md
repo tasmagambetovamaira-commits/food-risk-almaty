@@ -47,3 +47,5 @@ docs/sources/ifpa_method_notes.md (формулы, γ = 0,4, пороги, не�
 (индекс уровня, CQGR/CAGR, норма по прошлым годам, цвета, проверка опережающего сигнала против правила квантиля 0,75,
 проверки и ручной расчёт капусты 2022-03), разделы ifpa_latest и ifpa_signal в src/export_artifact.py, строку в
 Makefile, отклонение D4, решение D16 и раздел «Светофор аномалий» в model/model_card.md; затем — загрузку общего ИПЦ Алматы (data/raw/taldau_cpi_all_monthly_2026-11-29.json, cpi_all_almaty в src/prepare.py, data_audit 2.18), расчёт по реальным ценам (outputs/ifpa_real_*.csv), решение D17 и ограничения. Проверили мы: [ДОПИСАТЬ].
+
+A28 (29.11.2026): шаг 5, ценность модели — src/decision_value.py (бэктест решений 2018–2026 по 12 рядам, правила R0/R1/R2, пороги T_excl и T_all, матрицы 2×2, потеря 3:1, кривая ценности Richardson с графиком outputs/figures/value_curve.png, тест на утечку), раздел decision_value в src/export_artifact.py, строка в Makefile, отклонение D18, решение D18 и закрытие D13 в DECISIONS.md — написал Claude; сверка с шагом 4 (69) — в выводе скрипта. Проверили мы: [ДОПИСАТЬ].
