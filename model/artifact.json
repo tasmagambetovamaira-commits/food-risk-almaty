@@ -2632,7 +2632,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.96,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.8
+   "retail_vs_cpi_mean_abs_diff_pp": 0.8,
+   "retail_diverges": false
   },
   {
    "item": "cabbage",
@@ -2670,7 +2671,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.99,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.68
+   "retail_vs_cpi_mean_abs_diff_pp": 0.68,
+   "retail_diverges": false
   },
   {
    "item": "onion",
@@ -2708,7 +2710,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.98,
-   "retail_vs_cpi_mean_abs_diff_pp": 1.28
+   "retail_vs_cpi_mean_abs_diff_pp": 1.28,
+   "retail_diverges": false
   },
   {
    "item": "carrot",
@@ -2746,7 +2749,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.94,
-   "retail_vs_cpi_mean_abs_diff_pp": 1.36
+   "retail_vs_cpi_mean_abs_diff_pp": 1.36,
+   "retail_diverges": false
   },
   {
    "item": "flour",
@@ -2784,7 +2788,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.98,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.14
+   "retail_vs_cpi_mean_abs_diff_pp": 0.14,
+   "retail_diverges": false
   },
   {
    "item": "sugar",
@@ -2822,7 +2827,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 1.0,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.29
+   "retail_vs_cpi_mean_abs_diff_pp": 0.29,
+   "retail_diverges": false
   },
   {
    "item": "eggs",
@@ -2860,7 +2866,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.93,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.17
+   "retail_vs_cpi_mean_abs_diff_pp": 0.17,
+   "retail_diverges": false
   },
   {
    "item": "beef",
@@ -2898,7 +2905,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.39,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.74
+   "retail_vs_cpi_mean_abs_diff_pp": 0.74,
+   "retail_diverges": true
   },
   {
    "item": "chicken",
@@ -2936,7 +2944,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.99,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.15
+   "retail_vs_cpi_mean_abs_diff_pp": 0.15,
+   "retail_diverges": false
   },
   {
    "item": "milk",
@@ -2974,7 +2983,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.7,
-   "retail_vs_cpi_mean_abs_diff_pp": 1.03
+   "retail_vs_cpi_mean_abs_diff_pp": 1.03,
+   "retail_diverges": true
   },
   {
    "item": "oil",
@@ -3012,7 +3022,8 @@
    "n_errors": 12,
    "note": "условный: ошибок меньше 24",
    "retail_vs_cpi_corr": 0.97,
-   "retail_vs_cpi_mean_abs_diff_pp": 0.23
+   "retail_vs_cpi_mean_abs_diff_pp": 0.23,
+   "retail_diverges": false
   }
  ],
  "calculator": {
@@ -3147,7 +3158,7 @@
    "population": "БНС, численность населения (по месяцам), id 6589, на 2026-10-01"
   },
   "note": "Условно: распределение экономии — по 12 прошлым ошибкам прогноза (меньше 24). Не учитывает логистику, стоимость денег и влияние закупки на цену.",
-  "vs_step5": "Шаг 5 сравнивает рост январь–апрель с порогом 4,88% — бывает ли весна дороже обычного. Калькулятор сравнивает цену в конце апреля с ценой октября: сезонный рост за это время есть почти всегда, поэтому окупаемость закупки решает стоимость хранения."
+  "vs_step5": "Проверка решений (страница «Ценность») сравнивает рост январь–апрель с порогом 4,88% — бывает ли весна дороже обычного. Калькулятор сравнивает цену в конце апреля с ценой октября: сезонный рост за это время есть почти всегда, поэтому окупаемость закупки решает стоимость хранения."
  },
  "scenarios": {
   "beta": {
@@ -4131,7 +4142,7 @@
     "note": "замороженный прогноз prereg §2, не меняется"
    }
   ],
-  "note": "Наукаст справочный: на проверке 2026 он не лучше ar1_seasonal; замороженный прогноз 0,82% не меняется."
+  "note": "Наукаст справочный: на проверке 2026 он не точнее сезонной авторегрессии; замороженный прогноз 0,82% не меняется."
  },
  "decision_value": {
   "seasons": "2018–2026",
@@ -5369,7 +5380,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R2, always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "potato",
@@ -5377,7 +5390,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R1, never",
     "best_loss": 6,
-    "s": 0.222
+    "s": 0.222,
+    "bad": 2,
+    "n": 9
    },
    {
     "series": "cabbage",
@@ -5385,7 +5400,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R1, never",
     "best_loss": 6,
-    "s": 0.222
+    "s": 0.222,
+    "bad": 2,
+    "n": 9
    },
    {
     "series": "onion",
@@ -5393,7 +5410,9 @@
     "threshold_variant": "T_all",
     "best_rules": "always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "carrot",
@@ -5401,7 +5420,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R2, always",
     "best_loss": 3,
-    "s": 0.667
+    "s": 0.667,
+    "bad": 6,
+    "n": 9
    },
    {
     "series": "flour",
@@ -5409,7 +5430,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R2, always",
     "best_loss": 5,
-    "s": 0.444
+    "s": 0.444,
+    "bad": 4,
+    "n": 9
    },
    {
     "series": "sugar",
@@ -5417,7 +5440,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R1, never",
     "best_loss": 6,
-    "s": 0.222
+    "s": 0.222,
+    "bad": 2,
+    "n": 9
    },
    {
     "series": "eggs",
@@ -5425,7 +5450,9 @@
     "threshold_variant": "T_all",
     "best_rules": "always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "beef",
@@ -5433,7 +5460,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R1, R2, never",
     "best_loss": 3,
-    "s": 0.111
+    "s": 0.111,
+    "bad": 1,
+    "n": 9
    },
    {
     "series": "chicken",
@@ -5441,7 +5470,9 @@
     "threshold_variant": "T_all",
     "best_rules": "always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "milk",
@@ -5449,7 +5480,9 @@
     "threshold_variant": "T_all",
     "best_rules": "R1",
     "best_loss": 3,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "oil",
@@ -5457,7 +5490,9 @@
     "threshold_variant": "T_all",
     "best_rules": "always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "food",
@@ -5465,7 +5500,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R2, always",
     "best_loss": 5,
-    "s": 0.444
+    "s": 0.444,
+    "bad": 4,
+    "n": 9
    },
    {
     "series": "potato",
@@ -5473,7 +5510,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R1, R2, never",
     "best_loss": 6,
-    "s": 0.222
+    "s": 0.222,
+    "bad": 2,
+    "n": 9
    },
    {
     "series": "cabbage",
@@ -5481,7 +5520,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R1, R2, never",
     "best_loss": 6,
-    "s": 0.222
+    "s": 0.222,
+    "bad": 2,
+    "n": 9
    },
    {
     "series": "onion",
@@ -5489,7 +5530,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "carrot",
@@ -5497,7 +5540,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R2, always",
     "best_loss": 3,
-    "s": 0.667
+    "s": 0.667,
+    "bad": 6,
+    "n": 9
    },
    {
     "series": "flour",
@@ -5505,7 +5550,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R2",
     "best_loss": 3,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "sugar",
@@ -5513,7 +5560,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "never",
     "best_loss": 6,
-    "s": 0.222
+    "s": 0.222,
+    "bad": 2,
+    "n": 9
    },
    {
     "series": "eggs",
@@ -5521,7 +5570,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "beef",
@@ -5529,7 +5580,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R1, R2, never",
     "best_loss": 3,
-    "s": 0.111
+    "s": 0.111,
+    "bad": 1,
+    "n": 9
    },
    {
     "series": "chicken",
@@ -5537,7 +5590,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R2, always",
     "best_loss": 6,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "milk",
@@ -5545,7 +5600,9 @@
     "threshold_variant": "T_excl",
     "best_rules": "R1",
     "best_loss": 3,
-    "s": 0.333
+    "s": 0.333,
+    "bad": 3,
+    "n": 9
    },
    {
     "series": "oil",
@@ -5553,2147 +5610,1433 @@
     "threshold_variant": "T_excl",
     "best_rules": "R2, always",
     "best_loss": 3,
-    "s": 0.667
+    "s": 0.667,
+    "bad": 6,
+    "n": 9
    }
   ],
-  "value_curve": [
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.05,
-    "V": -7.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.05,
-    "V": -14.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.05,
-    "V": -3.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.05,
-    "V": -3.6
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.1,
-    "V": -3.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.1,
-    "V": -6.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.1,
-    "V": -1.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.1,
-    "V": -1.6
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.15,
-    "V": -1.667
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.15,
-    "V": -3.533
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.15,
-    "V": -0.533
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.15,
-    "V": -0.933
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.2,
-    "V": -1.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.2,
-    "V": -2.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.2,
-    "V": -0.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.2,
-    "V": -0.4
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.25,
-    "V": -0.6
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.25,
-    "V": -1.4
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.25,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.25,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.3,
-    "V": -0.333
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.3,
-    "V": -0.867
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.3,
-    "V": 0.133
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.3,
-    "V": 0.133
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.35,
-    "V": -0.143
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.35,
-    "V": -0.486
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.35,
-    "V": 0.229
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.35,
-    "V": 0.429
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.4,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.4,
-    "V": -0.2
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.4,
-    "V": 0.3
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.4,
-    "V": 0.5
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.45,
-    "V": 0.091
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.45,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.45,
-    "V": 0.341
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.45,
-    "V": 0.045
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.5,
-    "V": 0.25
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.55,
-    "V": -0.111
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.55,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.55,
-    "V": 0.139
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.55,
-    "V": -0.056
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.6,
-    "V": -0.25
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.6,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.6,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.6,
-    "V": -0.125
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.65,
-    "V": -0.429
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.65,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.65,
-    "V": -0.179
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.65,
-    "V": -0.214
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.7,
-    "V": -0.667
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.7,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.7,
-    "V": -0.417
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.7,
-    "V": -0.333
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.75,
-    "V": -1.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.75,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.75,
-    "V": -0.75
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.75,
-    "V": -0.5
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.8,
-    "V": -1.5
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.8,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.8,
-    "V": -1.25
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.8,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.85,
-    "V": -2.333
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.85,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.85,
-    "V": -2.083
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.85,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.9,
-    "V": -4.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.9,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.9,
-    "V": -3.75
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.9,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.95,
-    "V": -9.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.95,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.95,
-    "V": -8.75
-   },
-   {
-    "series": "food",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.95,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.05,
-    "V": -7.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.05,
-    "V": -14.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.05,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.05,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.1,
-    "V": -3.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.1,
-    "V": -6.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.1,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.1,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.15,
-    "V": -1.667
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.15,
-    "V": -3.533
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.15,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.15,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.2,
-    "V": -1.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.2,
-    "V": -2.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.2,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.2,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.25,
-    "V": -0.6
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.25,
-    "V": -1.4
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.25,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.25,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.3,
-    "V": -0.333
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.3,
-    "V": -0.867
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.3,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.3,
-    "V": 0.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.35,
-    "V": -0.143
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.35,
-    "V": -0.486
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.35,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.35,
-    "V": 0.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.4,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.4,
-    "V": -0.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.4,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.4,
-    "V": 0.2
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.45,
-    "V": 0.091
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.45,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.45,
-    "V": -0.023
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.45,
-    "V": -0.068
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.5,
-    "V": -0.25
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.5,
-    "V": -0.25
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.55,
-    "V": -0.111
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.55,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.55,
-    "V": -0.528
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.55,
-    "V": -0.667
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.6,
-    "V": -0.25
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.6,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.6,
-    "V": -0.875
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.6,
-    "V": -0.5
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.65,
-    "V": -0.429
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.65,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.65,
-    "V": -1.321
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.65,
-    "V": -0.214
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.7,
-    "V": -0.667
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.7,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.7,
-    "V": -1.917
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.7,
-    "V": -0.333
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.75,
-    "V": -1.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.75,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.75,
-    "V": -2.75
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.75,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.8,
-    "V": -1.5
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.8,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.8,
-    "V": -4.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.8,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.85,
-    "V": -2.333
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.85,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.85,
-    "V": -6.083
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.85,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.9,
-    "V": -4.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.9,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.9,
-    "V": -10.25
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.9,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.95,
-    "V": -9.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.95,
-    "V": 0.0
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.95,
-    "V": -22.75
-   },
-   {
-    "series": "food",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.95,
-    "V": 0.0
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.05,
-    "V": -6.9
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.05,
-    "V": -6.971
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.05,
-    "V": -2.314
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.05,
-    "V": -1.071
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.1,
-    "V": -2.9
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.1,
-    "V": -2.829
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.1,
-    "V": -0.743
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.1,
-    "V": -0.643
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.15,
-    "V": -1.567
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.15,
-    "V": -1.448
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.15,
-    "V": -0.219
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.15,
-    "V": -0.257
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.2,
-    "V": -0.9
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.2,
-    "V": -0.757
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.2,
-    "V": 0.043
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.2,
-    "V": -0.029
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.25,
-    "V": -0.5
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.25,
-    "V": -0.343
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.25,
-    "V": 0.2
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.25,
-    "V": 0.2
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.3,
-    "V": -0.233
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.3,
-    "V": -0.067
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.3,
-    "V": 0.305
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.3,
-    "V": 0.295
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.35,
-    "V": -0.043
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.35,
-    "V": 0.131
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.35,
-    "V": 0.38
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.35,
-    "V": 0.306
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.4,
-    "V": -0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.4,
-    "V": 0.114
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.4,
-    "V": 0.307
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.4,
-    "V": 0.289
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.45,
-    "V": -0.189
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.45,
-    "V": 0.086
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.45,
-    "V": 0.215
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.45,
-    "V": 0.172
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.5,
-    "V": -0.289
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.5,
-    "V": 0.053
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.5,
-    "V": 0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.5,
-    "V": 0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.55,
-    "V": -0.412
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.55,
-    "V": 0.012
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.55,
-    "V": -0.029
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.55,
-    "V": 0.059
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.6,
-    "V": -0.566
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.6,
-    "V": -0.04
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.6,
-    "V": -0.197
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.6,
-    "V": -0.013
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.65,
-    "V": -0.763
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.65,
-    "V": -0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.65,
-    "V": -0.413
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.65,
-    "V": -0.034
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.7,
-    "V": -1.026
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.7,
-    "V": -0.193
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.7,
-    "V": -0.702
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.7,
-    "V": -0.149
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.75,
-    "V": -1.395
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.75,
-    "V": -0.316
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.75,
-    "V": -1.105
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.75,
-    "V": -0.158
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.8,
-    "V": -1.947
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.8,
-    "V": -0.5
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.8,
-    "V": -1.71
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.8,
-    "V": -0.184
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.85,
-    "V": -2.868
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.85,
-    "V": -0.807
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.85,
-    "V": -2.719
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.85,
-    "V": -0.044
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.9,
-    "V": -4.71
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.9,
-    "V": -1.421
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.9,
-    "V": -4.737
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.9,
-    "V": 0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R0",
-    "alpha": 0.95,
-    "V": -10.237
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R1",
-    "alpha": 0.95,
-    "V": -3.263
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2",
-    "alpha": 0.95,
-    "V": -10.79
-   },
-   {
-    "series": "ALL",
-    "moment": "feb",
-    "rule": "R2_opt",
-    "alpha": 0.95,
-    "V": 0.053
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.05,
-    "V": -6.9
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.05,
-    "V": -8.8
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.05,
-    "V": -2.5
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.05,
-    "V": -0.7
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.1,
-    "V": -2.9
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.1,
-    "V": -3.657
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.1,
-    "V": -0.929
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.1,
-    "V": -0.157
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.15,
-    "V": -1.567
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.15,
-    "V": -1.943
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.15,
-    "V": -0.405
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.15,
-    "V": -0.143
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.2,
-    "V": -0.9
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.2,
-    "V": -1.086
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.2,
-    "V": -0.143
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.2,
-    "V": -0.086
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.25,
-    "V": -0.5
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.25,
-    "V": -0.571
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.25,
-    "V": 0.014
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.25,
-    "V": 0.014
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.3,
-    "V": -0.233
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.3,
-    "V": -0.229
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.3,
-    "V": 0.119
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.3,
-    "V": 0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.35,
-    "V": -0.043
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.35,
-    "V": 0.016
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.35,
-    "V": 0.194
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.35,
-    "V": 0.233
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.4,
-    "V": -0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.4,
-    "V": 0.018
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.4,
-    "V": 0.079
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.4,
-    "V": 0.184
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.45,
-    "V": -0.189
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.45,
-    "V": 0.01
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.45,
-    "V": -0.065
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.45,
-    "V": 0.014
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.5,
-    "V": -0.289
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.5,
-    "V": -0.237
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.5,
-    "V": 0.0
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.55,
-    "V": -0.412
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.55,
-    "V": -0.012
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.55,
-    "V": -0.447
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.55,
-    "V": -0.164
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.6,
-    "V": -0.566
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.6,
-    "V": -0.026
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.6,
-    "V": -0.711
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.6,
-    "V": -0.224
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.65,
-    "V": -0.763
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.65,
-    "V": -0.045
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.65,
-    "V": -1.049
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.65,
-    "V": -0.139
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.7,
-    "V": -1.026
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.7,
-    "V": -0.07
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.7,
-    "V": -1.5
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.7,
-    "V": -0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.75,
-    "V": -1.395
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.75,
-    "V": -0.105
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.75,
-    "V": -2.132
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.75,
-    "V": -0.026
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.8,
-    "V": -1.947
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.8,
-    "V": -0.158
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.8,
-    "V": -3.079
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.8,
-    "V": -0.079
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.85,
-    "V": -2.868
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.85,
-    "V": -0.246
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.85,
-    "V": -4.658
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.85,
-    "V": -0.149
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.9,
-    "V": -4.71
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.9,
-    "V": -0.421
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.9,
-    "V": -7.816
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.9,
-    "V": -0.237
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R0",
-    "alpha": 0.95,
-    "V": -10.237
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R1",
-    "alpha": 0.95,
-    "V": -0.947
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2",
-    "alpha": 0.95,
-    "V": -17.29
-   },
-   {
-    "series": "ALL",
-    "moment": "nov",
-    "rule": "R2_opt",
-    "alpha": 0.95,
-    "V": -0.5
+  "value_curve": {
+   "alphas": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+   ],
+   "curves": [
+    {
+     "series": "food",
+     "moment": "feb",
+     "rule": "R0",
+     "V": [
+      -7.0,
+      -3.0,
+      -1.667,
+      -1.0,
+      -0.6,
+      -0.333,
+      -0.143,
+      0.0,
+      0.091,
+      0.0,
+      -0.111,
+      -0.25,
+      -0.429,
+      -0.667,
+      -1.0,
+      -1.5,
+      -2.333,
+      -4.0,
+      -9.0
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "feb",
+     "rule": "R1",
+     "V": [
+      -14.2,
+      -6.2,
+      -3.533,
+      -2.2,
+      -1.4,
+      -0.867,
+      -0.486,
+      -0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "feb",
+     "rule": "R2",
+     "V": [
+      -3.2,
+      -1.2,
+      -0.533,
+      -0.2,
+      0.0,
+      0.133,
+      0.229,
+      0.3,
+      0.341,
+      0.25,
+      0.139,
+      0.0,
+      -0.179,
+      -0.417,
+      -0.75,
+      -1.25,
+      -2.083,
+      -3.75,
+      -8.75
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "feb",
+     "rule": "R2_opt",
+     "V": [
+      -3.6,
+      -1.6,
+      -0.933,
+      -0.4,
+      0.0,
+      0.133,
+      0.429,
+      0.5,
+      0.045,
+      0.0,
+      -0.056,
+      -0.125,
+      -0.214,
+      -0.333,
+      -0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "nov",
+     "rule": "R0",
+     "V": [
+      -7.0,
+      -3.0,
+      -1.667,
+      -1.0,
+      -0.6,
+      -0.333,
+      -0.143,
+      0.0,
+      0.091,
+      0.0,
+      -0.111,
+      -0.25,
+      -0.429,
+      -0.667,
+      -1.0,
+      -1.5,
+      -2.333,
+      -4.0,
+      -9.0
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "nov",
+     "rule": "R1",
+     "V": [
+      -14.2,
+      -6.2,
+      -3.533,
+      -2.2,
+      -1.4,
+      -0.867,
+      -0.486,
+      -0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "nov",
+     "rule": "R2",
+     "V": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.023,
+      -0.25,
+      -0.528,
+      -0.875,
+      -1.321,
+      -1.917,
+      -2.75,
+      -4.0,
+      -6.083,
+      -10.25,
+      -22.75
+     ]
+    },
+    {
+     "series": "food",
+     "moment": "nov",
+     "rule": "R2_opt",
+     "V": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.2,
+      -0.068,
+      -0.25,
+      -0.667,
+      -0.5,
+      -0.214,
+      -0.333,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "feb",
+     "rule": "R0",
+     "V": [
+      -6.9,
+      -2.9,
+      -1.567,
+      -0.9,
+      -0.5,
+      -0.233,
+      -0.043,
+      -0.105,
+      -0.189,
+      -0.289,
+      -0.412,
+      -0.566,
+      -0.763,
+      -1.026,
+      -1.395,
+      -1.947,
+      -2.868,
+      -4.71,
+      -10.237
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "feb",
+     "rule": "R1",
+     "V": [
+      -6.971,
+      -2.829,
+      -1.448,
+      -0.757,
+      -0.343,
+      -0.067,
+      0.131,
+      0.114,
+      0.086,
+      0.053,
+      0.012,
+      -0.04,
+      -0.105,
+      -0.193,
+      -0.316,
+      -0.5,
+      -0.807,
+      -1.421,
+      -3.263
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "feb",
+     "rule": "R2",
+     "V": [
+      -2.314,
+      -0.743,
+      -0.219,
+      0.043,
+      0.2,
+      0.305,
+      0.38,
+      0.307,
+      0.215,
+      0.105,
+      -0.029,
+      -0.197,
+      -0.413,
+      -0.702,
+      -1.105,
+      -1.71,
+      -2.719,
+      -4.737,
+      -10.79
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "feb",
+     "rule": "R2_opt",
+     "V": [
+      -1.071,
+      -0.643,
+      -0.257,
+      -0.029,
+      0.2,
+      0.295,
+      0.306,
+      0.289,
+      0.172,
+      0.105,
+      0.059,
+      -0.013,
+      -0.034,
+      -0.149,
+      -0.158,
+      -0.184,
+      -0.044,
+      0.105,
+      0.053
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "nov",
+     "rule": "R0",
+     "V": [
+      -6.9,
+      -2.9,
+      -1.567,
+      -0.9,
+      -0.5,
+      -0.233,
+      -0.043,
+      -0.105,
+      -0.189,
+      -0.289,
+      -0.412,
+      -0.566,
+      -0.763,
+      -1.026,
+      -1.395,
+      -1.947,
+      -2.868,
+      -4.71,
+      -10.237
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "nov",
+     "rule": "R1",
+     "V": [
+      -8.8,
+      -3.657,
+      -1.943,
+      -1.086,
+      -0.571,
+      -0.229,
+      0.016,
+      0.018,
+      0.01,
+      0.0,
+      -0.012,
+      -0.026,
+      -0.045,
+      -0.07,
+      -0.105,
+      -0.158,
+      -0.246,
+      -0.421,
+      -0.947
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "nov",
+     "rule": "R2",
+     "V": [
+      -2.5,
+      -0.929,
+      -0.405,
+      -0.143,
+      0.014,
+      0.119,
+      0.194,
+      0.079,
+      -0.065,
+      -0.237,
+      -0.447,
+      -0.711,
+      -1.049,
+      -1.5,
+      -2.132,
+      -3.079,
+      -4.658,
+      -7.816,
+      -17.29
+     ]
+    },
+    {
+     "series": "ALL",
+     "moment": "nov",
+     "rule": "R2_opt",
+     "V": [
+      -0.7,
+      -0.157,
+      -0.143,
+      -0.086,
+      0.014,
+      0.105,
+      0.233,
+      0.184,
+      0.014,
+      0.0,
+      -0.164,
+      -0.224,
+      -0.139,
+      -0.105,
+      -0.026,
+      -0.079,
+      -0.149,
+      -0.237,
+      -0.5
+     ]
+    }
+   ]
+  }
+ },
+ "items_def": "медиана накопленного роста цен за январь–апрель по сезонам 2011–2026 без шоковых лет 2015, 2016, 2022 (outputs/eda_summary.csv, src/explore.py)",
+ "models_compare": [
+  {
+   "h": 1,
+   "loss_ar1": 1.092,
+   "loss_sarima": 1.046,
+   "loss_ets": 1.1,
+   "loss_combo": 1.028,
+   "combo_vs_ar1_pct": -5.9,
+   "dm_pvalue": 0.023,
+   "n": 153
+  },
+  {
+   "h": 3,
+   "loss_ar1": 1.288,
+   "loss_sarima": 1.334,
+   "loss_ets": 1.369,
+   "loss_combo": 1.193,
+   "combo_vs_ar1_pct": -7.4,
+   "dm_pvalue": 0.149,
+   "n": 151
+  }
+ ],
+ "season_path": [
+  {
+   "month": "2027-01",
+   "cum_point": 1.12
+  },
+  {
+   "month": "2027-02",
+   "cum_point": 2.2
+  },
+  {
+   "month": "2027-03",
+   "cum_point": 3.28
+  },
+  {
+   "month": "2027-04",
+   "cum_point": 4.21
+  }
+ ],
+ "products_extra": {
+  "best_rule": [
+   {
+    "series": "food",
+    "threshold_variant": "T_all",
+    "best_rules": "R2, always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "potato",
+    "threshold_variant": "T_all",
+    "best_rules": "R1, never",
+    "best_loss": 6,
+    "bad": 2,
+    "n": 9
+   },
+   {
+    "series": "cabbage",
+    "threshold_variant": "T_all",
+    "best_rules": "R1, never",
+    "best_loss": 6,
+    "bad": 2,
+    "n": 9
+   },
+   {
+    "series": "onion",
+    "threshold_variant": "T_all",
+    "best_rules": "always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "carrot",
+    "threshold_variant": "T_all",
+    "best_rules": "R2, always",
+    "best_loss": 3,
+    "bad": 6,
+    "n": 9
+   },
+   {
+    "series": "flour",
+    "threshold_variant": "T_all",
+    "best_rules": "R2, always",
+    "best_loss": 5,
+    "bad": 4,
+    "n": 9
+   },
+   {
+    "series": "sugar",
+    "threshold_variant": "T_all",
+    "best_rules": "R1, never",
+    "best_loss": 6,
+    "bad": 2,
+    "n": 9
+   },
+   {
+    "series": "eggs",
+    "threshold_variant": "T_all",
+    "best_rules": "always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "beef",
+    "threshold_variant": "T_all",
+    "best_rules": "R1, R2, never",
+    "best_loss": 3,
+    "bad": 1,
+    "n": 9
+   },
+   {
+    "series": "chicken",
+    "threshold_variant": "T_all",
+    "best_rules": "always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "milk",
+    "threshold_variant": "T_all",
+    "best_rules": "R1",
+    "best_loss": 3,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "oil",
+    "threshold_variant": "T_all",
+    "best_rules": "always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "food",
+    "threshold_variant": "T_excl",
+    "best_rules": "R2, always",
+    "best_loss": 5,
+    "bad": 4,
+    "n": 9
+   },
+   {
+    "series": "potato",
+    "threshold_variant": "T_excl",
+    "best_rules": "R1, R2, never",
+    "best_loss": 6,
+    "bad": 2,
+    "n": 9
+   },
+   {
+    "series": "cabbage",
+    "threshold_variant": "T_excl",
+    "best_rules": "R1, R2, never",
+    "best_loss": 6,
+    "bad": 2,
+    "n": 9
+   },
+   {
+    "series": "onion",
+    "threshold_variant": "T_excl",
+    "best_rules": "always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "carrot",
+    "threshold_variant": "T_excl",
+    "best_rules": "R2, always",
+    "best_loss": 3,
+    "bad": 6,
+    "n": 9
+   },
+   {
+    "series": "flour",
+    "threshold_variant": "T_excl",
+    "best_rules": "R2",
+    "best_loss": 3,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "sugar",
+    "threshold_variant": "T_excl",
+    "best_rules": "never",
+    "best_loss": 6,
+    "bad": 2,
+    "n": 9
+   },
+   {
+    "series": "eggs",
+    "threshold_variant": "T_excl",
+    "best_rules": "always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "beef",
+    "threshold_variant": "T_excl",
+    "best_rules": "R1, R2, never",
+    "best_loss": 3,
+    "bad": 1,
+    "n": 9
+   },
+   {
+    "series": "chicken",
+    "threshold_variant": "T_excl",
+    "best_rules": "R2, always",
+    "best_loss": 6,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "milk",
+    "threshold_variant": "T_excl",
+    "best_rules": "R1",
+    "best_loss": 3,
+    "bad": 3,
+    "n": 9
+   },
+   {
+    "series": "oil",
+    "threshold_variant": "T_excl",
+    "best_rules": "R2, always",
+    "best_loss": 3,
+    "bad": 6,
+    "n": 9
+   }
+  ],
+  "s_star": [
+   {
+    "item": "potato",
+    "s_star": 8.6,
+    "s_star10": -2.8,
+    "k_loss": 2,
+    "n_errors": 12,
+    "loss": 0.1
+   },
+   {
+    "item": "onion",
+    "s_star": 5.1,
+    "s_star10": -5.7,
+    "k_loss": 4,
+    "n_errors": 12,
+    "loss": 0.07
+   },
+   {
+    "item": "carrot",
+    "s_star": 4.1,
+    "s_star10": -0.8,
+    "k_loss": 2,
+    "n_errors": 12,
+    "loss": 0.1
+   },
+   {
+    "item": "cabbage",
+    "s_star": 11.6,
+    "s_star10": 2.7,
+    "k_loss": 0,
+    "n_errors": 12,
+    "loss": 0.07
    }
   ]
  },
- "items_def": "медиана накопленного роста цен за январь–апрель по сезонам 2011–2026 без шоковых лет 2015, 2016, 2022 (outputs/eda_summary.csv, src/explore.py)",
+ "ifpa_signal_brief": [
+  {
+   "series": "food",
+   "series_ru": "Продовольственные товары (основной ряд)",
+   "seasons": "2018–2026",
+   "n_seasons": 9,
+   "bad_seasons": 4,
+   "ifpa_oct_hits": 1,
+   "ifpa_oct_false_alarms": 0,
+   "ifpa_oct_misses": 3,
+   "ifpa_oct_loss_3to1": 9,
+   "q75_loss_3to1": 5,
+   "never_loss_3to1": 12
+  },
+  {
+   "series": "ALL",
+   "series_ru": "Все 12 рядов",
+   "seasons": "2018–2026",
+   "n_seasons": 108,
+   "bad_seasons": 38,
+   "ifpa_oct_hits": 4,
+   "ifpa_oct_false_alarms": 14,
+   "ifpa_oct_misses": 34,
+   "ifpa_oct_loss_3to1": 116,
+   "q75_loss_3to1": 69,
+   "never_loss_3to1": 114
+  }
+ ],
+ "sources": [
+  {
+   "id": "L01",
+   "series": "ИПЦ продовольственные товары м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L02",
+   "series": "ИПЦ картофель м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L03",
+   "series": "ИПЦ капуста белокочанная м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L04",
+   "series": "ИПЦ лук репчатый м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L05",
+   "series": "ИПЦ морковь м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L06",
+   "series": "ИПЦ сахар м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L07",
+   "series": "ИПЦ говядина м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L08",
+   "series": "ИПЦ окорочка куриные м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L09",
+   "series": "ИПЦ яйца (группа) м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L10",
+   "series": "ИПЦ мука м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L11",
+   "series": "ИПЦ молоко питьевое (группа) м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L12",
+   "series": "ИПЦ масло подсолнечное м/м по регионам",
+   "source": "БНС (Талдау)",
+   "url": "https://taldau.stat.gov.kz/ru",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L13",
+   "series": "ИПЦ и производные показатели январь 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/281087/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L14",
+   "series": "ИПЦ и производные показатели февраль 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/281451/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L15",
+   "series": "ИПЦ и производные показатели март 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/341259/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L16",
+   "series": "ИПЦ и производные показатели апрель 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/346508/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L17",
+   "series": "ИПЦ и производные показатели май 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/346893/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L18",
+   "series": "ИПЦ и производные показатели июнь 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/347713/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L19",
+   "series": "ИПЦ и производные показатели июль 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/335767/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L20",
+   "series": "ИПЦ и производные показатели август 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/347967/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L21",
+   "series": "ИПЦ и производные показатели сентябрь 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/353607/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L22",
+   "series": "ИПЦ и производные показатели октябрь 2026",
+   "source": "БНС",
+   "url": "https://stat.gov.kz/api/iblock/element/355083/file/ru/",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L23",
+   "series": "FAO Food Price Index и 5 подиндексов (номинальные м/м)",
+   "source": "FAO",
+   "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "L24",
+   "series": "Официальные курсы USD/KZT и RUB/KZT (дневные)",
+   "source": "Национальный Банк РК",
+   "url": "https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut",
+   "downloaded": "2026-11-22"
+  },
+  {
+   "id": "D1",
+   "series": "Средние цены и недельный индекс цен на социально-значимые продовольственные товары, г. Алматы; неделя, 01.11.2022–25.11.2026 (213 выпусков); цена — тенге за кг (литр, десяток), индекс — % к прошлой неделе",
+   "source": "БНС АСПиР РК (stat.gov.kz, «Индекс цен и средние цены на социально-значимые продовольственные товары в РК»)",
+   "url": "https://stat.gov.kz/ru/industries/economy/prices/spreadsheets/?name=19060",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D2",
+   "series": "Средние розничные цены на основные продовольственные товары по городам РК и Республике Казахстан; месяц, 01.2016–10.2026 (130 месяцев, 76 товаров, 20 городов + РК); тенге за кг (литр, десяток, банка)",
+   "source": "БНС АСПиР РК (stat.gov.kz): «Розничные цены на основные продовольственные товары в РК» (2016–2022), «Розничные цены на отдельные товары и услуги в РК», лист «1» (2023–2026)",
+   "url": "https://stat.gov.kz/ru/industries/economy/prices/spreadsheets/?name=27147",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D3",
+   "series": "Валовой сбор: картофель и овощи открытого и закрытого грунта по РК и всем регионам, год, 2004–2025 (основной ряд); морковь, лук, капуста по регионам за 2022, 2024, 2025; в источнике тыс. тонн (А, Б) и центнеры (В), в CSV — тонны; 2026 не включён (БНС — 29.01.2027)",
+   "source": "БНС АСПиР РК (stat.gov.kz): А — динамическая таблица «Валовый сбор основных сельскохозяйственных культур»; Б — «Уточненная посевная площадь, урожайность и валовый сбор основных с/х культур» (сверка по РК); В — том 2 «Валовый сбор сельскохозяйственных культур в РК за ГГГГ год», лист 7",
+   "url": "https://stat.gov.kz/api/iblock/element/8154/file/ru/",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D4a",
+   "series": "Баланс ресурсов и использования картофеля (производство, импорт, экспорт, потери, произв. потребление, личное потребление, на душу, изменение запасов), РК, 2021–2025; тыс. тонн → тонны",
+   "source": "БНС АСПиР РК: «Баланс ресурсов и использования основных продуктов сельского хозяйства РК (2025 год)», лист 6 (релиз 28.08.2026)",
+   "url": "https://stat.gov.kz/api/iblock/element/335599/file/ru/",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D4b",
+   "series": "Экспорт и импорт капусты, капусты белокочанной, моркови, лука, картофеля, РК, январь–сентябрь 2025 и 2026; тонны",
+   "source": "БНС АСПиР РК: «Ресурсы и использование отдельных видов продукции (товаров) и сырья в РК (январь–сентябрь 2026)», лист 2 (релиз 20.11.2026)",
+   "url": "https://stat.gov.kz/api/iblock/element/355047/file/ru/",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D4c",
+   "series": "Экспорт и импорт ТН ВЭД 0701, 0703, 0704, 0706 (4 знака), РК, 2015–2025 (+ январь–сентябрь 2026); тонны",
+   "source": "БНС АСПиР РК: динамическая таблица «Экспорт и импорт продукции растениеводства» (обновлена 16.11.2026)",
+   "url": "https://stat.gov.kz/api/iblock/element/4099/file/ru/",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D4d",
+   "series": "Прогноз балансов лука репчатого и картофеля, РК: экспорт, импорт, производство, потери и произв. потребление (одной строкой), потребление населением и на душу; 2022–2025 (выпуски 2025) и 2022–2026 (выпуск 29.10.2026); тонны",
+   "source": "МСХ РК совместно с НИБ «Зерновые и масличные культуры. Казахстан»: gov.kz, выпуски 29.07, 27.08, 30.09, 25.11.2025; выпуск 29.10.2026 — перепечатка gurk.kz",
+   "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1041861?lang=ru",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D4e",
+   "series": "FAOSTAT Food Balances, Казахстан: картофель, лук, прочие овощи, население; 2010–2024; тыс. тонн → тонны",
+   "source": "FAO FAOSTAT, Food Balances (2010-), bulk Asia",
+   "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Asia.zip",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D7",
+   "series": "ИПЦ «Продовольственные товары», г. Астана и г. Шымкент (и г. Алматы для сверки), м/м, «отчетный период к предыдущему периоду»; месяц, 01.2011–10.2026 (Шымкент с 06.2018); %",
+   "source": "БНС (Талдау), показатель 703076 «Индекс потребительских цен», через внутренний API (GetIndexTreeData)",
+   "url": "https://taldau.stat.gov.kz/ru/NewIndex/GetIndex/703076",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D3t",
+   "series": "Валовой сбор: картофель, капуста, лук репчатый, морковь столовая, РК и области, все категории хозяйств; год, 2000–2020 (позже в Талдау нет); килограммы → тонны",
+   "source": "БНС (Талдау), показатель 701275 «валовой сбор отдельных с/х культур в первоначально оприходованном весе», внутренний API",
+   "url": "https://taldau.stat.gov.kz/ru/NewIndex/GetIndex/701275",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D5",
+   "series": "Потребление основных продуктов питания населением (обследование домашних хозяйств), в среднем на душу; год, 2001–2025; РК и регионы; кг на человека в год (яйца — штуки)",
+   "source": "БНС, «Статистика уровня жизни», динамическая таблица «Потребление основных продуктов питания населением (годовые)», КСП 645101 (обновлена 28.04.2026)",
+   "url": "https://stat.gov.kz/api/iblock/element/5615/file/ru/",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D6",
+   "series": "Численность населения на начало периода, РК и регионы; на 1 января 2009–2026 и на 1-е число месяца 01.2024–10.2026; человек",
+   "source": "БНС, «Демографическая статистика», динамические таблицы «Численность населения (по годам)» (id 6584, 11.08.2026) и «(по месяцам)» (id 6589, 10.11.2026), КСП 611101",
+   "url": "https://stat.gov.kz/api/iblock/element/6584/file/ru/",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D8",
+   "series": "Эффект переноса номинального курса (USD, RUB) на ИПЦ и компоненты, VAR, 01.2011–10.2024; п.п. на 1% обесценения за 12 месяцев",
+   "source": "НБРК, Сейдазов Б., Экономическое исследование № 2024-12 (декабрь 2024)",
+   "url": "https://nationalbank.kz/file/download/106586 (EN)",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "R1",
+   "series": "Типовые правила реализации механизмов стабилизации цен на СЗПТ: доля закупки овощей, скидка, сроки форвардов, доля бюджета, срок решения об интервенции",
+   "source": "Приказ Министра сельского хозяйства РК от 29.07.2019 № 280 (ред. приказа № 464 от 12.12.2025, с 31.12.2025), НЦПС «Әділет»",
+   "url": "https://adilet.zan.kz/rus/docs/V1900019123",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "D9",
+   "series": "ИПЦ «Товары и услуги», г. Алматы и РК, месяц, к предыдущему периоду, 01.2011–10.2026",
+   "source": "БНС, «Талдау», показатель 703076 (разрезы 67, 848, 2753; термы 741880, 2695730, 4772381)",
+   "url": "https://taldau.stat.gov.kz/ru/NewIndex/GetIndex/703076",
+   "downloaded": "2026-11-29"
+  },
+  {
+   "id": "M1",
+   "series": "Методика индикатора ЦУР 2.c.1 «Indicator of food price anomalies» (IFPA): CQGR, CAGR, γ = 0,4, пороги 0,5 и 1σ",
+   "source": "FAO, SDG indicator metadata 2.c.1 (обновлено 2024-07-29)",
+   "url": "https://unstats.un.org/sdgs/metadata/files/Metadata-02-0C-01.pdf",
+   "downloaded": "2026-11-29"
+  }
+ ],
+ "decisions_index": [
+  {
+   "id": "D01",
+   "kind": "решение",
+   "what": "Тема — риск цен на продукты в межсезонье, решение стабфонда СПК «Алматы»",
+   "why": "решение публичное и повторяется каждый год, данные месячные",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D02",
+   "kind": "решение",
+   "what": "Порог по верхней границе 80%-интервала",
+   "why": "стабфонд защищается от плохого сценария, а не от среднего",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D03",
+   "kind": "решение",
+   "what": "Асимметричная потеря 3:1",
+   "why": "дефицит дороже хранения; коэффициент — допущение",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D04",
+   "kind": "решение",
+   "what": "Целевой ряд — ИПЦ продуктов, г. Алматы",
+   "why": "решение принимает городской стабфонд; ряд полный",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D05",
+   "kind": "решение",
+   "what": "Группы товаров вместо отдельных позиций",
+   "why": "у позиций ряды разорваны сменой классификации",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D06",
+   "kind": "решение",
+   "what": "Исключены хлеб и Рамазан",
+   "why": "ряд хлеба разорван; Рамазан — мало наблюдений",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D07",
+   "kind": "решение",
+   "what": "Годовая инфляция — из официальных данных",
+   "why": "перемножение округлённых месячных индексов даёт ошибку",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D1",
+   "kind": "отклонение",
+   "what": "Правило решения: осторожная оценка (квантиль 0,75) вместо точки",
+   "why": "при потере 3:1 оптимален квантиль 0,75; точечное правило противоречило функции потерь",
+   "changes_conclusion": "да: из ноября сигнал есть, рекомендация — страховка; исправлено двойное округление (5,79 → 5,78)",
+   "where": "prereg/deviations.md"
+  },
+  {
+   "id": "D2",
+   "kind": "отклонение",
+   "what": "Прогнозы по 11 товарам той же методикой",
+   "why": "нужно для решения «что закупать»",
+   "changes_conclusion": "нет: в Reality Check не входят",
+   "where": "prereg/deviations.md"
+  },
+  {
+   "id": "D2a",
+   "kind": "отклонение",
+   "what": "Уточнение правила порога 4,88%: без шоковых лет",
+   "why": "формулировка prereg не упоминала исключение шоковых лет",
+   "changes_conclusion": "нет: число не меняется",
+   "where": "prereg/deviations.md"
+  },
+  {
+   "id": "D08",
+   "kind": "решение",
+   "what": "Потребление овощей на человека для калькулятора",
+   "why": "значение БНС «на душу» внутренне не согласовано",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D09",
+   "kind": "решение",
+   "what": "Картофель — потребление г. Алматы по обследованию домохозяйств",
+   "why": "калькулятор считает закупку для города",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D10",
+   "kind": "решение",
+   "what": "Единая база «потребление г. Алматы» для калькулятора",
+   "why": "все четыре овоща на одной базе (коэффициент Алматы/РК — допущение)",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D11",
+   "kind": "решение",
+   "what": "Прогнозы по товарам без подбора модели под товар",
+   "why": "подбор под историю дал бы слишком оптимистичный результат",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D12",
+   "kind": "решение",
+   "what": "Формулировка «от сезонной нормы почти не отличается»",
+   "why": "маленький выигрыш — в пределах случайности",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D13",
+   "kind": "решение",
+   "what": "Порог в основном сезонном бэктесте — открытый вопрос",
+   "why": "порог в бэктесте и порог 4,88% считались по-разному",
+   "changes_conclusion": "закрыт в D18",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D3",
+   "kind": "отклонение",
+   "what": "Модель ETS и среднее моделей",
+   "why": "проверить комбинацию; спецификация задана до результатов",
+   "changes_conclusion": "нет: основная модель не меняется (D15)",
+   "where": "prereg/deviations.md"
+  },
+  {
+   "id": "D14",
+   "kind": "решение",
+   "what": "Среднее моделей — равные веса без подбора",
+   "why": "короткий ряд; подобранные веса были бы шумными",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D15",
+   "kind": "решение",
+   "what": "Основная модель остаётся сезонной авторегрессией",
+   "why": "на месяц вперёд среднее моделей лучше; на сезонном решении — хуже",
+   "changes_conclusion": "нет",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D4",
+   "kind": "отклонение",
+   "what": "Светофор аномалий цен ФАО",
+   "why": "описательный сигнал текущей ситуации",
+   "changes_conclusion": "нет: в решение не входит",
+   "where": "prereg/deviations.md"
+  },
+  {
+   "id": "D16",
+   "kind": "решение",
+   "what": "Норма светофора — расширяющееся окно; шоковые годы не исключаются",
+   "why": "как в методике ФАО; без подглядывания",
+   "changes_conclusion": "—",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D17",
+   "kind": "решение",
+   "what": "Светофор — только описание; для решения о закупке не используется",
+   "why": "как сигнал дорогой весны хуже правила «всегда закупать»",
+   "changes_conclusion": "нет",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D18",
+   "kind": "отклонение и решение",
+   "what": "Ценность модели для решения: моменты решения, два порога, эталон «всегда закупать»",
+   "why": "проверить решение стабфонда на истории; закрыть D13",
+   "changes_conclusion": "да: в ноябре модель не лучше «всегда закупать»; её ценность — в оценке величины роста",
+   "where": "prereg/deviations.md; DECISIONS.md"
+  },
+  {
+   "id": "D19",
+   "kind": "отклонение и решение",
+   "what": "Наукаст по недельным ценам СЗПТ; мосты по овощам объявлены до расчёта",
+   "why": "проверить оценку месяца до публикации",
+   "changes_conclusion": "нет: корзина не точнее модели; по луку, моркови, капусте — справочно",
+   "where": "prereg/deviations.md; DECISIONS.md"
+  },
+  {
+   "id": "D20",
+   "kind": "решение",
+   "what": "Размер артефакта и проверка приёмки №8",
+   "why": "артефакт вырос после шагов 4–6",
+   "changes_conclusion": "нет (структура пересмотрена в D24)",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D21",
+   "kind": "решение",
+   "what": "Параметры калькулятора закупки и их источники",
+   "why": "стоимость хранения не установлена — ответ в виде порога окупаемости",
+   "changes_conclusion": "нет: прогноз не меняется",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D22",
+   "kind": "отклонение и решение",
+   "what": "Урожай как сигнал (объявлено до расчёта)",
+   "why": "проверить урожай как раннюю информацию",
+   "changes_conclusion": "нет: картофель формально полезен, но только справочно",
+   "where": "prereg/deviations.md; DECISIONS.md"
+  },
+  {
+   "id": "D23",
+   "kind": "решение",
+   "what": "Сценарий курса и города",
+   "why": "оценить чувствительность к девальвации и переносимость модели",
+   "changes_conclusion": "нет: сценарии — не прогноз",
+   "where": "DECISIONS.md"
+  },
+  {
+   "id": "D24",
+   "kind": "решение",
+   "what": "Структура сайта и разделение артефакта по страницам",
+   "why": "каждая страница грузит только свои данные; все числа — из артефакта",
+   "changes_conclusion": "нет",
+   "where": "DECISIONS.md"
+  }
+ ],
+ "data_problems": [
+  {
+   "id": "2.1",
+   "title": "Накопление ошибки округления (главная)"
+  },
+  {
+   "id": "2.2",
+   "title": "Смена классификации товаров"
+  },
+  {
+   "id": "2.3",
+   "title": "Ревизии FAO"
+  },
+  {
+   "id": "2.4",
+   "title": "Курсы в выходные"
+  },
+  {
+   "id": "2.7",
+   "title": "Разрыв в недельных ценах СЗПТ: новая корзина с 08.01.2026"
+  },
+  {
+   "id": "2.8",
+   "title": "2021-01 — методический разрыв в средних ценах БНС (D2)"
+  },
+  {
+   "id": "2.9",
+   "title": "Грязь источника D1 и D2 (stat.gov.kz)"
+  },
+  {
+   "id": "2.10",
+   "title": "Урожай (D3): 2023 — специальный пересмотр БНС учёта КФХ и хозяйств населения"
+  },
+  {
+   "id": "2.11",
+   "title": "Урожай (D3): смена границ регионов"
+  },
+  {
+   "id": "2.12",
+   "title": "Балансы ресурсов и использования овощей (D4)"
+  },
+  {
+   "id": "2.13",
+   "title": "Талдау: урожай 701275 и ИПЦ через API (D3t, D7)"
+  },
+  {
+   "id": "2.14",
+   "title": "Потребление на душу: обследование домохозяйств (D5) и спорные 103 кг картофеля"
+  },
+  {
+   "id": "2.15",
+   "title": "Население (D6) и статья НБРК (D8)"
+  },
+  {
+   "id": "2.16",
+   "title": "Решения по сопоставимости и нормам (29.11.2026)"
+  },
+  {
+   "id": "2.17",
+   "title": "Аномалии в ИПЦ товаров Алматы (рост больше 50% за месяц) — данные БНС, не ошибка разбора"
+  },
+  {
+   "id": "2.18",
+   "title": "Общий ИПЦ г. Алматы для реальных цен (шаг 4, 29.11.2026)"
+  },
+  {
+   "id": "2.19",
+   "title": "Недельные цены СЗПТ для наукаста: нет перекрывающейся недели на стыке корзин (шаг 6, 29.11.2026)"
+  },
+  {
+   "id": "2.20",
+   "title": "Средние розничные цены БНС против ИПЦ товара, Алматы, 2021-01 … 2026-10 (шаг 7, 30.11.2026)"
+  },
+  {
+   "id": "2.21",
+   "title": "Урожай для проверки D22 (шаг 8, 30.11.2026)"
+  }
+ ],
+ "redteam": [
+  {
+   "id": "А1",
+   "title": "Модель никогда не ловит плохие сезоны."
+  },
+  {
+   "id": "А2",
+   "title": "Запас до порога маленький."
+  },
+  {
+   "id": "А3",
+   "title": "Потеря 3:1 должна была сдвинуть решение."
+  },
+  {
+   "id": "А4",
+   "title": "Внешние шоки сейчас вероятнее, чем в среднем по истории."
+  },
+  {
+   "id": "Б1",
+   "title": "Порог 4,88% выбран произвольно."
+  },
+  {
+   "id": "Б2",
+   "title": "Цены в Алматы определяет не сезон, а НДС, курс и мировой рынок."
+  },
+  {
+   "id": "Б3",
+   "title": "Вы подогнали модель под историю."
+  },
+  {
+   "id": "Б4",
+   "title": "190 наблюдений и 14 параметров — переобучение."
+  },
+  {
+   "id": "Б5",
+   "title": "Данные пересматриваются, а бэктест сделан на текущих версиях."
+  },
+  {
+   "id": "Б6",
+   "title": "Индекс ИПЦ города — не то, что покупает стабфонд."
+  },
+  {
+   "id": "Б7",
+   "title": "Стабфонд не принимает решение по одному числу."
+  }
+ ],
+ "diagnostics": [
+  {
+   "model": "ar1_seasonal",
+   "lb12_p": 0.467,
+   "passes_lb12": true,
+   "asym_loss_h1": 1.092
+  },
+  {
+   "model": "ar1_drivers",
+   "lb12_p": 0.705,
+   "passes_lb12": true,
+   "asym_loss_h1": 1.519
+  },
+  {
+   "model": "sarima",
+   "lb12_p": 0.093,
+   "passes_lb12": true,
+   "asym_loss_h1": 1.046
+  },
+  {
+   "model": "ets_seasonal",
+   "lb12_p": 0.009,
+   "passes_lb12": false,
+   "asym_loss_h1": 1.1
+  }
+ ],
+ "backtest_info": {
+  "first_origin": "2014-01",
+  "horizon_months": 6,
+  "n_origins_h1": 153,
+  "loss_under": 3,
+  "loss_over": 1,
+  "min_past_errors": 24
+ },
  "headline": {
   "value_nov": {
    "r2_loss": 69,
    "always_loss": 70,
    "never_loss": 114,
    "gain_vs_always_pct": 1.0,
+   "gain_vs_never_pct": 39.0,
    "n": 108,
    "seasons": "2018–2026"
   },
@@ -7702,6 +7045,7 @@
    "always_loss": 70,
    "never_loss": 114,
    "gain_vs_always_pct": 20.0,
+   "gain_vs_never_pct": 51.0,
    "n": 108,
    "seasons": "2018–2026"
   },

@@ -6,6 +6,13 @@ const C = { carrot: "#F26B1D", steppe: "#5AAEE8", grey: "#3A4856", ink: "#E9EDF1
 const NS = "http://www.w3.org/2000/svg";
 const MONTHS = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
 const MON3 = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+/* Названия моделей по-русски (технические имена — только на странице «Методы», в скобках) */
+const MODEL_RU = { ar1_seasonal: "сезонная авторегрессия", sarima: "SARIMA", ets_seasonal: "экспоненциальное сглаживание",
+  combo_mean: "среднее моделей", seasonal_naive: "как в прошлом году", climatology: "сезонная норма",
+  seasonal_mean3: "среднее за 3 прошлых года", ar1_drivers: "сезонная авторегрессия + курс и мировые цены",
+  B0: "мост: недельные цены + прошлый месяц", B1: "мост: только недельные цены", B2: "мост: недельные цены + сезон" };
+const RULE_RU = { R0: "как в прошлом году", R1: "точечный прогноз", R2: "осторожная оценка (q75)", always: "всегда закупать", never: "никогда не закупать" };
+function ruleList(s) { return s.split(", ").map(r => RULE_RU[r] || r).join(" / "); }
 
 function num(x, d = 1) { return (x < 0 ? "−" : "") + Math.abs(x).toFixed(d).replace(".", ","); }
 function pct(x, d = 1) { return num(x, d) + "%"; }
@@ -23,6 +30,11 @@ function dmy(iso) { const [y, m, d] = iso.split("-"); return d ? `${d}.${m}.${y}
 function monthName(iso) { const [y, m] = iso.split("-"); return MONTHS[+m - 1] + " " + y; }
 /* Шапка и подвал одинаковые на всех страницах; даты — из core */
 function fillShell(A) {
+  // прокручиваемые таблицы и код доступны с клавиатуры (WCAG: scrollable-region-focusable)
+  document.querySelectorAll(".table-wrap, pre").forEach(e => {
+    e.tabIndex = 0; e.setAttribute("role", "region");
+    if (!e.getAttribute("aria-label")) e.setAttribute("aria-label", e.tagName === "PRE" ? "Команды, прокручиваются" : "Таблица, прокручивается по горизонтали");
+  });
   putAll("v-thru", monthName(A.meta.data_through));
   putAll("v-frozen", dmy(A.meta.frozen));
   putAll("v-built", dmy(A.meta.built));
@@ -39,12 +51,14 @@ function el(tag, attrs, parent, text) {
   if (text !== undefined) e.textContent = text;
   parent.appendChild(e); return e;
 }
+/* Очистить график, сохранив <title> — его читают экранные дикторы (aria-labelledby) */
+function clearSvg(svg) { [...svg.childNodes].forEach(n => { if (n.nodeName.toLowerCase() !== "title") svg.removeChild(n); }); }
 function widthOf(svg) { const p = svg.parentNode; return Math.max(280, Math.round((p && p.clientWidth) || svg.getBoundingClientRect().width) || 700); }
 function niceStep(range) { return range > 8 ? 2 : range > 3 ? 1 : 0.5; }
 
 /* Вертикальные столбцы. opts: colors, ref (линия порога), refLabel, band [i0,i1] (подсветка окна), height */
 function columns(svg, labels, values, opts = {}) {
-  svg.innerHTML = "";
+  clearSvg(svg);
   const W = widthOf(svg), H = opts.height || (W < 520 ? 210 : 250);
   const L = 32, R = 6, T = 16, B = 28;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -76,7 +90,7 @@ function columns(svg, labels, values, opts = {}) {
 
 /* Горизонтальные столбцы с подписью значения */
 function rows(svg, labels, values, colors) {
-  svg.innerHTML = "";
+  clearSvg(svg);
   const W = widthOf(svg), rh = 26, L = W < 520 ? 112 : 150, R = 44, T = 4;
   const H = T + rh * values.length + 4;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -88,24 +102,6 @@ function rows(svg, labels, values, colors) {
     el("rect", { x: Math.min(x(v), x(0)), y: yy + 5, width: Math.max(1.5, Math.abs(x(v) - x(0))), height: rh - 10, fill: colors[i] }, svg);
     el("text", { x: Math.max(x(v), x(0)) + 6, y: yy + 17, style: "font-size:12px" }, svg, num(v));
   });
-}
-
-/* Сценарий: та же формула, что ar1_seasonal в src/models.py.
-   nov — рост в ноябре; shock — добавка к каждому месяцу январь–апрель. Возвращает накопленный рост янв–апр, %. */
-function simulate(A, nov, shock) {
-  const M = A.model; let y = nov, cum = 1;
-  for (const m of [12, 1, 2, 3, 4]) {
-    y = M.m[m - 1] + M.phi * y + (m <= 4 ? shock : 0);
-    if (m <= 4) cum *= 1 + y / 100;
-  }
-  return (cum - 1) * 100;
-}
-/* Какой шок в месяц переводит центральный прогноз за порог (бисекция) */
-function shockToThreshold(A) {
-  const nov = A.forecast[0].point, thr = A.decision.threshold;
-  let a = -3, b = 5;
-  for (let k = 0; k < 50; k++) { const c = (a + b) / 2; if (simulate(A, nov, c) > thr) b = c; else a = c; }
-  return (a + b) / 2;
 }
 
 function redraw(fn) { let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fn, 150); }); }
@@ -121,7 +117,7 @@ function Stage(svg, A) {
   const hi = Math.max(...S.map(s => s.growth), D.janapr_hi80) * 1.08;
   let nodes = null, ref, refT, ann, whisk, q75m, missM, H, L = 30, R = 8, T = 22, B = 28;
   function build() {
-    svg.innerHTML = "";
+    clearSvg(svg);
     const w = W(); H = w < 520 ? 210 : 380;
     svg.setAttribute("viewBox", `0 0 ${w} ${H}`);
     const y = v => T + (hi - v) / hi * (H - T - B);
@@ -195,123 +191,3 @@ function countUp(elm, to, d = 2, ms = 1400) {
   })(t0);
 }
 
-/* ---------- Калькулятор закупки (шаг 7). Та же формула, что src/calculator.py (проверка: tests/check_calculator.py) */
-function quantile(arr, q) {                       // как numpy.quantile (линейная интерполяция)
-  const s = [...arr].sort((a, b) => a - b), pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
-  return s[lo] + (s[hi] - s[lo]) * (pos - lo);
-}
-function calcVeg(v, p) {
-  const loss = p.loss[v.item];
-  const volT = v.population * v.kg_per_year / 12 * 3 * p.share * p.coef / 1000;
-  const buy = v.price_now * (1 - p.discount);
-  const spring = v.errors_pct.map(e => v.price_now * (1 + (v.growth_to_april_pct + e) / 100));
-  const save = spring.map(sp => volT * 1000 * ((1 - loss) * sp - buy - p.storage_kzt_kg_month * p.storage_months) / 1e6);
-  return { volume_t: volT, sold_t: volT * (1 - loss), loss: loss, purchase_mln: volT * 1000 * buy / 1e6,
-           s_star: ((1 - loss) * quantile(spring, 0.5) - buy) / p.storage_months,
-           s_star10: ((1 - loss) * quantile(spring, 0.1) - buy) / p.storage_months,
-           saving_median_mln: quantile(save, 0.5), saving_p10_mln: quantile(save, 0.1), saving_p90_mln: quantile(save, 0.9),
-           k_loss: save.filter(x => x < 0).length, n_errors: save.length };
-}
-function defaultCalcParams(C) {
-  const p = { ...C.defaults, loss: {} };
-  C.veg.forEach(v => { p.loss[v.item] = v.loss_default; });
-  return p;
-}
-function initCalculator(A) {
-  const C = A.calculator, box = $("calcBox");
-  if (!C || !box) return;
-  const p = defaultCalcParams(C);
-  const pc = x => Math.round(x * 100) + "%";
-  const sl = (id, label, min, max, step, val, fmt, note) =>
-    `<label class="calc-row"><span>${label}: <b id="${id}V">${fmt(val)}</b></span>` +
-    `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><small class="muted">${note}</small></label>`;
-  box.innerHTML =
-    `<div id="calcHead"></div>` +
-    `<p class="muted">${C.vs_step5}</p>` +
-    sl("cStor", "Хранение, ₸ за кг в месяц", 0, 30, 1, p.storage_kzt_kg_month, x => x + " ₸", "не установлено — по умолчанию 0; любое другое значение — условный сценарий") +
-    sl("cShare", "Доля трёхмесячной потребности", 0.1, 0.5, 0.05, p.share, pc, C.sources.share) +
-    sl("cDisc", "Скидка при закупке", 0, 0.3, 0.01, p.discount, pc, C.sources.discount) +
-    C.veg.map(v => sl("cLoss_" + v.item, `Потери при хранении — ${v.item_ru.toLowerCase()} (${v.loss_status})`, 0, C.defaults.loss_slider_max, 0.01,
-      v.loss_default, pc, `по умолчанию ${pc(v.loss_default)}: ${v.loss_source}. Предел ползунка ${pc(C.defaults.loss_slider_max)} — не источник. От потерь зависит S*.`)).join("") +
-    `<div class="table-wrap"><table id="calcT"><thead><tr><th>Овощ</th><th>Объём, т</th><th>Закупка, млн ₸</th><th>Потери</th>` +
-    `<th>Экономия, млн ₸ (медиана)</th><th>В 8 случаях из 10</th><th>Убыток — в скольких прошлых сезонах</th></tr></thead><tbody></tbody></table></div>` +
-    `<p class="muted">${C.note} Хранение ${p.storage_months} мес. (октябрь → конец апреля) — допущение. ` +
-    `Коэффициент к объёму — ${num(p.coef, 2)} (${C.sources.coef}).</p>`;
-  const render = () => {
-    const rs = C.veg.map(v => [v, calcVeg(v, p)]);
-    $("calcHead").innerHTML = rs.map(([v, r]) => `<p class="calc-head"><b>${v.item_ru}:</b> ` +
-      (r.s_star < 0 ? "в обычный сезон закупка не окупается даже при бесплатном хранении."
-                    : `в обычный сезон закупка окупается, если хранение дешевле ${num(r.s_star, 1)} ₸/кг в месяц.`) +
-      (r.s_star10 < 0 ? " В худшие сезоны (1 из 10) — убыток даже при бесплатном хранении, из-за потерь при хранении."
-                      : ` Даже в худшие сезоны (1 из 10) окупается при хранении дешевле ${num(r.s_star10, 1)} ₸/кг в месяц.`) +
-      ` <span class="muted">Потери ${pc(r.loss)} — ${v.loss_status}.</span></p>`).join("");
-    document.querySelector("#calcT tbody").innerHTML = rs.map(([v, r]) =>
-      `<tr><td>${v.item_ru}</td><td>${num(r.volume_t, 0)}</td><td>${num(r.purchase_mln, 0)}</td><td>${pc(r.loss)} <small class="muted">— ${v.loss_status}</small></td>` +
-      `<td>${num(r.saving_median_mln, 0)}</td><td>${num(r.saving_p10_mln, 0)} … ${num(r.saving_p90_mln, 0)}</td>` +
-      `<td>${r.k_loss} из ${r.n_errors}</td></tr>`).join("");
-  };
-  [["cShare", v => { p.share = v; }, pc], ["cDisc", v => { p.discount = v; }, pc], ["cStor", v => { p.storage_kzt_kg_month = v; }, x => x + " ₸"],
-   ...C.veg.map(veg => ["cLoss_" + veg.item, v => { p.loss[veg.item] = v; }, pc])].forEach(([id, set, fmt]) => {
-    $(id).addEventListener("input", e => { set(+e.target.value); put(id + "V", fmt(+e.target.value)); render(); });
-  });
-  render();
-}
-function initPricesTenge(A) {
-  const box = $("pricesBox");
-  if (!A.prices_tenge || !box) return;
-  const rows = A.prices_tenge.map(x => {
-    const apr = x.path[x.path.length - 1];
-    return `<tr><td>${x.item_ru}</td><td>${num(x.price_now, 0)} ₸/${x.unit}</td><td>${num(apr.point, 0)} ₸</td>` +
-      `<td>${num(apr.lo80, 0)} … ${num(apr.hi80, 0)}</td></tr>`;
-  }).join("");
-  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Товар</th><th>Сейчас (${A.prices_tenge[0].price_month})</th>` +
-    `<th>Конец апреля 2027</th><th>В 8 случаях из 10 (условно)</th></tr></thead><tbody>${rows}</tbody></table></div>` +
-    `<p class="muted">Средние розничные цены БНС в Алматы × прогноз роста ИПЦ товара. Интервал условный: 12 прошлых прогнозов из октября. ` +
-    `Говядина и молоко: рост розничной цены плохо совпадает с ИПЦ (корреляция ${num(A.prices_tenge.find(x => x.item === "beef").retail_vs_cpi_corr, 2)} и ` +
-    `${num(A.prices_tenge.find(x => x.item === "milk").retail_vs_cpi_corr, 2)}) — прогноз в тенге для них менее надёжен.</p>`;
-}
-
-/* ---------- Шаг 8: сценарий курса, урожай (справочно), города. Подписи — решение команды (D22, D23) */
-function initStep8(A) {
-  const box = $("step8Box");
-  if (!box) return;
-  let h = "";
-  if (A.scenarios) {
-    const S = A.scenarios, x = S.x_star;
-    h += `<h3>Если тенге подешевеет</h3><p>По оценке Нацбанка, обесценение тенге на 1% добавляет к ценам продуктов ` +
-      `${num(S.beta.low, 2)}–${num(S.beta.high, 2)} п.п. за год. Прогноз весны дойдёт до порога ${pct(S.threshold, 2)} при девальвации ` +
-      `около <b>${num(x.center, 0)}%</b> (${num(x.beta_high, 1)}–${num(x.beta_low, 1)}%). ` +
-      `<span class="muted">Верхняя оценка эффекта: весь годовой перенос отнесён на январь–апрель; β для Казахстана, не для Алматы. ` +
-      `По осторожной оценке (75-й процентиль) прогноз весны выше порога уже без девальвации.</span></p>`;
-  }
-  if (A.harvest) {
-    const p = A.harvest.y2026.find(r => r.item === "potato");
-    const on = A.harvest.moa_forecast_errors.filter(r => r.crop === "onion" && r.year === 2025);
-    const lo = Math.min(...on.map(r => r.error_pct)), hi = Math.max(...on.map(r => r.error_pct));
-    h += `<h3>Урожай (справочно)</h3>` +
-      `<p>Урожай картофеля 2026: <b>${pp(p.growth_vs_bns2025_pct, 1).replace(" п.п.", "%")}</b> к окончательным данным БНС за 2025 ` +
-      `<span class="muted">(МСХ сообщает ${pp(p.growth_vs_moa2025_pct, 1).replace(" п.п.", "%")} к своей оценке 2025). ` +
-      `Справочный индикатор: связь урожая с весенними ценами картофеля слабая (7 сезонов, незначима), в прогноз и решение он не добавляется. ` +
-      `По луку, моркови и капусте связь не подтвердилась (3 проверочных сезона).</span></p>` +
-      `<p>Ноябрьским прогнозам урожая лука МСХ доверять осторожно: в 2025 году они были выше окончательных данных на ` +
-      `${num(lo, 0)}–${num(hi, 0)}%. Окончательный урожай БНС выходит в конце января.</p>`;
-  }
-  if (A.cities) {
-    const C = A.cities, bt = (c, m) => C.backtest.find(r => r.city === c && r.moment === m);
-    const note = { almaty: "", astana: "модель без изменений не переносится, правило «всегда» устойчивее",
-                   shymkent: "3 сезона, вывод не делаем" };
-    const name = { almaty: "Алматы", astana: "Астана", shymkent: "Шымкент" };
-    const rows = ["almaty", "astana", "shymkent"].map(c => {
-      const r = bt(c, "nov");
-      return `<tr><td>${name[c]}</td><td>${r.bad} из ${r.n} (${r.seasons})</td><td>${r.R2_loss}</td><td>${r.always_loss}</td><td>${note[c]}</td></tr>`;
-    }).join("");
-    const al = C.veg_prices.find(r => r.city === "Алматы"), n = C.veg_prices.filter(r => r.rank_sum).length;
-    h += `<h3>Другие города</h3><p>Весны в Алматы, Астане и Шымкенте похожи (корреляция ${num(C.corr.almaty_astana, 2)}–${num(C.corr.astana_shymkent, 2)} — в основном за счёт шоковых лет: ` +
-      `без них связь Алматы и Шымкента слабая (${num(C.corr_calm.almaty_shymkent, 2)})). ` +
-      `Та же модель на ИПЦ каждого города, решение из ноября:</p>` +
-      `<div class="table-wrap"><table><thead><tr><th>Город</th><th>Дорогих весен</th><th>Потеря правила q75</th><th>Потеря «всегда»</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` +
-      `<p class="muted">Килограмм картофеля, лука, моркови и капусты в сумме стоил в Алматы ${num(al.sum_4veg_kzt, 0)} ₸ (${al.month}) — ` +
-      `${num(al.rank_sum, 0)}-е место из ${n} городов (дешевле всего — ${C.veg_prices[0].city}, ${num(C.veg_prices[0].sum_4veg_kzt, 0)} ₸).</p>`;
-  }
-  box.innerHTML = h;
-}

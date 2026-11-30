@@ -4,7 +4,7 @@
 1. Размер каждой страницы с её данными: сама страница + локальные style.css и скрипты, которые она подключает
    (site/app.js, site/data/core.js + свой раздел). Внешние шрифты не считаются. Порог — 100 КБ (проверка №8).
 2. Числа вне артефакта: дробные числа (с запятой или точкой) в тексте страниц (site/*.html вне <script>/<style>)
-   и в строковых литералах JS (site/app.js и встроенные <script>). Все числа сайта должны приходить из site/data/*.js
+   и в строковых литералах JS (site/*.js кроме site/data/ и встроенные <script>). Все числа сайта должны приходить из site/data/*.js
    (их собирает src/export_artifact.py из model/artifact.json). Числовые литералы кода (размеры, шаги графиков —
    параметры дизайна) и содержимое <code>/<pre> (команды, версии программ) не проверяются. Список печатается;
    пустой — проверка пройдена.
@@ -43,7 +43,7 @@ def line_of(text, pos):
 
 def numbers_outside():
     found = []
-    for f in sorted(SITE.glob("*.html")) + [SITE / "app.js"]:
+    for f in sorted(SITE.glob("*.html")) + sorted(SITE.glob("*.js")):   # site/data/*.js — сам артефакт, не проверяется
         s = f.read_text(encoding="utf-8")
         if f.suffix == ".html":
             scripts = [(m.start(1), m.group(1)) for m in re.finditer(r"<script(?![^>]*src)[^>]*>(.*?)</script>", s, re.S)]

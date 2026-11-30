@@ -21,9 +21,37 @@
     <a class="nav" href="methods.html">Методы</a>
   </nav>
 </header>
-<main id="main" class="wrap stub">
-<h1 class="page-h1">Продукты</h1>
-<p class="muted">Страница собирается (шаг 9, проход 2). Пока данные этого раздела — в <a href="forecast.html">«Прогнозе»</a>.</p>
+<main id="main" class="wrap">
+<header class="page-head">
+  <h1>Продукты: что подорожает и что с этим делать</h1>
+  <p class="conclusion" id="pConcl">…</p>
+</header>
+
+<section class="section" aria-labelledby="sVeg">
+  <h2 id="sVeg">Четыре овоща, которые закупает стабфонд</h2>
+  <p class="muted" id="pVegLead">…</p>
+  <div class="veg-grid" id="vegGrid"></div>
+</section>
+
+<section class="section" aria-labelledby="sOther">
+  <h2 id="sOther">Остальные товары и продукты в целом</h2>
+  <div class="table-wrap"><table class="items-t">
+    <thead><tr><th>Товар</th><th>Цена сейчас</th><th>Конец апреля 2027, условно</th><th>Весна 2027: прогноз / осторожно / порог</th><th>Светофор сейчас</th><th>Лучшее правило 2018–2026</th></tr></thead>
+    <tbody id="tItems"></tbody>
+  </table></div>
+  <p class="muted" id="pItemsNote">…</p>
+</section>
+
+<section class="section" aria-labelledby="sHow">
+  <h2 id="sHow">Как читать</h2>
+  <ul class="limits">
+    <li><b>Весна 2027</b> — рост цены товара (ИПЦ) за январь–апрель по той же модели, что для продуктов в целом; «осторожно» — 75-й процентиль; порог — свой у каждого товара, по его спокойным веснам.</li>
+    <li><b>Светофор</b> (индикатор аномалий цен ФАО) описывает уже случившийся рост за 3 и 12 месяцев по сравнению с обычным для этого месяца. Это не прогноз: как сигнал дорогой весны он хуже правила «всегда закупать».</li>
+    <li><b>Наукаст ноября</b> по недельным ценам используется только там, где он прошёл правило, записанное до расчёта.</li>
+    <li><b>Лучшее правило</b> — какое решение (по осторожной оценке, по точке, «как в прошлом году», «всегда», «никогда») дало меньше всего потерь на веснах 2018–2026; при равных потерях показаны все.</li>
+    <li><b>Цены в тенге</b> — средние розничные цены БНС в Алматы × прогноз роста ИПЦ товара; интервал условный (12 прошлых прогнозов).</li>
+  </ul>
+</section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -32,9 +60,10 @@
     <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
   </div>
 </footer>
+
 <script src="data/core.js"></script>
 <script src="data/products.js"></script>
 <script src="app.js"></script>
-<script>loadArtifact().catch(showLoadError);</script>
+<script src="products-page.js"></script>
 </body>
 </html>

@@ -282,3 +282,15 @@
 - Основной ряд: ИПЦ продуктов, г. Алматы, ноябрь 2026 (таблицы БНС ~8.12.2026).
 - Запасной: ИПЦ продуктов, РК, ноябрь 2026 (пресс-релиз БНС ~1–2.12.2026).
 - Оба выходят до недели 15.
+## 5. Трассировка ключевых чисел (шаг 9, 30.11.2026)
+Каждая цепочка проверяется скриптом `python tests/check_trace.py` (пути существуют, число пересчитывается из источника
+и совпадает на каждом шаге). Общий источник — ИПЦ продовольственных товаров, г. Алматы, м/м
+(`data/raw/taldau_cpi_food_monthly_2026-11-22.xls`, ledger L01) → `src/prepare.py` → `data/processed/monthly.csv`,
+столбец `food_almaty`.
+
+| Число | Дальше от `monthly.csv` (скрипт → промежуточный файл и столбец) | Поле артефакта | Страница сайта |
+|---|---|---|---|
+| **4,88%** — порог дорогой весны | `src/explore.py` → `outputs/eda_summary.csv`, строка `janapr_p75_calm` = 4,875 (75-й процентиль роста январь–апрель 2011–2026 без 2015, 2016, 2022); сезоны — `outputs/jan_apr_by_year.csv`, `janapr_growth_pct`; зафиксировано в `prereg/prereg.md` §5 | `decision.threshold` (константа 4,88 в `src/export_artifact.py`, assert: равна округлённому `janapr_p75_calm`), `decision.threshold_exact` = 4,875 | `site/data/core.js` → главная (`index.html`), «Прогноз» (`forecast-page.js`), «Продукты» (`products-page.js`) |
+| **0,82% [0,27; 1,59]** — замороженный прогноз на ноябрь 2026 | `src/reality_check.py` (модель `ar1_seasonal` из `src/models.py`, интервал — 10-й и 90-й процентиль 153 ошибок на месяц вперёд с 2014-01) → `prereg/reality_check_forecast.csv`, строка `almaty, ar1_seasonal`, столбцы `nov2026_point`, `nov2026_lo80`, `nov2026_hi80`; зафиксировано в `prereg/prereg.md` §2 (27.11.2026) | `prereg[region=almaty, model=ar1_seasonal].nov2026_*`, `headline.frozen_nov` | `core.js` → главная (ключевые числа), «Прогноз» (таблица Reality Check) |
+| **4,21%** — прогноз роста январь–апрель 2027 | `src/models.py`, `ar1_seasonal` на данных по 2026-10, накопленный рост январь–апрель: пересчитывается в `src/export_artifact.py`; то же значение — `prereg/reality_check_forecast.csv`, `janapr2027_point`; `prereg/prereg.md` §5 | `decision.janapr_forecast` | `core.js` → главная, «Прогноз», «Продукты» (строка «продукты в целом») |
+| **5,78%** — осторожная оценка (квантиль 0,75) | 4,2053 (как выше) + 75-й процентиль ошибок прогноза сезона из октября: `src/backtest_models.py` → `outputs/model_backtest_decision_oct.csv`, `model = ar1_seasonal`, `actual − forecast` (12 сезонов 2015–2026) = 1,5790 → 5,784; было 5,79 из-за двойного округления — `prereg/deviations.md`, D1 | `decision.janapr_q75` | `core.js` → главная, «Прогноз», «Продукты» |

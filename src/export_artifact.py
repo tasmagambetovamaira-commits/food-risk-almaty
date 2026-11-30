@@ -19,6 +19,7 @@ AI-assisted: see AI_USE entry A14; reviewed and tested by Майра, Айтуа
 """
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -153,7 +154,9 @@ def prices_calculator_sections():
                                  "hi80": r_(x.price_hi80, 1)} for x in g.itertuples()],
                        "n_errors": int(g.n_errors.iloc[0]), "note": g.interval_note.iloc[0] if isinstance(g.interval_note.iloc[0], str) else "",
                        "retail_vs_cpi_corr": r_(cmp_.loc[item, "corr"], 2),
-                       "retail_vs_cpi_mean_abs_diff_pp": r_(cmp_.loc[item, "mean_abs_diff_pp"], 2)})
+                       "retail_vs_cpi_mean_abs_diff_pp": r_(cmp_.loc[item, "mean_abs_diff_pp"], 2),
+                       # ledger/data_audit.md 2.20: рост розничной цены расходится с ИПЦ — говядина и молоко
+                       "retail_diverges": item in ("beef", "milk")})
     inp = pd.read_csv(inf)
     veg = [{"item": x.item, "item_ru": x.item_ru, "population": int(x.population), "kg_per_year": float(x.kg_per_year),
             "kg_status": x.kg_status, "loss_default": float(x.loss_default), "loss_status": x.loss_status,
@@ -171,7 +174,7 @@ def prices_calculator_sections():
                         "population": f"{x0.population_source}, на {x0.population_date}"},
             "note": "Условно: распределение экономии — по 12 прошлым ошибкам прогноза (меньше 24). "
                     "Не учитывает логистику, стоимость денег и влияние закупки на цену.",
-            "vs_step5": "Шаг 5 сравнивает рост январь–апрель с порогом 4,88% — бывает ли весна дороже обычного. "
+            "vs_step5": "Проверка решений (страница «Ценность») сравнивает рост январь–апрель с порогом 4,88% — бывает ли весна дороже обычного. "
                         "Калькулятор сравнивает цену в конце апреля с ценой октября: сезонный рост за это время есть почти "
                         "всегда, поэтому окупаемость закупки решает стоимость хранения."}
     return {"prices_tenge": prices, "calculator": calc}
@@ -224,7 +227,7 @@ def nowcast_section():
             "quality_oos": quality,
             "ragged_edge_mae": [{"model": x.model, "weeks": str(x.weeks), "mae": r_(x.abs_error, 3)} for x in rr.itertuples()],
             "latest": latest,
-            "note": "Наукаст справочный: на проверке 2026 он не лучше ar1_seasonal; замороженный прогноз 0,82% не меняется."}
+            "note": "Наукаст справочный: на проверке 2026 он не точнее сезонной авторегрессии; замороженный прогноз 0,82% не меняется."}
 
 
 def decision_value_section():
@@ -244,8 +247,12 @@ def decision_value_section():
     # В артефакте — только food и итог по 12 рядам (ALL), моменты nov и feb; полная кривая — outputs/value_curve.csv
     vc = pd.read_csv(files[2]).query("threshold_variant == 'T_excl' and series in ['food', 'ALL'] "
                                      "and moment in ['nov', 'feb'] and rule in ['R0', 'R1', 'R2', 'R2_opt']")
-    curve = [{"series": x.series, "moment": x.moment, "rule": x.rule, "alpha": r_(x.alpha), "V": r_(x.V, 3)}
-             for x in vc.itertuples()]
+    # компактно: общий список α и массив V для каждой кривой (точность та же)
+    alphas = sorted(vc.alpha.round(2).unique().tolist())
+    curve = {"alphas": alphas,
+             "curves": [{"series": k[0], "moment": k[1], "rule": k[2],
+                         "V": [r_(v, 3) for v in g.sort_values("alpha").V]}
+                        for k, g in vc.groupby(["series", "moment", "rule"], sort=False)]}
     best = pd.read_csv(files[3])
     return {"seasons": "2018–2026", "main_moment": "nov", "reference_rule": "always",
             "loss_under": 3, "loss_over": 1, "alpha": 0.25,
@@ -260,7 +267,7 @@ def decision_value_section():
             "thresholds": {"T_excl": "без шоковых лет 2015, 2016, 2022 — основной (prereg, D2a)",
                            "T_all": "по всем прошлым веснам — проверка"},
             "food": rec(food, keep), "all_series": rec(summ, keep),
-            "best_rule_nov": rec(best, ["series", "series_ru", "threshold_variant", "best_rules", "best_loss", "s"]),
+            "best_rule_nov": rec(best, ["series", "series_ru", "threshold_variant", "best_rules", "best_loss", "s", "bad", "n"]),
             "value_curve": curve}
 
 
@@ -274,11 +281,11 @@ SITE_DATA = Path("site/data")
 # Каждая страница грузит core + свой раздел; model/artifact.json остаётся полным (для проверок и скачивания).
 PAGE_KEYS = {
     "core": ["meta", "decision", "seasons", "profile", "items", "items_def", "forecast", "model", "season_errors", "prereg", "headline"],
-    "forecast": ["series", "quality_h1", "decision_record", "decision_rules", "nowcast", "scenarios"],
-    "products": ["item_forecasts", "ifpa_latest", "prices_tenge", "harvest", "nowcast"],
+    "forecast": ["quality_h1", "nowcast", "scenarios", "models_compare", "season_path"],
+    "products": ["item_forecasts", "ifpa_latest", "prices_tenge", "harvest", "nowcast", "products_extra"],
     "calculator": ["calculator"],
-    "value": ["decision_value", "cities", "ifpa_signal"],
-    "methods": ["quality_h1", "model", "decision_rules"],
+    "value": ["decision_value", "cities", "ifpa_signal_brief"],
+    "methods": ["quality_h1", "model", "sources", "decisions_index", "data_problems", "diagnostics", "backtest_info", "redteam"],
 }
 
 
@@ -291,7 +298,8 @@ def headline(art):
         for m in ("nov", "feb"):
             r2, al, nv = (tot[(m, "T_excl", k)]["loss"] for k in ("R2", "always", "never"))
             h[f"value_{m}"] = {"r2_loss": r2, "always_loss": al, "never_loss": nv,
-                               "gain_vs_always_pct": r_((al - r2) / al * 100, 0), "n": tot[(m, "T_excl", "R2")]["n"],
+                               "gain_vs_always_pct": r_((al - r2) / al * 100, 0),
+                               "gain_vs_never_pct": r_((nv - r2) / nv * 100, 0), "n": tot[(m, "T_excl", "R2")]["n"],
                                "seasons": dv["seasons"]}
         f = {(x["moment"], x["threshold_variant"], x["rule"]): x for x in dv["food"]}
         h["value_food_nov"] = {k: f[("nov", "T_excl", k)]["loss"] for k in ("R2", "always", "never")}
@@ -316,6 +324,60 @@ def headline(art):
                          "years": [int(y) for y in e[e.bad].season],
                          "rule": "порог каждого года — по прошлым спокойным веснам (T_excl, D18)"}
     return h
+
+
+def site_extras(art, fc):
+    """Шаг 9, проход 2: выборки из уже посчитанных outputs/ для страниц (новых расчётов нет)."""
+    out = {}
+    cc = OUTD / "combo_comparison.csv"
+    if cc.exists():
+        c = pd.read_csv(cc).query("series == 'food'")
+        out["models_compare"] = [{"h": int(x.h), "loss_ar1": r_(x.loss_ar1, 3), "loss_sarima": r_(x.loss_sarima, 3),
+                                  "loss_ets": r_(x.loss_ets, 3), "loss_combo": r_(x.loss_combo, 3),
+                                  "combo_vs_ar1_pct": r_(x.combo_vs_ar1_pct, 1), "dm_pvalue": r_(x.dm_pvalue, 3), "n": int(x.n)}
+                                 for x in c.itertuples()]
+    # накопленный рост январь–апрель по месяцам (точка модели) — путь к значению сезона
+    path, acc = [], 1.0
+    for m, v in fc.loc["2027-01":"2027-04"].items():
+        acc *= 1 + v / 100
+        path.append({"month": m.strftime("%Y-%m"), "cum_point": r_((acc - 1) * 100)})
+    out["season_path"] = path
+    br, cr = OUTD / "decision_value_best_rule.csv", OUTD / "calculator_results.csv"
+    ex = {}
+    if br.exists():
+        b = pd.read_csv(br)
+        ex["best_rule"] = [{"series": x.series, "threshold_variant": x.threshold_variant, "best_rules": x.best_rules,
+                            "best_loss": int(x.best_loss), "bad": int(x.bad), "n": int(x.n)} for x in b.itertuples()]
+    if cr.exists():
+        k = pd.read_csv(cr).query("scenario == 'default'")
+        ex["s_star"] = [{"item": x.item, "s_star": r_(x.s_star, 1), "s_star10": r_(x.s_star10, 1), "k_loss": int(x.k_loss),
+                         "n_errors": int(x.n_errors), "loss": r_(x.loss, 2)} for x in k.itertuples()]
+    out["products_extra"] = ex
+    # Ценность: светофор как сигнал (шаг 4) — только итог по 12 рядам и продукты в целом
+    if art.get("ifpa_signal"):
+        keep = ["series", "series_ru", "seasons", "n_seasons", "bad_seasons", "ifpa_oct_hits", "ifpa_oct_false_alarms",
+                "ifpa_oct_misses", "ifpa_oct_loss_3to1", "q75_loss_3to1", "never_loss_3to1"]
+        out["ifpa_signal_brief"] = [{k: x[k] for k in keep} for x in art["ifpa_signal"] if x["series"] in ("ALL", "food")]
+    # Методы: источники (ledger), решения и отклонения (docs/decisions_index.csv), проблемы данных (data_audit.md)
+    led = pd.read_csv(Path("ledger/evidence_ledger.csv"))
+    out["sources"] = [{"id": x.id, "series": x["ряд"], "source": x["источник"], "url": str(x["ссылка"]).split(" ; ")[0],
+                       "downloaded": x["дата_выгрузки"]} for _, x in led.iterrows()]
+    out["decisions_index"] = pd.read_csv(Path("docs/decisions_index.csv")).fillna("").to_dict("records")
+    audit = Path("ledger/data_audit.md").read_text(encoding="utf-8")
+    out["data_problems"] = [{"id": m.group(1).rstrip("."), "title": m.group(2).strip()}
+                            for m in re.finditer(r"^### (2\.\d+\.?)\s+(.+)$", audit, flags=re.M)]
+    rt = Path("redteam/self_redteam.md").read_text(encoding="utf-8")
+    out["redteam"] = [{"id": m.group(1), "title": m.group(2).strip()}
+                      for m in re.finditer(r"^\*\*([АБ]\d+)\.\s+(.+?)\*\*", rt, flags=re.M)]
+    dg = OUTD / "diagnostics.csv"
+    if dg.exists():
+        d = pd.read_csv(dg)
+        out["diagnostics"] = [{"model": x.model, "lb12_p": r_(x.lb12_p, 3), "passes_lb12": bool(x.passes_lb12),
+                               "asym_loss_h1": r_(x.asym_loss_h1, 3)} for x in d.itertuples()]
+    fz = next(x for x in art["prereg"] if x["region"] == "almaty" and x["model"] == "ar1_seasonal")
+    out["backtest_info"] = {"first_origin": "2014-01", "horizon_months": 6, "n_origins_h1": fz["n_past_errors"],
+                            "loss_under": 3, "loss_over": 1, "min_past_errors": 24}
+    return out
 
 
 def write_site_data(art):
@@ -436,6 +498,7 @@ def main():
     art["decision"]["signal_q75"] = bool(ja_point + ex[0.75] > THRESHOLD)
     # Точный порог (eda_summary: janapr_p75_calm) и точные сезоны — для сравнений «выше порога» на сайте
     art["decision"]["threshold_exact"] = r(eda["janapr_p75_calm"], 4)
+    assert round(eda["janapr_p75_calm"], 2) == THRESHOLD, "порог 4,88 (prereg §5) не совпадает с eda_summary: janapr_p75_calm"
     art["decision"]["threshold_rule"] = ("75-й процентиль роста январь–апрель по всем спокойным сезонам 2011–2026 "
                                          "(без 2015, 2016, 2022) — правило prereg §5 / D2a; посчитан по всей истории")
     # jan_apr_by_year.csv округлён до 0,01 — точные сезоны считаем из месячного ряда monthly.csv
@@ -446,6 +509,7 @@ def main():
                         "2015, 2016, 2022 (outputs/eda_summary.csv, src/explore.py)")
 
     art["meta"]["frozen"] = FROZEN_DATE
+    art.update(site_extras(art, fc))
     art["headline"] = headline(art)
 
     OUT.parent.mkdir(exist_ok=True)

@@ -20,92 +20,80 @@
     <a class="nav" href="methods.html" aria-current="page">Методы</a>
   </nav>
 </header>
-<main id="main" class="wrap doc">
+<main id="main" class="wrap">
 <header class="page-head">
-<h1>Методы и ограничения</h1>
-<p class="en"><i>English summary.</i> data sources and cleaning, the model and benchmarks, rolling-origin evaluation with an asymmetric 3:1 loss, residual diagnostics, pre-registration and deviations, the red-team memo with our responses, and the limits of the product.</p>
+  <h1>Методы и ограничения</h1>
+  <p class="conclusion">Прогноз даёт простая модель — сезонная норма каждого месяца плюс доля прошлого «сюрприза». Её проверяли только на прошлых данных, прогноз на ноябрь заморожен до публикации факта, а все отступления от плана записаны. Главные слабые места — шоки, короткая история и допущения во входных данных.</p>
 </header>
 
-<h2>1. Данные</h2>
-<div class="table-wrap"><table class="text">
-<thead><tr><th>Ряд</th><th>Источник</th><th>Частота, период</th></tr></thead>
-<tbody>
-<tr><td>ИПЦ продовольственных товаров, Алматы и РК, % к предыдущему месяцу (целевой ряд)</td><td>БНС АСПиР РК, «Талдау» (официальный)</td><td>месяц, 01.2011–<span class="thru">…</span></td></tr>
-<tr><td>ИПЦ 11 товаров и групп: картофель, капуста, лук, морковь, сахар, говядина, окорочка, яйца, мука, молочные, подсолнечное масло</td><td>БНС, «Талдау»</td><td>месяц</td></tr>
-<tr><td>Индекс мировых цен на продовольствие FAO (общий и подындексы)</td><td>FAO</td><td>месяц</td></tr>
-<tr><td>Официальные курсы USD/KZT, RUB/KZT</td><td>Национальный Банк РК</td><td>день → среднее за месяц по рабочим дням</td></tr>
-</tbody></table></div>
-<p>Каждое число на сайте трассируется до строки в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">evidence ledger</a>: источник, дата выгрузки, преобразование, скрипт.</p>
-<h3>Найденные проблемы данных и что с ними сделали</h3>
-<ul>
-<li><b>Неверный фильтр в «Талдау».</b> Шесть рядов сначала выгрузились «к декабрю прошлого года», а не «к предыдущему месяцу» (морковь показывала +164% за месяц). Перекачали; скрипт <code>src/prepare.py</code> теперь проверяет фильтр в каждом файле и падает при ошибке.</li>
-<li><b>Квартальная частота</b> у моркови, говядины и окорочков — перекачали помесячно.</li>
-<li><b>Оборванные ряды</b> (отдельные категории яиц, хлеб, пшеничная мука доступны не за все годы) — взяли укрупнённые группы, хлеб исключили.</li>
-<li><b>Округление БНС</b> до 0,1 п.п. накапливается: 12 месячных ростов дают 7,32% против официальных 7,6% за год. Сравниваем накопленный рост, посчитанный одинаково для прогноза и факта.</li>
-</ul>
-<p>Сырые файлы в <code>data/raw/</code> не редактируются; все преобразования — в коде.</p>
+<section class="section" aria-labelledby="mData">
+  <h2 id="mData">Данные и источники</h2>
+  <p>Каждое число на сайте прослеживается до источника в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">реестре данных</a>. Сырые файлы лежат в репозитории и не редактируются.</p>
+  <details class="term"><summary id="mSrcSum">Все источники</summary>
+    <div class="table-wrap"><table class="text"><thead><tr><th>Код</th><th>Что</th><th>Источник</th><th>Скачано</th></tr></thead><tbody id="tSrc"></tbody></table></div>
+  </details>
+</section>
 
-<h2>2. Модель и бенчмарки</h2>
-<div class="box">
-<b>Основная модель (ar1_seasonal):</b> рост<sub>t</sub> = m<sub>месяц t</sub> + φ · рост<sub>t−1</sub> + ошибка<sub>t</sub><br>
-12 сезонных констант m и «память» φ = <span id="phi">…</span>, оценка МНК. Прогноз на несколько месяцев — рекурсивно; влияние текущего сюрприза затухает как φ<sup>k</sup>.
-</div>
-<p><b>Почему такая модель.</b> Ряд роста цен стационарен (тесты ADF и KPSS), ACF/PACF показывают первый лаг и сезонность. Кандидаты: SARIMA(1,0,0)(1,0,0)<sub>12</sub> и ar1 с курсами и FAO (лаги 1–2).</p>
-<p><b>Бенчмарки:</b> «как в прошлом году» (seasonal naive — текущая практика), «среднее 3 лет», «сезонная норма» (климатология).</p>
+<section class="section" aria-labelledby="mModels">
+  <h2 id="mModels">Модели</h2>
+  <p><b>Основная — сезонная авторегрессия</b> (<code>ar1_seasonal</code>). Рост цен в месяце = обычный рост для этого месяца + доля «сюрприза» прошлого месяца:</p>
+  <p class="formula">рост<sub>t</sub> = норма<sub>месяц(t)</sub> + φ · рост<sub>t−1</sub> + ошибка</p>
+  <p id="mPhi">…</p>
+  <ul class="limits">
+    <li><b>SARIMA</b> (<code>sarima</code>) — та же идея с сезонным лагом; второй кандидат.</li>
+    <li><b>Экспоненциальное сглаживание</b> (<code>ets_seasonal</code>) и <b>среднее моделей</b> (<code>combo_mean</code>, равные веса) — проверены дополнительно, основную модель не заменили.</li>
+    <li><b>Сезонная авторегрессия + курс и мировые цены</b> (<code>ar1_drivers</code>) — прогноз стал хуже.</li>
+    <li>Простые способы для сравнения: <b>как в прошлом году</b> (<code>seasonal_naive</code>), <b>сезонная норма</b> (<code>climatology</code>), <b>среднее за 3 прошлых года</b> (<code>seasonal_mean3</code>).</li>
+  </ul>
+</section>
 
-<h2>3. Как оценивали</h2>
-<ul>
-<li><b>Rolling origin:</b> с января 2014 на каждом месяце модель заново оценивается только на данных до этого месяца и прогнозирует 1–6 месяцев вперёд.</li>
-<li><b>Тест на утечку:</b> всё после точки прогноза заменяется на 999 — прогноз не должен измениться. Проходят все модели.</li>
-<li><b>Функция потерь 3:1:</b> недооценка роста в 3 раза дороже переоценки (не закупили — дорожает для всех; закупили лишнее — бюджет платит за хранение).</li>
-<li><b>Интервалы 80%:</b> 10-й и 90-й процентили прошлых ошибок (не нормальное распределение — остатки с тяжёлыми хвостами). Покрытие на истории — <span id="cov">…</span>.</li>
-<li><b>Порог решения 4,88%</b> — 75-й процентиль сезонов январь–апрель; в бэктесте для каждого сезона считается только по прошлым годам.</li>
-<li><b>Диагностика остатков:</b> Ljung–Box (лаги 3 и 12), Breusch–Godfrey, Jarque–Bera, ARCH. Остатки основной модели — белый шум (Ljung–Box(12) p = 0,47); нормальность отвергнута из-за шоков 2015 и 2022.</li>
-<li><b>Выбор модели</b> — по правилу, записанному заранее: из моделей с белым шумом — минимальная потеря; при разнице &lt; 5% — более простая. Выбрана ar1_seasonal: её потеря выше, чем у SARIMA, на 4,4% — меньше 5%.</li>
-</ul>
-<p><b>Пререгистрация:</b> прогноз на ноябрь 2026, порог и правило выбора заморожены <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/prereg/prereg.md">27.11.2026</a> — до публикации факта. Отклонения — <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/prereg/deviations.md">отдельным файлом</a>. Честно: сравнение моделей на истории сделано до пререгистрации.</p>
+<section class="section" aria-labelledby="mBt">
+  <h2 id="mBt">Проверка на истории и тест на утечку</h2>
+  <p id="mBtText">…</p>
+  <p>Тест на утечку: данные после момента прогноза заменяются заведомо неверными значениями — прогноз не должен измениться. Тест запускается при каждой сборке (<code>make update</code>) для всех моделей и рядов.</p>
+</section>
 
-<h2>4. Red-team: атаки на наш вывод и ответы</h2>
-<p>Мы атаковали свой вывод с двух сторон до обмена с другой командой. В каждой строке — признаём ли мы атаку. Полный текст: <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/redteam/self_redteam.md">redteam/self_redteam.md</a>.</p>
-<div class="table-wrap"><table class="text">
-<thead><tr><th>Атака</th><th>Оценка</th><th>Ответ</th></tr></thead>
-<tbody>
-<tr><td>Модель из октября не ловит плохие сезоны</td><td class="tag">частично верно</td><td>Правда. Поэтому решение о закупке — в феврале, а в октябре — только страховка. 2020 и 2022 — шоки после января, их не ловит никто.</td></tr>
-<tr><td>Запас до порога тонкий</td><td class="tag">частично верно</td><td>Да: шока всего около +0,1 п.п. в месяц достаточно, чтобы центральный прогноз пересёк порог. Поэтому — сигналы внеочередного пересмотра.</td></tr>
-<tr><td>При потере 3:1 сравнивать с порогом точку неправильно</td><td class="tag">исправили</td><td>Согласны. Добавили правило квантиля 0,75 (отклонение D1): оценка <span id="q75">…</span> выше порога, рекомендация изменена.</td></tr>
-<tr><td>Внешние шоки сейчас вероятнее</td><td class="tag">частично верно</td><td>Модель не оценивает вероятность шоков; сценарий шока — слайдер на главной, эпизод 2022 — блок «Риск».</td></tr>
-<tr><td>Порог выбран произвольно</td><td class="tag">отвечено</td><td>75-й процентиль = квантиль 3/(3+1) при потере 3:1; заморожен заранее; в бэктесте без подглядывания.</td></tr>
-<tr><td>Цены определяют НДС, курс и мировой рынок, а не сезон</td><td class="tag">отвечено</td><td>Курсы и FAO не улучшили прогноз (MAE 0,63 против 0,48); FAO не включает овощи. Эффект НДС был в декабре 2025, а не в январе.</td></tr>
-<tr><td>Модель подогнана под историю</td><td class="tag">частично верно</td><td>Сравнение на истории — до пререгистрации, мы это раскрываем. Защита: rolling origin, тест на утечку, правило выбора заранее, выбрана более простая модель. Проверка — Reality Check.</td></tr>
-<tr><td>14 параметров на 189 точек — переобучение</td><td class="tag">отвечено</td><td>Переобучение видно у модели с драйверами (R² выше, ошибка вне выборки хуже) — её отвергли.</td></tr>
-<tr><td>Бэктест на пересмотренных данных</td><td class="tag">частично верно</td><td>Архива старых публикаций нет; месячный ИПЦ пересматривается редко.</td></tr>
-<tr><td>Фонд закупает товары, а не индекс</td><td class="tag">частично верно</td><td>Индекс отвечает «будет ли плохой сезон»; что закупать — разбор по товарам. Прогноза по товарам нет.</td></tr>
-</tbody></table></div>
-<p id="rtOther"><i>Ответы на memo другой команды появятся здесь после обмена на Gate 1.</i></p>
+<section class="section" aria-labelledby="mRule">
+  <h2 id="mRule">Как выбрана модель</h2>
+  <p>Правило записано до выбора (пререгистрация, §6): из моделей, у которых в остатках нет автокорреляции (тест Льюнга–Бокса на лаге 12, p больше 5%), берётся модель с наименьшей потерей 3:1 на месяц вперёд; если разница меньше 5% — более простая.</p>
+  <div class="table-wrap"><table><thead><tr><th>Модель</th><th>p (Льюнг–Бокс, лаг 12)</th><th>Проходит?</th><th>Потеря 3:1</th></tr></thead><tbody id="tDiag"></tbody></table></div>
+  <p id="mRuleRes">…</p>
+</section>
 
-<h2>5. Ограничения — где модель ошибалась и чего не умеет</h2>
-<div class="box warn">
-<b>Главный провал: 2022 год.</b> Прогноз сезона из января — 4,1%, факт — 12,1%. Больше двух третей промаха — март 2022 (прогноз 0,65%, факт 6,1%): война в Украине, санкции, ослабление тенге. В апреле модель уже попала (3,0 против 3,1). Модель ловит продолжение шока, но не его начало.
-</div>
-<ul>
-<li><b>Систематически занижает сезон:</b> в 8 сезонах из 12 факт выше прогноза из октября (медиана +0,61 п.п.) — поэтому правило квантиля 0,75.</li>
-<li><b>Не видит внешних шоков</b> до того, как они попали в ИПЦ.</li>
-<li><b>Из октября не различает сезоны:</b> правило квантиля даёт тревогу всегда (9 из 9) — в октябре продукт рекомендует страховку, а не закупку.</li>
-<li><b>Маленькая выборка:</b> 12 сезонов для квантиля и 16 для порога — оценки грубые.</li>
-<li><b>Не причинная:</b> не отвечает на вопрос «что будет, если стабфонд выпустит запасы».</li>
-<li><b>Не прогнозирует отдельные товары</b> и горизонт больше 6 месяцев.</li>
-</ul>
-<p>Подробнее — <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">model card</a>.</p>
+<section class="section" aria-labelledby="mDev">
+  <h2 id="mDev">Решения и отклонения от плана</h2>
+  <p>Пререгистрация (<a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/prereg/prereg.md">prereg.md</a>) не редактируется; всё, что сделано иначе или сверх плана, записано как отклонение (<a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/prereg/deviations.md">deviations.md</a>), рабочие решения — в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/DECISIONS.md">DECISIONS.md</a>.</p>
+  <div class="table-wrap"><table class="text dev-t"><thead><tr><th>№</th><th>Что</th><th>Почему</th><th>Меняет ли вывод</th></tr></thead><tbody id="tDev"></tbody></table></div>
+</section>
 
-<h2>6. Литература</h2>
-<ul>
-<li>Hyndman, Athanasopoulos. <i>Forecasting: Principles and Practice</i>, 3rd ed.</li>
-<li>Gneiting, Raftery (2007). Strictly proper scoring rules, prediction, and estimation.</li>
-<li>Gelman, Loken (2013). The garden of forking paths.</li>
-<li>Nosek et al. (2018). The preregistration revolution.</li>
-<li>Mitchell et al. (2019). Model cards for model reporting.</li>
-</ul>
+<section class="section" aria-labelledby="mRt">
+  <h2 id="mRt">Самопроверка: атаки на собственный вывод</h2>
+  <p>Мы сами сформулировали возражения с двух сторон и ответили на каждое в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/redteam/self_redteam.md">red-team memo</a>.</p>
+  <div class="rt-grid"><div><h3>«Риск недооценён»</h3><ul id="rtA"></ul></div><div><h3>«Риск переоценён или рамка неверна»</h3><ul id="rtB"></ul></div></div>
+</section>
 
+<section class="section" aria-labelledby="mProb">
+  <h2 id="mProb">Проблемы с данными</h2>
+  <p>Разрывы классификации, пересмотры и версии данных — что нашли и как решили, подробно в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/data_audit.md">аудите данных</a>:</p>
+  <ul class="limits" id="lProb"></ul>
+</section>
+
+<section class="section" aria-labelledby="mLim">
+  <h2 id="mLim">Ограничения</h2>
+  <ul class="limits">
+    <li><b>Шоки.</b> Модель видит продолжение роста, но не его начало: в 2022 году весенний рост был втрое выше прогноза.</li>
+    <li><b>Короткая история.</b> Интервалы и осторожная оценка — по 12 прошлым сезонам, проверка решений — по девяти; выводы о ценности неустойчивы.</li>
+    <li><b>Систематическое занижение.</b> Модель чаще занижает весну; поправку на смещение мы не вводим, потому что подбирали бы её на тех же данных.</li>
+    <li><b>Порог задним числом.</b> Шоковые годы исключены из порога, уже зная, чем они кончились; с порогом по всем годам вывод тот же.</li>
+    <li><b>Допущения калькулятора.</b> Стоимость хранения не установлена, потери моркови и капусты — наше допущение, данные о закупочных ценах и складах есть только у стабфонда.</li>
+    <li><b>Пересмотр данных.</b> Проверка на истории идёт на текущих версиях данных, а не на тех, что были доступны в момент прогноза.</li>
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="mAi">
+  <h2 id="mAi">Как использовался ИИ</h2>
+  <p>Часть кода, текстов и поиска источников сделана с помощью ИИ-ассистента; что именно и что команда проверила сама — в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/AI_USE.md">AI_USE.md</a>. Запустить всё самостоятельно — <a href="run.html">инструкция</a>.</p>
+</section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -114,18 +102,10 @@
     <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
   </div>
 </footer>
+
 <script src="data/core.js"></script>
 <script src="data/methods.js"></script>
 <script src="app.js"></script>
-<script>
-loadArtifact().then(A => {
-  document.querySelectorAll(".thru,.v-thru").forEach(e => e.textContent = A.meta.data_through);
-  putAll("v-built", A.meta.built);
-  put("phi", num(A.model.phi, 2));
-  put("q75", pct(A.decision.janapr_q75, 2));
-  const q = A.quality_h1.find(m => m.model === "ar1_seasonal");
-  put("cov", Math.round(q.coverage80 * 100) + "% при заявленных 80%");
-}).catch(showLoadError);
-</script>
+<script src="methods-page.js"></script>
 </body>
 </html>

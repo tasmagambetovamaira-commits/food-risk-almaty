@@ -262,3 +262,50 @@ pre code{background:none;padding:0}
   .step-card{font-size:15px;line-height:1.5;padding:16px 18px}
   .step-card h2{font-size:19px}
 }
+/* ---------- Шаг 9, проход 2: внутренние страницы ---------- */
+.page-head h1{font-size:clamp(30px,4.6vw,50px)}
+.conclusion{font-size:clamp(19px,2.1vw,22px)!important;line-height:1.5;color:var(--text)!important;max-width:60ch!important}
+.tag-exp{display:inline-block;font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.02em;color:#FFD2B5;border:1px solid rgba(242,107,29,.55);border-radius:20px;padding:1px 9px;vertical-align:middle}
+.placeholder{border:1px dashed var(--mute);border-radius:10px;padding:14px 18px;max-width:var(--measure);color:var(--text-2)}
+.placeholder p{margin:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.flag{display:inline-block;font-size:12px;font-weight:600;color:#FFD2B5;background:rgba(242,107,29,.12);border-radius:4px;padding:0 6px;margin-left:4px}
+.ok{color:var(--good);font-weight:600}
+.src{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 6px;margin-right:4px}
+.src-p{color:#BFE1F8;background:rgba(90,174,232,.14)}
+.src-a{color:#FFD2B5;background:rgba(242,107,29,.12)}
+.hl{color:var(--carrot)}
+.veg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:18px}
+.veg{padding:26px 26px 22px 0;border-bottom:1px solid var(--line)}
+.veg:nth-child(even){padding-left:26px;padding-right:0;border-left:1px solid var(--line)}
+.veg h3{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 14px;color:#fff}
+.veg dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0}
+.veg dl div.wide{grid-column:1/-1}
+.veg dt{font-size:13px;line-height:1.35;color:var(--text-3);margin-bottom:3px}
+.veg dd{margin:0;color:var(--text-2);font-size:15px;line-height:1.45}
+.veg dd.big{font-family:var(--display);font-weight:600;font-size:19px;color:#fff}
+.veg dd.big small{font-family:var(--font);font-weight:400}
+.veg-note{font-size:14px;color:var(--text-2);border-left:2px solid var(--carrot);padding-left:12px;margin:16px 0 0}
+@media (max-width:900px){.veg-grid{grid-template-columns:1fr}.veg,.veg:nth-child(even){padding:22px 0;border-left:0}}
+@media (max-width:520px){.veg dl{grid-template-columns:1fr}}
+.items-t td{font-size:14px}
+.items-t td:nth-child(n+2){white-space:normal}
+#cHead .calc-head{font-size:18px;line-height:1.5;color:var(--text);margin:0 0 10px;max-width:70ch}
+/* ---------- Шаг 9, проход 3: Ценность, Методы ---------- */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 10px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--text-2);border:0;border-right:1px solid var(--line);padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:rgba(242,107,29,.16);color:#fff}
+.curve-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:860px){.curve-grid{grid-template-columns:1fr}}
+.formula{font-family:var(--display);font-size:18px;color:#fff;background:var(--night-2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:inline-block}
+.dev-t td{font-size:14px}
+.dev-t tr.dev td:first-child{border-left:3px solid var(--carrot)}
+.rt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.rt-grid ul{padding-left:20px;color:var(--text-2)}
+.rt-grid li{margin-bottom:8px}
+@media (max-width:760px){.rt-grid{grid-template-columns:1fr}}
+/* доступность: неактивные шаги истории не затемняем (контраст текста AA), активный выделен рамкой */
+.step-card{opacity:1}
+.step.is-active .step-card{border-color:var(--carrot)}
+.table-wrap:focus-visible,pre:focus-visible{outline:2px solid var(--sky);outline-offset:2px}

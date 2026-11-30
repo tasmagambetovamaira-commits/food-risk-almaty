@@ -21,9 +21,32 @@
     <a class="nav" href="methods.html">Методы</a>
   </nav>
 </header>
-<main id="main" class="wrap stub">
-<h1 class="page-h1">Калькулятор закупки</h1>
-<p class="muted">Страница собирается (шаг 9, проход 2). Пока данные этого раздела — в <a href="forecast.html">«Прогнозе»</a>.</p>
+<main id="main" class="wrap">
+<header class="page-head">
+  <h1>Калькулятор закупки овощей</h1>
+  <p class="conclusion">Окупится ли запас овощей, купленный по цене октября, к концу апреля — зависит прежде всего от стоимости хранения. Её мы не знаем, поэтому калькулятор отвечает так: до какой цены хранения закупка окупается.</p>
+</header>
+
+<section class="section" aria-labelledby="sStar" aria-live="polite">
+  <h2 id="sStar">Порог окупаемости по хранению</h2>
+  <div id="cHead"></div>
+  <p class="muted" id="cVs5">…</p>
+</section>
+
+<section class="section" aria-labelledby="sParams">
+  <h2 id="sParams">Параметры</h2>
+  <p class="muted">Пометки: <span class="src src-p">опубликовано</span> — из документа или данных БНС/МСХ (сверено); <span class="src src-a">наше допущение</span> или <span class="src src-a">не установлено</span> — данных нет, значение выбрали мы.</p>
+  <div id="cSliders"></div>
+</section>
+
+<section class="section" aria-labelledby="sRes">
+  <h2 id="sRes">Объём, сумма и экономия <span class="muted" id="cStorNow"></span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Овощ</th><th>Закупить, т</th><th>Сумма закупки, млн ₸</th><th>Потери</th><th>Экономия, млн ₸ (медиана)</th><th>В 8 случаях из 10</th><th>Убыток — в скольких из прошлых сезонов</th></tr></thead>
+    <tbody id="cT"></tbody>
+  </table></div>
+  <p class="muted" id="cNote">…</p>
+</section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -32,9 +55,10 @@
     <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
   </div>
 </footer>
+
 <script src="data/core.js"></script>
 <script src="data/calculator.js"></script>
 <script src="app.js"></script>
-<script>loadArtifact().catch(showLoadError);</script>
+<script src="calculator-page.js"></script>
 </body>
 </html>

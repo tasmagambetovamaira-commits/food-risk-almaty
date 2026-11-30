@@ -21,9 +21,62 @@
     <a class="nav" href="methods.html">Методы</a>
   </nav>
 </header>
-<main id="main" class="wrap stub">
-<h1 class="page-h1">Ценность модели</h1>
-<p class="muted">Страница собирается (шаг 9, проход 3). Пока данные этого раздела — в <a href="forecast.html">«Прогнозе»</a>.</p>
+<main id="main" class="wrap">
+<header class="page-head">
+  <h1>Ценность модели: помогает ли она решать, закупать ли</h1>
+  <p class="conclusion" id="vConcl">…</p>
+</header>
+
+<section class="section" aria-labelledby="sRules">
+  <h2 id="sRules">Сколько стоили бы решения на веснах прошлых лет</h2>
+  <p id="vRulesLead">…</p>
+  <div class="seg" role="group" aria-label="Момент решения">
+    <button type="button" data-m="nov" aria-pressed="true">Ноябрь</button><button type="button" data-m="feb" aria-pressed="false">Февраль</button><button type="button" data-m="jan" aria-pressed="false">Январь</button><button type="button" data-m="oct_early" aria-pressed="false">Октябрь</button>
+  </div>
+  <p class="muted" id="vMomentNote">…</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Правило</th><th>12 рядов: потеря 3:1</th><th>против «всегда»</th><th>против «никогда»</th><th>Продукты в целом: потеря</th><th>Поймано / ложные / пропущено (продукты)</th></tr></thead>
+    <tbody id="tRules"></tbody>
+  </table></div>
+  <p class="muted" id="vRulesNote">…</p>
+</section>
+
+<section class="section" aria-labelledby="sCurve">
+  <h2 id="sCurve">Если бы потери были в другой пропорции</h2>
+  <p id="vCurveLead">…</p>
+  <div class="curve-grid">
+    <figure class="chart"><p class="ctitle">Продукты в целом</p><svg id="chVfood" role="img" aria-labelledby="chVfoodT"><title id="chVfoodT">Кривая ценности для продуктов в целом: ценность правил решения при разных соотношениях стоимости закупки и потерь от пропуска.</title></svg></figure>
+    <figure class="chart"><p class="ctitle">Все 12 рядов</p><svg id="chVall" role="img" aria-labelledby="chVallT"><title id="chVallT">Кривая ценности по 12 рядам: ценность правил решения при разных соотношениях стоимости закупки и потерь от пропуска.</title></svg></figure>
+  </div>
+  <p class="legend" id="vLegend"></p>
+  <p class="muted" id="vCurveNote">…</p>
+</section>
+
+<section class="section" aria-labelledby="sBest">
+  <h2 id="sBest">Лучшее правило по товарам</h2>
+  <p id="vBestLead">…</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ряд</th><th>Дорогих весен</th><th>Лучшее правило (порог по прошлым спокойным веснам)</th><th>Лучшее правило (порог по всем прошлым веснам)</th></tr></thead>
+    <tbody id="tBest"></tbody>
+  </table></div>
+</section>
+
+<section class="section" aria-labelledby="sIfpa">
+  <h2 id="sIfpa">Светофор цен как сигнал дорогой весны</h2>
+  <p id="vIfpa">…</p>
+</section>
+
+<section class="section" aria-labelledby="sCities">
+  <h2 id="sCities">Другие города</h2>
+  <p id="vCitiesLead">…</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Город</th><th>Дорогих весен</th><th>Потеря: осторожная оценка</th><th>Потеря: «всегда закупать»</th><th>Вывод</th></tr></thead>
+    <tbody id="tCities"></tbody>
+  </table></div>
+  <details class="term"><summary id="vVegSum">Цены четырёх овощей по городам</summary>
+    <div class="table-wrap"><table><thead><tr><th>Город</th><th>Картофель</th><th>Лук</th><th>Морковь</th><th>Капуста</th><th>Сумма, ₸</th><th>Место</th></tr></thead><tbody id="tVeg"></tbody></table></div>
+  </details>
+</section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -32,9 +85,10 @@
     <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
   </div>
 </footer>
+
 <script src="data/core.js"></script>
 <script src="data/value.js"></script>
 <script src="app.js"></script>
-<script>loadArtifact().catch(showLoadError);</script>
+<script src="value-page.js"></script>
 </body>
 </html>
