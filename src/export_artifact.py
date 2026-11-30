@@ -268,6 +268,69 @@ def r_(x, n=2):
     return None if pd.isna(x) else round(float(x), n)
 
 
+# ---------------------------------------------------------------- шаг 9: данные сайта по страницам (D24)
+FROZEN_DATE = "2026-11-27"        # дата заморозки прогноза на ноябрь 2026 (prereg/prereg.md, §2)
+SITE_DATA = Path("site/data")
+# Каждая страница грузит core + свой раздел; model/artifact.json остаётся полным (для проверок и скачивания).
+PAGE_KEYS = {
+    "core": ["meta", "decision", "seasons", "profile", "items", "items_def", "forecast", "model", "season_errors", "prereg", "headline"],
+    "forecast": ["series", "quality_h1", "decision_record", "decision_rules", "nowcast", "scenarios"],
+    "products": ["item_forecasts", "ifpa_latest", "prices_tenge", "harvest", "nowcast"],
+    "calculator": ["calculator"],
+    "value": ["decision_value", "cities", "ifpa_signal"],
+    "methods": ["quality_h1", "model", "decision_rules"],
+}
+
+
+def headline(art):
+    """Ключевые числа для главной: всё — из уже посчитанных разделов, без новых расчётов."""
+    h = {}
+    dv = art.get("decision_value")
+    if dv:
+        tot = {(x["moment"], x["threshold_variant"], x["rule"]): x for x in dv["all_series"]}
+        for m in ("nov", "feb"):
+            r2, al, nv = (tot[(m, "T_excl", k)]["loss"] for k in ("R2", "always", "never"))
+            h[f"value_{m}"] = {"r2_loss": r2, "always_loss": al, "never_loss": nv,
+                               "gain_vs_always_pct": r_((al - r2) / al * 100, 0), "n": tot[(m, "T_excl", "R2")]["n"],
+                               "seasons": dv["seasons"]}
+        f = {(x["moment"], x["threshold_variant"], x["rule"]): x for x in dv["food"]}
+        h["value_food_nov"] = {k: f[("nov", "T_excl", k)]["loss"] for k in ("R2", "always", "never")}
+    sc = art.get("scenarios")
+    if sc:
+        h["x_star"] = sc["x_star"]["center"]
+    nc = art.get("nowcast")
+    if nc:
+        ch = next(x for x in nc["latest"] if x["chosen"])
+        h["nowcast_basket"] = {"point": ch["point"], "lo80": ch["lo80"], "hi80": ch["hi80"], "month": ch["month"]}
+    fz = next(x for x in art["prereg"] if x["region"] == "almaty" and x["model"] == "ar1_seasonal")
+    h["frozen_nov"] = {"point": fz["nov2026_point"], "lo80": fz["nov2026_lo80"], "hi80": fz["nov2026_hi80"]}
+    dvs = OUTD / "decision_value_seasons.csv"
+    if dvs.exists():
+        z = pd.read_csv(dvs)
+        z = z[(z.series == "food") & (z.threshold_variant == "T_excl")]
+        m22 = z[(z.moment == "feb") & (z.season == 2022)].iloc[0]
+        h["miss_2022"] = {"forecast": r_(m22.point), "actual": r_(m22.actual), "moment": "feb",
+                          "source": "outputs/decision_value_seasons.csv: food, feb, 2022"}
+        e = z[(z.moment == "nov") & (z.season >= 2018)]
+        h["food_bad"] = {"bad": int(e.bad.sum()), "n": int(len(e)), "seasons": f"{e.season.min()}–{e.season.max()}",
+                         "years": [int(y) for y in e[e.bad].season],
+                         "rule": "порог каждого года — по прошлым спокойным веснам (T_excl, D18)"}
+    return h
+
+
+def write_site_data(art):
+    """site/data/<страница>.js: window.DATA дополняется разделами страницы (работает и с file://)."""
+    SITE_DATA.mkdir(parents=True, exist_ok=True)
+    for page, keys in PAGE_KEYS.items():
+        part = {k: art[k] for k in keys if k in art}
+        (SITE_DATA / f"{page}.js").write_text(
+            "window.DATA = Object.assign(window.DATA || {}, " + json.dumps(part, ensure_ascii=False) + ");\n",
+            encoding="utf-8")
+    old = Path("site/artifact.js")
+    if old.exists():
+        old.unlink()                          # единая копия заменена site/data/*.js (D24)
+
+
 def main():
     df = add_driver_growth(pd.read_csv(DATA, index_col="month", parse_dates=True))
     models.TARGET = "food_almaty"
@@ -310,6 +373,7 @@ def main():
     #     При потере 3:1 оптимальная оценка — квантиль 3/(3+1) = 0,75 распределения прогноза.
     #     Распределение берём эмпирически: прогноз + прошлые ошибки прогноза сезона из того же месяца.
     season_err = {}
+    season_err_exact = {}    # без округления: из них считаются интервал и q75 сезона (иначе двойное округление, D24)
     rules = {}
     for when in ["oct", "jan"]:
         dd = pd.read_csv(OUTD / f"model_backtest_decision_{when}.csv").query("model == 'ar1_seasonal'").reset_index(drop=True)
@@ -317,6 +381,7 @@ def main():
         season_err[when] = {"n": int(len(e)), "q10": r(np.quantile(e, 0.10)), "q50": r(np.quantile(e, 0.50)),
                             "q75": r(np.quantile(e, 0.75)), "q90": r(np.quantile(e, 0.90)),
                             "share_under": r((e > 0).mean())}
+        season_err_exact[when] = {q: float(np.quantile(e, q)) for q in (0.10, 0.75, 0.90)}
         # Бэктест двух правил решения; квантиль — только по ошибкам прошлых сезонов (без утечки)
         stats = {"point": [0, 0, 0], "q75": [0, 0, 0]}  # пойманы, ложные тревоги, пропуски
         for i, row in dd.iterrows():
@@ -364,16 +429,28 @@ def main():
         art["decision_value"] = dv
 
     ja_point = cumulative(fc.loc["2027-01":"2027-04"])
-    art["decision"]["janapr_q75"] = r(ja_point + season_err["oct"]["q75"])
-    art["decision"]["janapr_lo80"] = r(ja_point + season_err["oct"]["q10"])
-    art["decision"]["janapr_hi80"] = r(ja_point + season_err["oct"]["q90"])
-    art["decision"]["signal_q75"] = bool(ja_point + season_err["oct"]["q75"] > THRESHOLD)
+    ex = season_err_exact["oct"]                     # точные квантили ошибок; округляем только сумму (D24)
+    art["decision"]["janapr_q75"] = r(ja_point + ex[0.75])
+    art["decision"]["janapr_lo80"] = r(ja_point + ex[0.10])
+    art["decision"]["janapr_hi80"] = r(ja_point + ex[0.90])
+    art["decision"]["signal_q75"] = bool(ja_point + ex[0.75] > THRESHOLD)
+    # Точный порог (eda_summary: janapr_p75_calm) и точные сезоны — для сравнений «выше порога» на сайте
+    art["decision"]["threshold_exact"] = r(eda["janapr_p75_calm"], 4)
+    art["decision"]["threshold_rule"] = ("75-й процентиль роста январь–апрель по всем спокойным сезонам 2011–2026 "
+                                         "(без 2015, 2016, 2022) — правило prereg §5 / D2a; посчитан по всей истории")
+    # jan_apr_by_year.csv округлён до 0,01 — точные сезоны считаем из месячного ряда monthly.csv
+    exact = {x["year"]: cumulative(df["food_almaty"][f"{x['year']}-01":f"{x['year']}-04"]) for x in art["seasons"]}
+    for x in art["seasons"]:
+        x["growth_exact"] = r(exact[x["year"]], 4)
+    art["items_def"] = ("медиана накопленного роста цен за январь–апрель по сезонам 2011–2026 без шоковых лет "
+                        "2015, 2016, 2022 (outputs/eda_summary.csv, src/explore.py)")
+
+    art["meta"]["frozen"] = FROZEN_DATE
+    art["headline"] = headline(art)
 
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(art, ensure_ascii=False, indent=1), encoding="utf-8")
-    # Копия для сайта: работает и при открытии index.html двойным кликом (file://)
-    Path("site/artifact.js").write_text(
-        "window.ARTIFACT = " + json.dumps(art, ensure_ascii=False) + ";\n", encoding="utf-8")
+    write_site_data(art)
 
     # Проверки: артефакт согласован с пререгистрацией
     frozen = rc[(rc.region == "almaty") & (rc.model == "ar1_seasonal")].iloc[0]

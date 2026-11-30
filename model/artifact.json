@@ -3,7 +3,8 @@
   "built": "2026-11-30",
   "data_through": "2026-10",
   "target": "Рост цен на продовольственные товары, г. Алматы, % к предыдущему месяцу",
-  "source": "БНС АСПиР РК, «Талдау»; FAO; НБК"
+  "source": "БНС АСПиР РК, «Талдау»; FAO; НБК",
+  "frozen": "2026-11-27"
  },
  "decision": {
   "threshold": 4.88,
@@ -12,10 +13,12 @@
   "loss_over": 1,
   "janapr_forecast": 4.21,
   "signal": false,
-  "janapr_q75": 5.79,
+  "janapr_q75": 5.78,
   "janapr_lo80": 3.81,
   "janapr_hi80": 6.89,
-  "signal_q75": true
+  "signal_q75": true,
+  "threshold_exact": 4.875,
+  "threshold_rule": "75-й процентиль роста январь–апрель по всем спокойным сезонам 2011–2026 (без 2015, 2016, 2022) — правило prereg §5 / D2a; посчитан по всей истории"
  },
  "series": [
   {
@@ -782,67 +785,83 @@
  "seasons": [
   {
    "year": 2011,
-   "growth": 7.06
+   "growth": 7.06,
+   "growth_exact": 7.0601
   },
   {
    "year": 2012,
-   "growth": 1.81
+   "growth": 1.81,
+   "growth_exact": 1.8112
   },
   {
    "year": 2013,
-   "growth": 1.2
+   "growth": 1.2,
+   "growth_exact": 1.2042
   },
   {
    "year": 2014,
-   "growth": 3.85
+   "growth": 3.85,
+   "growth_exact": 3.8524
   },
   {
    "year": 2015,
-   "growth": 2.91
+   "growth": 2.91,
+   "growth_exact": 2.9072
   },
   {
    "year": 2016,
-   "growth": 4.36
+   "growth": 4.36,
+   "growth_exact": 4.3574
   },
   {
    "year": 2017,
-   "growth": 4.16
+   "growth": 4.16,
+   "growth_exact": 4.1574
   },
   {
    "year": 2018,
-   "growth": 2.83
+   "growth": 2.83,
+   "growth_exact": 2.8282
   },
   {
    "year": 2019,
-   "growth": 4.88
+   "growth": 4.88,
+   "growth_exact": 4.875
   },
   {
    "year": 2020,
-   "growth": 6.02
+   "growth": 6.02,
+   "growth_exact": 6.0235
   },
   {
    "year": 2021,
-   "growth": 3.96
+   "growth": 3.96,
+   "growth_exact": 3.9555
   },
   {
    "year": 2022,
-   "growth": 12.14
+   "growth": 12.14,
+   "growth_exact": 12.1407
   },
   {
    "year": 2023,
-   "growth": 5.09
+   "growth": 5.09,
+   "growth_exact": 5.0943
   },
   {
    "year": 2024,
-   "growth": 3.95
+   "growth": 3.95,
+   "growth_exact": 3.9545
   },
   {
    "year": 2025,
-   "growth": 3.96
+   "growth": 3.96,
+   "growth_exact": 3.9573
   },
   {
    "year": 2026,
-   "growth": 3.96
+   "growth": 3.96,
+   "growth_exact": 3.956
   }
  ],
  "profile": [
@@ -7667,5 +7686,59 @@
     "V": -0.5
    }
   ]
+ },
+ "items_def": "медиана накопленного роста цен за январь–апрель по сезонам 2011–2026 без шоковых лет 2015, 2016, 2022 (outputs/eda_summary.csv, src/explore.py)",
+ "headline": {
+  "value_nov": {
+   "r2_loss": 69,
+   "always_loss": 70,
+   "never_loss": 114,
+   "gain_vs_always_pct": 1.0,
+   "n": 108,
+   "seasons": "2018–2026"
+  },
+  "value_feb": {
+   "r2_loss": 56,
+   "always_loss": 70,
+   "never_loss": 114,
+   "gain_vs_always_pct": 20.0,
+   "n": 108,
+   "seasons": "2018–2026"
+  },
+  "value_food_nov": {
+   "R2": 5,
+   "always": 5,
+   "never": 12
+  },
+  "x_star": 7.9,
+  "nowcast_basket": {
+   "point": 0.51,
+   "lo80": -0.12,
+   "hi80": 0.87,
+   "month": "2026-11"
+  },
+  "frozen_nov": {
+   "point": 0.82,
+   "lo80": 0.27,
+   "hi80": 1.59
+  },
+  "miss_2022": {
+   "forecast": 4.07,
+   "actual": 12.14,
+   "moment": "feb",
+   "source": "outputs/decision_value_seasons.csv: food, feb, 2022"
+  },
+  "food_bad": {
+   "bad": 4,
+   "n": 9,
+   "seasons": "2018–2026",
+   "years": [
+    2019,
+    2020,
+    2022,
+    2023
+   ],
+   "rule": "порог каждого года — по прошлым спокойным веснам (T_excl, D18)"
+  }
  }
 }

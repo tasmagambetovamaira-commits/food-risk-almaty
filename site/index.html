@@ -3,248 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Межсезонье: насколько подорожают продукты в Алматы весной 2027</title>
+<title>Межсезонье: что делать стабфонду Алматы перед весной 2027</title>
 <meta name="description" content="Прогноз роста цен на продукты в Алматы на январь–апрель 2027 и рекомендация для городского стабилизационного фонда.">
 <meta name="theme-color" content="#0B1118">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Разделы сайта">
-  <div class="wrap">
-    <a class="brand" href="index.html">Межсезонье</a>
-    <a class="nav" href="index.html" aria-current="page">Главное</a>
-    <a class="nav" href="forecast.html">Прогноз и точность</a>
-    <a class="nav" href="methods.html">Методы и ограничения</a>
-    <a class="nav" href="run.html">Запустить самому</a>
-  </div>
-</nav>
-
-<main>
-<!-- Первый экран -->
-<header class="hero">
-  <div class="wrap">
-    <p class="hero-q">Насколько подорожают продукты в Алматы с января по апрель 2027 года?</p>
-    <p class="hero-num" aria-label="Прогноз роста цен"><span id="heroNum">0,00</span><small>%</small></p>
-    <p class="hero-sub">Это наш прогноз. Он ниже порога, после которого городу нужны запасы. Но модель обычно недооценивает весну — а такая ошибка стоит втрое дороже.</p>
-    <div class="hero-pair">
-      <div><div class="n v-thr">…</div><div class="l">порог дорогой весны: так дорожало в 1 сезоне из 4</div></div>
-      <div class="risk"><div class="n v-q75">…</div><div class="l">прогноз с поправкой на привычную ошибку модели — выше порога</div></div>
-    </div>
-    <p class="hero-cue">Ниже — почему так и что с этим делать</p>
-  </div>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-nav">
+  <nav class="wrap" aria-label="Разделы сайта">
+    <span class="brand-block"><a class="brand" href="index.html">Межсезонье</a><span class="nav-meta">данные по <span class="v-thru">…</span> · прогноз заморожен <span class="v-frozen">…</span></span></span>
+    <a class="nav" href="index.html" aria-current="page">Главная</a>
+    <a class="nav" href="forecast.html">Прогноз</a>
+    <a class="nav" href="products.html">Продукты</a>
+    <a class="nav" href="calculator.html">Калькулятор</a>
+    <a class="nav" href="value.html">Ценность</a>
+    <a class="nav" href="methods.html">Методы</a>
+  </nav>
 </header>
 
-<!-- 1. Решение -->
-<section class="chapter wrap" id="decision">
-  <p class="chapter-num">Часть 1. Решение</p>
-  <h2>Городу нужно решить, запасать ли продукты к весне</h2>
-  <p class="lead">Стабилизационный фонд СПК «Алматы» закупает продукты и продаёт их по сниженным ценам, когда цены растут. Мало запасов — весной переплачивают все. Слишком много — город тратит деньги на хранение.</p>
-  <dl class="facts">
-    <div><dt>Кто решает</dt><dd>стабфонд СПК «Алматы»</dd></div>
-    <div><dt>Когда</dt><dd>осенью — договоры с поставщиками, в начале февраля — закупка</dd></div>
-    <div><dt>Как решают сейчас</dt><dd>«весна будет как прошлая»</dd></div>
-    <div><dt>Правило</dt><dd>рост за январь–апрель выше <span class="v-thr">…</span> — готовить запасы</dd></div>
-    <div><dt>Цена ошибки</dt><dd>пропустить подорожание в 3 раза хуже, чем запасти лишнее</dd></div>
-  </dl>
-</section>
-
-<!-- 2. Напряжение -->
-<section class="chapter wrap" id="tension">
-  <p class="chapter-num">Часть 2. Что не так с очевидным</p>
-  <h2>Винят курс и мировые цены. Но весной дорожает своё</h2>
-  <p class="statement">Зимой заканчиваются местные запасы овощей — и с декабря по апрель цены растут <em>каждый год</em>.</p>
-  <figure class="chart">
-    <p class="ctitle">Обычный рост цен на продукты за месяц, %</p>
-    <svg id="chCalendar" role="img" aria-labelledby="chCalendarT"><title id="chCalendarT">Столбцы по месяцам: цены растут быстрее всего с декабря по февраль и почти не растут в июле и августе. Окно январь–апрель выделено.</title></svg>
-    <figcaption>Алматы, медиана 2011–2026 без шоковых лет 2015, 2016, 2022. Источник: БНС, «Талдау».</figcaption>
-  </figure>
-  <figure class="chart">
-    <p class="ctitle" id="tItems">…</p>
-    <svg id="chItems" role="img" aria-labelledby="chItemsT"><title id="chItemsT">Медианный рост цен за январь–апрель по товарам в Алматы: сильнее всего дорожают овощи.</title></svg>
-    <figcaption>Медианный рост за январь–апрель, %, без шоковых лет. Источник: БНС, «Талдау».</figcaption>
-  </figure>
-  <p>Мировой индекс цен на продовольствие (FAO) овощи не включает вовсе. Мы проверили: если добавить в модель курс и мировые цены, прогноз становится <b>хуже</b> — ошибка <span id="maeDrv">…</span> против <span id="maeOur">…</span> п.п.</p>
-</section>
-
-<!-- 3–4. Факты и прогноз: липкий график -->
-<section class="wrap" id="evidence" aria-label="Факты и прогноз">
-  <div class="chapter" style="padding-bottom:0">
-    <p class="chapter-num">Часть 3. Факты</p>
-    <h2>16 вёсен в одном графике</h2>
+<main id="main">
+<!-- Первый экран: ответ фонду -->
+<section class="hero" aria-labelledby="answer">
+  <div class="wrap">
+    <p class="hero-q">Стабфонд СПК «Алматы», весна 2027</p>
+    <h1 class="hero-answer" id="answer">Страховаться сейчас, объём закупки уточнить в феврале.</h1>
+    <p class="hero-sub" id="heroWhy">…</p>
+    <dl class="keynums">
+      <div><dt>Прогноз роста цен на продукты, январь–апрель 2027</dt><dd><span class="n v-point">…</span><span class="s">порог дорогой весны <b class="v-thr">…</b> — выше этого рост был в каждой четвёртой спокойной весне; в 8 случаях из 10: <span id="k80">…</span></span></dd></div>
+      <div class="risk"><dt>Осторожная оценка (75-й процентиль)</dt><dd><span class="n v-q75">…</span><span class="s">выше порога — поэтому страховка</span></dd></div>
+      <div><dt>Прогноз на ноябрь 2026, заморожен <span class="v-frozen">…</span></dt><dd><span class="n" id="kNov">…</span><span class="s">в 8 случаях из 10: <span id="kNov80">…</span>; факт — в начале декабря</span></dd></div>
+      <div><dt>Дорогие весны, продукты в целом</dt><dd><span class="n" id="kBad">…</span><span class="s" id="kBadS">…</span></dd></div>
+    </dl>
+    <p class="hero-cue"><a href="#story">Почему так — пять шагов ниже</a></p>
   </div>
+</section>
+
+<!-- Скролл-история -->
+<section class="wrap story" id="story" aria-label="Почему такой ответ">
   <div class="scrolly">
     <div class="scrolly-steps">
       <div class="step" data-step="1"><div class="step-card">
-        <p class="k">Факты</p><h3>Каждая весна дорожает</h3>
-        <p>Каждый столбец — насколько подорожали продукты с января по апрель. Обычная весна — около <span class="v-med">…</span>.</p>
+        <h2>Каждую весну продукты дорожают</h2>
+        <p>Зимой заканчиваются местные овощи, и с января по апрель цены растут каждый год. Обычная весна в Алматы — около <span class="v-med">…</span> за четыре месяца (медиана без шоковых лет).</p>
       </div></div>
       <div class="step" data-step="2"><div class="step-card">
-        <p class="k">Факты</p><h3>Порог дорогой весны</h3>
-        <p id="sThr">…</p>
+        <h2>Что мы прогнозируем</h2>
+        <p>Рост цен на продукты в Алматы с января по апрель. Весна «дорогая», если рост выше <span class="v-thr">…</span>: выше этого рост был в каждой четвёртой спокойной весне. <span id="sAbove">…</span></p>
       </div></div>
       <div class="step" data-step="3"><div class="step-card">
-        <p class="k">Факты</p><h3>2022 — шок, которого не ждал никто</h3>
-        <p>Цены выросли на 12% за четыре месяца — втрое больше нормы. Половина роста пришлась на один март (+6,1%): война в Украине, санкции, ослабление тенге.</p>
+        <h2>Прогноз и неопределённость</h2>
+        <p>Если весна пойдёт как обычно — <span class="v-point">…</span>, ниже порога. Но в 8 случаях из 10 рост будет от <span class="v-lo80">…</span> до <span class="v-hi80">…</span>: порог внутри этого диапазона.</p>
       </div></div>
       <div class="step" data-step="4"><div class="step-card">
-        <p class="k">Прогноз</p><h3>Весна 2027: <span class="v-point">…</span></h3>
-        <p>Если всё пойдёт как обычно. В 8 случаях из 10 рост будет от <span id="lo80">…</span> до <span id="hi80">…</span>.</p>
+        <h2>Что это значит для решения</h2>
+        <p>Модель чаще занижала весну (<span id="sUnder">…</span> прошлых сезонов), а недооценка втрое дороже. Осторожная оценка — <span class="v-q75">…</span>, выше порога, поэтому — страховаться. Закупка впрок окупается, только если хранение дешевле порога окупаемости — его считает <a href="calculator.html">калькулятор</a>.</p>
+        <p id="sValue">…</p>
       </div></div>
       <div class="step" data-step="5"><div class="step-card">
-        <p class="k">Прогноз</p><h3>С поправкой — <span class="v-q75">…</span></h3>
-        <p>В <span id="shareUnder">…</span> прошлых сезонов модель занижала весенний рост. Если прибавить её типичную ошибку, прогноз выходит за порог.</p>
-        <p>Недооценка стоит втрое дороже, поэтому решаем по этому числу.</p>
+        <h2>Чего модель честно не умеет</h2>
+        <p id="sMiss">…</p>
+        <p>Правило обновления записано в <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md#6-как-заметить-провал-рано-сигналы-для-стабфонда">карточке модели, раздел 6</a>: если факт месяца выше верхней границы интервала — пересчитать прогноз сезона сразу; сильное ослабление тенге или скачок недельных цен на овощи — повод для внеочередного пересмотра.</p>
       </div></div>
     </div>
-    <div class="scrolly-stage" aria-hidden="false">
-      <p class="stage-title" id="stageTitle">Рост цен на продукты за январь–апрель, %</p>
-      <figure class="chart" style="margin:0"><svg id="stage" role="img" aria-labelledby="stageT"><title id="stageT">Рост цен на продукты в Алматы за январь–апрель по годам 2011–2026, порог дорогой весны и прогноз на 2027 год.</title></svg></figure>
+    <div class="scrolly-stage">
+      <p class="stage-title">Рост цен на продукты в Алматы за январь–апрель, %</p>
+      <figure class="chart" style="margin:0"><svg id="stage" role="img" aria-labelledby="stageT"><title id="stageT">Рост цен на продукты в Алматы за январь–апрель по годам 2011–2026, порог дорогой весны, прогноз на 2027 год с интервалом и осторожной оценкой.</title></svg>
+      <figcaption id="stageCap">…</figcaption></figure>
     </div>
   </div>
+  <p class="stage-note" id="stageCapM" aria-hidden="true"></p>
 </section>
 
-<!-- 4. Точность -->
-<section class="chapter wrap" id="forecast">
-  <p class="chapter-num">Часть 4. Прогноз</p>
-  <h2>Насколько нашей модели можно верить</h2>
-  <p class="lead">Мы «возвращались» в каждый месяц с 2014 года, давали модели только прошлые данные и сравнивали прогноз с тем, что случилось.</p>
-  <div class="stats">
-    <div class="stat"><div class="n v-maeOur">…</div><div class="l">п.п. — средняя ошибка нашей модели на месяц вперёд</div></div>
-    <div class="stat"><div class="n" id="maeNaive">…</div><div class="l">п.п. — ошибка подхода «как в прошлом году», которым решают сейчас</div></div>
-    <div class="stat"><div class="n" id="cov">…</div><div class="l">случаев факт попадал в наш интервал «8 из 10»</div></div>
-    <div class="stat"><div class="n risk" id="nov">…</div><div class="l">прогноз на ноябрь 2026, заморожен до публикации. Сверим в начале декабря</div></div>
-  </div>
-  <p class="more"><a href="forecast.html">Все прогнозы и история точности</a></p>
-</section>
-
-<!-- 5. Механизм -->
-<section class="chapter wrap" id="mechanism">
-  <p class="chapter-num">Часть 5. Что двигает прогноз</p>
-  <h2>Сезонная норма плюс эхо прошлого месяца</h2>
-  <p class="lead">Каждый месяц цены растут на свою обычную величину. Если месяц вышел дороже нормы, около <span id="phiPct">…</span> этого «сюрприза» переходит в следующий — и дальше затухает. Попробуйте сами.</p>
-  <div class="console">
-    <div>
-      <div class="ctrl">
-        <label for="sNov">Рост цен в ноябре 2026 <output id="oNov"></output></label>
-        <input type="range" id="sNov" min="-1" max="4" step="any">
-        <p class="hint">Наш прогноз — <span id="novHint">…</span>. Факт выйдет в начале декабря.</p>
-      </div>
-      <div class="ctrl">
-        <label for="sShock">Внешний шок в январе–апреле <output id="oShock"></output></label>
-        <input type="range" id="sShock" min="0" max="3" step="0.05" value="0">
-        <p class="hint">Добавка к росту каждого месяца — например, при резком ослаблении тенге. Март 2022 дал около +5 п.п.</p>
-      </div>
-    </div>
-    <div class="readout" aria-live="polite">
-      <div class="row"><span>Прогноз на январь–апрель</span><b id="rPoint">…</b></div>
-      <div class="row q"><span>С поправкой на ошибку</span><b id="rQ">…</b></div>
-      <div class="verdict-chip" id="rStatus">…</div>
-    </div>
-  </div>
-  <p>Запас тонкий: дополнительных <b id="shockThr">…</b> в месяц хватит, чтобы даже обычный прогноз пересёк порог.</p>
-  <details class="term">
-    <summary>На каких допущениях держится прогноз</summary>
-    <p>Сезонная норма каждого месяца — как в среднем за 2011–2026 годы. Новых внешних шоков нет. Курс и мировые цены в модель не входят: они не улучшили прогноз. Поправка на ошибку посчитана по <span id="nSeasons">…</span> прошлым сезонам — она грубая.</p>
-  </details>
-</section>
-
-<!-- 6. Риск -->
-<section class="chapter wrap" id="risk">
-  <p class="chapter-num">Часть 6. Где мы ошибались</p>
-  <h2>Модель видит продолжение шока, но не его начало</h2>
-  <div class="incident">
-    <div class="big">2022</div>
-    <div>
-      <p>Модель ждала весеннего роста около 4%, цены выросли на 12%. Больше двух третей промаха — март: прогноз 0,65%, факт 6,1%.</p>
-      <p>Уже в апреле модель попала: 3,0% против 3,1%.</p>
-    </div>
-  </div>
-  <p><b>Как заметить вовремя.</b> Если рост цен за месяц вышел за верхнюю границу прогноза или тенге за месяц ослаб больше чем на 10% — пересчитать прогноз сразу, не дожидаясь февраля.</p>
-</section>
-
-<!-- 7. Что делать -->
-<section class="chapter wrap" id="ask">
-  <p class="chapter-num">Часть 7. Что делать</p>
-  <h2>Застраховаться сейчас, решать в феврале</h2>
-  <ol class="plan">
-    <li><div class="when">Ноябрь–декабрь</div><p>Не закупать сверх обычного, но заключить рамочные договоры с поставщиками моркови, капусты, картофеля и лука. Дешёвая страховка: хранение не нужно.</p></li>
-    <li><div class="when">Начало февраля</div><p>Обновить прогноз по январским ценам. С поправкой выше <span class="v-thr">…</span> — исполнять договоры и выпускать запасы. Ниже — не исполнять.</p></li>
-    <li><div class="when">В любой момент</div><p>Пересчитать прогноз, если появились признаки шока из блока 6.</p></li>
+<!-- Шесть вопросов -->
+<section class="wrap block" aria-labelledby="qT">
+  <h2 id="qT">Шесть вопросов перед закупкой</h2>
+  <ol class="questions">
+    <li><a href="forecast.html"><span class="q">Будет ли весна дорогой?</span><span class="a" id="q1">…</span></a></li>
+    <li><a href="products.html"><span class="q">Что подорожает сильнее?</span><span class="a" id="q2">…</span></a></li>
+    <li><a href="calculator.html"><span class="q">Сколько закупать и окупится ли?</span><span class="a">Зависит от стоимости хранения: калькулятор показывает, до какой цены хранения закупка окупается.</span></a></li>
+    <li><a href="value.html"><span class="q">Помогает ли модель решению?</span><span class="a" id="q4">…</span></a></li>
+    <li><a href="forecast.html#fx"><span class="q">Что будет, если тенге ослабнет?</span><span class="a" id="q5">…</span></a></li>
+    <li><a href="methods.html"><span class="q">Можно ли этому доверять?</span><span class="a">Модель проверена только на прошлых данных, прогноз заморожен до факта, все отклонения от плана записаны.</span></a></li>
   </ol>
 </section>
 
-<!-- Словарь -->
-<section class="chapter wrap" id="glossary">
-  <p class="chapter-num">Словарь</p>
-  <h2>Термины простыми словами</h2>
-  <details class="term"><summary>Процентный пункт (п.п.)</summary><p>Разница между двумя процентами. Если рост был 1%, а стал 3%, он вырос на 2 п.п.</p></details>
-  <details class="term"><summary>Порог дорогой весны</summary><p>Рост цен за январь–апрель, который превышали в одном сезоне из четырёх (75-й процентиль за 2011–2026).</p></details>
-  <details class="term"><summary>Поправка на ошибку (квантиль 0,75)</summary><p>Оценка, которую факт не превысит в 3 случаях из 4. Её берут, когда ошибка в одну сторону дороже: у нас недооценка в 3 раза дороже, поэтому 3 / (3 + 1) = 0,75.</p></details>
-  <details class="term"><summary>Интервал «8 из 10»</summary><p>Диапазон, в который факт попадал в 8 случаях из 10, когда мы проверяли модель на прошлых годах.</p></details>
-  <details class="term"><summary>Бенчмарк</summary><p>Простой способ прогноза, с которым сравнивают модель. Главный — «как в прошлом году»: так решают без нашей модели.</p></details>
-  <details class="term"><summary>Проверка на истории (бэктест)</summary><p>Модели дают только данные до выбранного месяца в прошлом и сравнивают её прогноз с тем, что случилось потом.</p></details>
-  <p class="en"><i>English summary.</i> A forecasting desk for the Almaty stabilisation fund. Our seasonal AR(1) model expects food prices to rise by <span class="v-point-en">…</span> in January–April 2027, below the <span class="v-thr-en">…</span> threshold. The model has under-predicted most past seasons and under-prediction costs three times more, so the loss-optimal 0.75 quantile — <span class="v-q75-en">…</span> — is the number we act on. Recommendation: framework supply contracts now, purchase decision in early February.</p>
+<!-- Ограничения -->
+<section class="wrap block" aria-labelledby="limT">
+  <h2 id="limT">Что важно знать</h2>
+  <ul class="limits">
+    <li><b>Шоки модель не предвидит.</b> Она видит продолжение роста, но не его начало (2022).</li>
+    <li><b>Мало истории.</b> Поправка на ошибку и интервалы опираются на <span class="v-nseas">…</span> прошлых сезонов — оценка грубая.</li>
+    <li><b>Порог выбран с оглядкой назад.</b> Шоковые годы исключены из порога задним числом; с порогом по всем годам вывод тот же.</li>
+    <li><b>Часть входных данных — наши допущения.</b> Стоимость хранения не установлена, потери моркови и капусты — допущение; это подписано там, где используется.</li>
+  </ul>
+  <p class="more"><a href="methods.html">Все ограничения и отклонения от плана — в «Методах»</a></p>
 </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
     <p>Проект курса «Анализ данных и экономическое прогнозирование», KBTU Business School, 2026. Команда: Майра, Айтуар.</p>
-    <p>Данные: БНС АСПиР РК («Талдау»), FAO, Национальный Банк РК. Данные по <span class="v-thru">…</span>, сборка <span class="v-built">…</span>.</p>
-    <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные</a>, <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a>, <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a>, <a href="forecast.html">прогноз и точность</a>, <a href="methods.html">методы и ограничения</a>, <a href="run.html">запустить самому</a>, <a href="../model/artifact.json" download>скачать данные сайта</a>.</p>
+    <p>Данные по <span class="v-thru">…</span>; прогноз на ноябрь заморожен <span class="v-frozen">…</span>; сборка <span class="v-built">…</span>. Источники: БНС АСПиР РК («Талдау»), МСХ РК, FAO, Национальный Банк РК.</p>
+    <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
   </div>
 </footer>
 
-<script src="artifact.js"></script>
+<script src="data/core.js"></script>
 <script src="app.js"></script>
 <script>
 loadArtifact().then(A => {
-  const D = A.decision, SE = A.season_errors.oct;
-  const q = Object.fromEntries(A.quality_h1.map(m => [m.model, m]));
-  const S = A.seasons;
-
-  countUp($("heroNum"), D.janapr_forecast, 2);
+  const D = A.decision, SE = A.season_errors.oct, H = A.headline;
   putAll("v-point", pct(D.janapr_forecast, 2));
   putAll("v-q75", pct(D.janapr_q75, 2));
   putAll("v-thr", pct(D.threshold, 2));
   putAll("v-med", pct(D.median, 1));
-  putAll("v-point-en", D.janapr_forecast.toFixed(2) + "%");
-  putAll("v-q75-en", D.janapr_q75.toFixed(2) + "%");
-  putAll("v-thr-en", D.threshold.toFixed(2) + "%");
-  putAll("v-thru", A.meta.data_through);
-  putAll("v-built", A.meta.built);
-  putAll("v-maeOur", num(q.ar1_seasonal.mae, 2));
+  putAll("v-lo80", pct(D.janapr_lo80, 1));
+  putAll("v-hi80", pct(D.janapr_hi80, 1));
+  putAll("v-nseas", SE.n);
+  put("k80", `${num(D.janapr_lo80, 1)} … ${pct(D.janapr_hi80, 1)}`);
+  put("heroWhy", `Обычный прогноз — ${pct(D.janapr_forecast, 2)}, ниже порога ${pct(D.threshold, 2)}, но осторожная оценка — ${pct(D.janapr_q75, 2)}, выше. ` +
+    `Закупка впрок окупается, только если хранение дешевле порога окупаемости (см. калькулятор); в феврале, когда известны январские цены, решение на истории было точнее.`);
+  put("kNov", pct(H.frozen_nov.point, 2));
+  put("kNov80", `${num(H.frozen_nov.lo80, 2)} … ${pct(H.frozen_nov.hi80, 2)}`);
+  const F = H.value_feb, N = H.value_nov, FB = H.food_bad, FN = H.value_food_nov;
+  put("kBad", `${FB.bad} из ${FB.n}`);
+  put("kBadS", `весен ${FB.seasons} были дорогими (порог каждого года — по прошлым годам) — поэтому страховка окупается`);
 
-  put("maeDrv", num(q.ar1_drivers.mae, 2));
-  put("maeOur", num(q.ar1_seasonal.mae, 2));
-  put("maeNaive", num(q.seasonal_naive.mae, 2));
-  put("cov", Math.round(q.ar1_seasonal.coverage80 * 100) + "%");
-  put("lo80", pct(D.janapr_lo80, 1));
-  put("hi80", pct(D.janapr_hi80, 1));
-  put("shareUnder", Math.round(SE.share_under * SE.n) + " из " + SE.n);
-  put("nSeasons", SE.n);
-  const nov = A.forecast[0].point;
-  put("nov", pct(nov, 2));
-  put("novHint", pct(nov, 2));
-  put("phiPct", Math.round(A.model.phi * 100) + "%");
-  put("shockThr", "+" + num(shockToThreshold(A), 2) + " п.п.");
+  const S = A.seasons, above = S.filter(s => s.growth_exact > D.threshold_exact), onT = S.filter(s => s.growth_exact === D.threshold_exact);
+  put("sAbove", `За ${S.length} лет (${S[0].year}–${S[S.length - 1].year}) выше порога — ${above.length} раз${[2, 3, 4].includes(above.length % 10) ? "а" : ""}: ` +
+    `${above.map(s => s.year).join(", ")}` + (onT.length ? `; ${onT.map(s => s.year).join(", ")} — ровно на пороге.` : "."));
+  put("stageCap", `Оранжевым — весны выше порога ${pct(D.threshold, 2)}: порог посчитан по всем спокойным сезонам ${S[0].year}–${S[S.length - 1].year}. ` +
+    `В проверке решений порог каждого года считается только по прошлым годам — там дорогими за ${FB.seasons} выходят ${FB.years.join(", ")}. Источник: БНС, «Талдау»; прогноз — сезонная авторегрессия.`);
+  put("sUnder", `${Math.round(SE.share_under * SE.n)} из ${SE.n}`);
+  put("sValue", `На истории (${N.seasons}) решение по осторожной оценке в ноябре дало столько же потерь, сколько «всегда закупать»: 12 рядов — ${N.r2_loss} против ${N.always_loss}. ` +
+    `В феврале — на ${num(F.gain_vs_always_pct, 0)}% меньше по 12 рядам (${F.r2_loss} против ${F.always_loss}); для продуктов в целом — ничья (${FN.R2} = ${FN.always}). Неустойчиво: девять сезонов.`);
+  put("sMiss", `Начало шока она не видит. В 2022 году даже в начале февраля, зная январские цены, она ждала за весну ${pct(H.miss_2022.forecast, 1)}, а цены выросли на ${pct(H.miss_2022.actual, 1)}.`);
 
-  const above = S.filter(s => s.growth > D.threshold);
-  put("sThr", `Выше ${pct(D.threshold, 2)} весна бывает в одном году из четырёх. За ${S.length} лет — ${above.length} раз${[2,3,4].includes(above.length) ? "а" : ""}: ${above.map(s => s.year).join(", ")}.`);
   const top = A.items.slice(0, 4);
-  put("tItems", `Сильнее всего весной дорожают ${top.map(t => t.item.toLowerCase()).join(", ")} — от ${num(Math.min(...top.map(t => t.janapr_median)), 0)} до ${num(Math.max(...top.map(t => t.janapr_median)), 0)}%`);
+  put("q1", `Скорее обычная: ${pct(D.janapr_forecast, 2)} при пороге ${pct(D.threshold, 2)}, но осторожная оценка ${pct(D.janapr_q75, 2)} — выше.`);
+  const lo = top.reduce((a, b) => a.janapr_median < b.janapr_median ? a : b), hi = top.reduce((a, b) => a.janapr_median > b.janapr_median ? a : b);
+  put("q2", `Овощи. Обычный рост за январь–апрель (медиана ${S[0].year}–${S[S.length - 1].year} без шоковых лет): от ${pct(lo.janapr_median, 0)} (${lo.item.toLowerCase()}) до ${pct(hi.janapr_median, 0)} (${hi.item.toLowerCase()}).`);
+  $("q2").title = A.items_def;
+  put("stageCapM", $("stageCap").textContent);
+  put("q4", `В ноябре — не лучше правила «всегда закупать»; в феврале по 12 рядам потерь меньше на ${num(F.gain_vs_always_pct, 0)}%, для продуктов в целом — ничья. Неустойчиво.`);
+  put("q5", `Порог будет пройден при ослаблении тенге примерно на ${num(H.x_star, 0)}% — это верхняя оценка эффекта.`);
 
-  function drawStatic() {
-    const P = A.profile, narrow = widthOf($("chCalendar")) < 520;
-    columns($("chCalendar"), P.map(p => narrow ? "яфмамииасонд"[p.month - 1] : MON3[p.month - 1]), P.map(p => p.median),
-      { colors: P.map(p => p.month <= 4 ? C.carrot : C.grey), band: [0, 3], bandLabel: "январь–апрель", height: narrow ? 190 : 240 });
-    rows($("chItems"), A.items.map(d => d.item), A.items.map(d => d.janapr_median),
-      A.items.map((d, i) => i < 4 ? C.carrot : C.grey));
-  }
-  drawStatic();
-
-  // Липкий график
   const stage = Stage($("stage"), A);
   let current = 1;
   stage.set(1);
@@ -258,24 +163,7 @@ loadArtifact().then(A => {
   }, { rootMargin: "-45% 0px -45% 0px" });
   steps.forEach(s => io.observe(s));
   steps[0].classList.add("is-active");
-  redraw(() => { drawStatic(); stage.rebuild(); stage.set(current); });
-
-  // Пульт
-  const sNov = $("sNov"), sShock = $("sShock");
-  sNov.value = nov;
-  function run() {
-    const n = +sNov.value, s = +sShock.value;
-    const ja = simulate(A, n, s), jq = ja + SE.q75;
-    $("oNov").textContent = pct(n, 2);
-    $("oShock").textContent = "+" + num(s, 2) + " п.п.";
-    $("rPoint").textContent = pct(ja, 2);
-    $("rQ").textContent = pct(jq, 2);
-    const st = $("rStatus");
-    if (ja > D.threshold) { st.className = "verdict-chip alert"; st.textContent = "Даже обычный прогноз выше порога — готовить запасы"; }
-    else if (jq > D.threshold) { st.className = "verdict-chip alert"; st.textContent = "С поправкой выше порога — нужна страховка"; }
-    else { st.className = "verdict-chip ok"; st.textContent = "Ниже порога даже с поправкой — обычный объём"; }
-  }
-  sNov.oninput = sShock.oninput = run; run();
+  redraw(() => { stage.rebuild(); stage.set(current); });
 }).catch(showLoadError);
 </script>
 </body>

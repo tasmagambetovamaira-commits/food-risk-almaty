@@ -8,17 +8,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Разделы сайта">
-  <div class="wrap">
-    <a class="brand" href="index.html">Межсезонье</a>
-    <a class="nav" href="index.html">Главное</a>
-    <a class="nav" href="forecast.html" aria-current="page">Прогноз и точность</a>
-    <a class="nav" href="methods.html">Методы и ограничения</a>
-    <a class="nav" href="run.html">Запустить самому</a>
-  </div>
-</nav>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-nav">
+  <nav class="wrap" aria-label="Разделы сайта">
+    <span class="brand-block"><a class="brand" href="index.html">Межсезонье</a><span class="nav-meta">данные по <span class="v-thru">…</span> · прогноз заморожен <span class="v-frozen">…</span></span></span>
+    <a class="nav" href="index.html">Главная</a>
+    <a class="nav" href="forecast.html" aria-current="page">Прогноз</a>
+    <a class="nav" href="products.html">Продукты</a>
+    <a class="nav" href="calculator.html">Калькулятор</a>
+    <a class="nav" href="value.html">Ценность</a>
+    <a class="nav" href="methods.html">Методы</a>
+  </nav>
+</header>
 
-<main class="wrap">
+<main id="main" class="wrap">
 <header class="page-head">
   <h1>Прогноз и насколько ему можно верить</h1>
   <p>Здесь все наши прогнозы, проверка в реальном времени и история ошибок модели на прошлых годах. Хорошая модель не та, что всегда попадает, а та, что честно показывает, как часто и насколько промахивается.</p>
@@ -99,11 +102,17 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Данные по <span class="v-thru">…</span>, сборка <span class="v-built">…</span>. <a href="index.html">На главную</a></p>
+    <p>Проект курса «Анализ данных и экономическое прогнозирование», KBTU Business School, 2026. Команда: Майра, Айтуар.</p>
+    <p>Данные по <span class="v-thru">…</span>; прогноз на ноябрь заморожен <span class="v-frozen">…</span>; сборка <span class="v-built">…</span>. Источники: БНС АСПиР РК («Талдау»), МСХ РК, FAO, Национальный Банк РК.</p>
+    <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
   </div>
 </footer>
 
-<script src="artifact.js"></script>
+<script src="data/core.js"></script>
+<script src="data/forecast.js"></script>
+<script src="data/products.js"></script>
+<script src="data/calculator.js"></script>
+<script src="data/value.js"></script>
 <script src="app.js"></script>
 <script>
 loadArtifact().then(A => {

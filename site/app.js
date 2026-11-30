@@ -1,5 +1,6 @@
-/* Общий код сайта: загрузка артефакта, форматирование, графики, сценарий.
-   Сайт ничего не оценивает: все числа — из model/artifact.json (или window.ARTIFACT из artifact.js). */
+/* Общий код сайта: загрузка данных, шапка и подвал, форматирование, графики.
+   Сайт ничего не оценивает: все числа — из site/data/*.js, которые собирает src/export_artifact.py из того же
+   model/artifact.json (D24). Каждая страница подключает site/data/core.js и файл своего раздела. */
 
 const C = { carrot: "#F26B1D", steppe: "#5AAEE8", grey: "#3A4856", ink: "#E9EDF1", line: "#243241", grid: "#18232F", axis: "#4A5A6A", band: "#132536", bandText: "#8CC8F0" };
 const NS = "http://www.w3.org/2000/svg";
@@ -14,8 +15,17 @@ function put(id, text) { const e = $(id); if (e) e.textContent = text; }
 function putAll(cls, text) { document.querySelectorAll("." + cls).forEach(e => e.textContent = text); }
 
 function loadArtifact() {
-  if (window.ARTIFACT) return Promise.resolve(window.ARTIFACT);
-  return fetch("../model/artifact.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  if (!window.DATA || !window.DATA.meta) return Promise.reject(new Error("нет site/data/core.js"));
+  fillShell(window.DATA);
+  return Promise.resolve(window.DATA);
+}
+function dmy(iso) { const [y, m, d] = iso.split("-"); return d ? `${d}.${m}.${y}` : `${m}.${y}`; }
+function monthName(iso) { const [y, m] = iso.split("-"); return MONTHS[+m - 1] + " " + y; }
+/* Шапка и подвал одинаковые на всех страницах; даты — из core */
+function fillShell(A) {
+  putAll("v-thru", monthName(A.meta.data_through));
+  putAll("v-frozen", dmy(A.meta.frozen));
+  putAll("v-built", dmy(A.meta.built));
 }
 function showLoadError() {
   const m = document.querySelector("main");
@@ -100,16 +110,19 @@ function shockToThreshold(A) {
 
 function redraw(fn) { let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fn, 150); }); }
 
-/* ---------- Липкий сюжет: один график сезонов, меняется по шагам ---------- */
+/* ---------- Скролл-история главной: один график сезонов, 5 шагов ----------
+   1 — каждая весна дорожает; 2 — порог; 3 — прогноз 2027 и интервал «8 из 10»; 4 — осторожная оценка (q75) против
+   порога — решение; 5 — 2022: чего модель не видит (прогноз сезона из января против факта). */
 function Stage(svg, A) {
-  const S = A.seasons, D = A.decision;
-  const items = S.map(s => ({ key: s.year, label: "’" + String(s.year).slice(2), v: s.growth }))
+  const S = A.seasons, D = A.decision, miss = A.headline.miss_2022;
+  const items = S.map(s => ({ key: s.year, label: "’" + String(s.year).slice(2), v: s.growth, exact: s.growth_exact }))
     .concat([{ key: 2027, label: "’27", v: 0 }]);
   const W = () => widthOf(svg);
-  let nodes = null, ref, refT, ann, H, L = 30, R = 8, T = 22, B = 28, hi = Math.max(...S.map(s => s.growth)) * 1.1;
+  const hi = Math.max(...S.map(s => s.growth), D.janapr_hi80) * 1.08;
+  let nodes = null, ref, refT, ann, whisk, q75m, missM, H, L = 30, R = 8, T = 22, B = 28;
   function build() {
     svg.innerHTML = "";
-    const w = W(); H = w < 520 ? 240 : 360;
+    const w = W(); H = w < 520 ? 210 : 380;
     svg.setAttribute("viewBox", `0 0 ${w} ${H}`);
     const y = v => T + (hi - v) / hi * (H - T - B);
     for (let t = 0; t <= hi; t += 2) {
@@ -122,34 +135,50 @@ function Stage(svg, A) {
       r.style.y = y(0) + "px"; r.style.height = "0px"; r.style.fill = C.steppe;
       if (bw >= 22 || i % 2 === 0 || it.key === 2027)
         el("text", { x: L + i * bw + bw / 2, y: H - B + 16, "text-anchor": "middle", style: "font-size:11px" + (it.key === 2027 ? ";fill:#fff;font-weight:600" : "") }, svg, it.label);
-      return { r, it, y };
+      return { r, it, y, cx: L + i * bw + bw / 2, bw };
     });
     el("line", { x1: L, x2: w - R, y1: y(0), y2: y(0), stroke: C.axis }, svg);
     ref = el("line", { x1: L, x2: w - R, y1: y(D.threshold), y2: y(D.threshold), stroke: C.carrot, "stroke-dasharray": "6 5", "stroke-width": 1.6, opacity: 0 }, svg);
     refT = el("text", { x: L + 6, y: y(D.threshold) - 7, "text-anchor": "start", opacity: 0, style: "font-size:12px;font-weight:600;fill:" + C.carrot }, svg, "порог " + pct(D.threshold, 2));
-    ann = el("text", { x: 0, y: 0, opacity: 0, "text-anchor": "middle", style: "font-size:12px;font-weight:700;fill:#fff" }, svg, "");
+    const n27 = nodes[nodes.length - 1];
+    whisk = el("g", { opacity: 0 }, svg);
+    el("line", { x1: n27.cx, x2: n27.cx, y1: y(D.janapr_hi80), y2: y(D.janapr_lo80), stroke: "#fff", "stroke-width": 1.5 }, whisk);
+    [D.janapr_lo80, D.janapr_hi80].forEach(v => el("line", { x1: n27.cx - n27.bw * .3, x2: n27.cx + n27.bw * .3, y1: y(v), y2: y(v), stroke: "#fff", "stroke-width": 1.5 }, whisk));
+    q75m = el("g", { opacity: 0 }, svg);
+    el("line", { x1: n27.cx - n27.bw * .45, x2: n27.cx + n27.bw * .45, y1: y(D.janapr_q75), y2: y(D.janapr_q75), stroke: C.carrot, "stroke-width": 3 }, q75m);
+    const n22 = nodes.find(n => n.it.key === 2022);
+    missM = el("g", { opacity: 0 }, svg);
+    if (n22 && miss) {
+      el("line", { x1: n22.cx - n22.bw * .5, x2: n22.cx + n22.bw * .5, y1: y(miss.forecast), y2: y(miss.forecast), stroke: "#fff", "stroke-width": 2.5, "stroke-dasharray": "3 2" }, missM);
+      el("text", { x: n22.cx + n22.bw * .7, y: y(miss.forecast) + 4, "text-anchor": "start", style: "font-size:12px;font-weight:700;fill:#fff" }, missM, "ждали " + pct(miss.forecast, 1));
+    }
+    ann = el("text", { x: 0, y: 0, opacity: 0, "text-anchor": "end", style: "font-size:12px;font-weight:700;fill:#fff" }, svg, "");
   }
   function set(step) {
     if (!nodes) build();
     const y = nodes[0].y;
     nodes.forEach(({ r, it }) => {
       let v = it.v, fill = C.steppe, op = 1;
-      if (it.key === 2027) { v = step >= 5 ? D.janapr_q75 : step >= 4 ? D.janapr_forecast : 0; fill = step >= 5 ? C.carrot : "#fff"; }
-      else if (step >= 2 && v > D.threshold) fill = C.carrot;
-      if (step === 3 && it.key !== 2022) op = .25;
-      if (step >= 4 && it.key !== 2027) op = .35;
+      if (it.key === 2027) { v = step >= 3 ? D.janapr_forecast : 0; fill = "#fff"; }
+      else if (step >= 2 && it.exact > D.threshold_exact) fill = C.carrot;   // точные значения: 2019 = порогу
+      if (step >= 3 && step <= 4 && it.key !== 2027) op = .3;
+      if (step === 5 && it.key !== 2022) op = .25;
       r.style.y = Math.min(y(v), y(0)) + "px";
       r.style.height = Math.abs(y(v) - y(0)) + "px";
       r.style.fill = fill; r.style.opacity = op;
     });
     const showRef = step >= 2;
     ref.setAttribute("opacity", showRef ? 1 : 0); refT.setAttribute("opacity", showRef ? 1 : 0);
-    const target = step === 3 ? 2022 : step >= 4 ? 2027 : null;
-    if (target) {
-      const n = nodes.find(n => n.it.key === target), x = +n.r.getAttribute("x") + +n.r.getAttribute("width") / 2;
-      const v = target === 2022 ? n.it.v : step >= 5 ? D.janapr_q75 : D.janapr_forecast;
-      ann.setAttribute("x", Math.min(x, W() - 30)); ann.setAttribute("y", y(v) - 8); ann.textContent = pct(v, target === 2022 ? 1 : 2);
-      ann.setAttribute("opacity", 1);
+    whisk.setAttribute("opacity", step === 3 ? 1 : 0);
+    q75m.setAttribute("opacity", step === 4 ? 1 : 0);
+    missM.setAttribute("opacity", step === 5 ? 1 : 0);
+    const n27 = nodes[nodes.length - 1], n22 = nodes.find(n => n.it.key === 2022);
+    const lab = step === 3 ? [n27, D.janapr_forecast, pct(D.janapr_forecast, 2)]
+      : step === 4 ? [n27, D.janapr_q75, pct(D.janapr_q75, 2) + " — осторожная оценка"]
+      : step === 5 && n22 ? [n22, n22.it.v, "факт " + pct(n22.it.v, 1)] : null;
+    if (lab) {
+      ann.setAttribute("x", lab[0].cx - lab[0].bw * .6); ann.setAttribute("y", y(lab[1]) - 6);
+      ann.textContent = lab[2]; ann.setAttribute("opacity", 1);
     } else ann.setAttribute("opacity", 0);
   }
   return { set, rebuild: () => { nodes = null; } };

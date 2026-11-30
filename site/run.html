@@ -8,16 +8,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Разделы сайта">
-  <div class="wrap">
-    <a class="brand" href="index.html">Межсезонье</a>
-    <a class="nav" href="index.html">Главное</a>
-    <a class="nav" href="forecast.html">Прогноз и точность</a>
-    <a class="nav" href="methods.html">Методы и ограничения</a>
-    <a class="nav" href="run.html" aria-current="page">Запустить самому</a>
-  </div>
-</nav>
-<main class="wrap doc">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-nav">
+  <nav class="wrap" aria-label="Разделы сайта">
+    <span class="brand-block"><a class="brand" href="index.html">Межсезонье</a><span class="nav-meta">данные по <span class="v-thru">…</span> · прогноз заморожен <span class="v-frozen">…</span></span></span>
+    <a class="nav" href="index.html">Главная</a>
+    <a class="nav" href="forecast.html">Прогноз</a>
+    <a class="nav" href="products.html">Продукты</a>
+    <a class="nav" href="calculator.html">Калькулятор</a>
+    <a class="nav" href="value.html">Ценность</a>
+    <a class="nav" href="methods.html">Методы</a>
+  </nav>
+</header>
+<main id="main" class="wrap doc">
 <header class="page-head">
 <h1>Запустить самому</h1>
 <p class="en"><i>English summary.</i> clone the repository, create a virtual environment, install requirements, run <code>make update</code> to rebuild everything from raw data to the site, and <code>make serve</code> to view it locally.</p>
@@ -48,7 +51,7 @@ make serve                       # открыть http://localhost:8000/site/</c
 <tr><td><code>src/diagnostics.py</code></td><td>Ljung–Box и др., выбор модели по правилу</td><td><code>diagnostics.csv</code></td></tr>
 <tr><td><code>src/export_artifact.py</code></td><td>собирает всё, что показывает сайт</td><td><code>model/artifact.json</code></td></tr>
 </tbody></table></div>
-<p>Сайт ничего не считает сам: он только читает <code>model/artifact.json</code>. Слайдер повторяет формулу модели с коэффициентами из артефакта.</p>
+<p>Сайт ничего не оценивает сам: все числа — из <code>model/artifact.json</code>, который <code>src/export_artifact.py</code> раскладывает по страницам в <code>site/data/*.js</code> (каждая страница грузит <code>core.js</code> и свой раздел). Калькулятор пересчитывает в браузере ту же формулу, что <code>src/calculator.py</code>.</p>
 
 <h2>4. Как обновить, когда вышли новые данные</h2>
 <ol>
@@ -61,6 +64,15 @@ make serve                       # открыть http://localhost:8000/site/</c
 <p>Список из 10 опубликованных проверок — <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/tests/acceptance.md">tests/acceptance.md</a>.</p>
 <p>Код: <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">github.com/tasmagambetovamaira-commits/food-risk-almaty</a>. Данные для скачивания: <a href="../model/artifact.json" download>artifact.json</a>, <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/data/processed/monthly.csv">monthly.csv</a></p>
 </main>
-<footer class="site-foot"><div class="wrap"><p><a href="index.html">На главную</a></p></div></footer>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Проект курса «Анализ данных и экономическое прогнозирование», KBTU Business School, 2026. Команда: Майра, Айтуар.</p>
+    <p>Данные по <span class="v-thru">…</span>; прогноз на ноябрь заморожен <span class="v-frozen">…</span>; сборка <span class="v-built">…</span>. Источники: БНС АСПиР РК («Талдау»), МСХ РК, FAO, Национальный Банк РК.</p>
+    <p><a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty">Код и данные на GitHub</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/ledger/evidence_ledger.csv">откуда каждое число</a> · <a href="https://github.com/tasmagambetovamaira-commits/food-risk-almaty/blob/main/model/model_card.md">карточка модели</a> · <a href="run.html">запустить самому</a> · <a href="../model/artifact.json" download>все данные сайта</a></p>
+  </div>
+</footer>
+<script src="data/core.js"></script>
+<script src="app.js"></script>
+<script>loadArtifact().catch(showLoadError);</script>
 </body>
 </html>

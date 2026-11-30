@@ -9,16 +9,16 @@
 | 2 | Сырые данные не изменены | `git status data/raw` после `make update` | нет изменений |
 | 3 | Нет утечки будущего | `python src/backtest.py` и `python src/backtest_models.py` | строка «Тест на утечку пройден» |
 | 4 | Артефакт согласован с пререгистрацией | `python src/export_artifact.py` | assert не падает (ноябрь 2026 = 0,82 при данных по 2026-10) |
-| 5 | Сайт читает только артефакт | `grep -n "fetch(" site/index.html` | единственный fetch — `../model/artifact.json` |
+| 5 | Сайт читает только артефакт | `python tests/check_site.py`, часть 2; `grep -n "fetch(" site/*.html site/app.js` | дробных чисел вне артефакта нет; fetch нет — данные только из `site/data/*.js`, которые `src/export_artifact.py` собирает из `model/artifact.json` (D24) |
 | 6 | Публичный URL открывается | ссылка в README | страница загружается, 7 блоков истории видны |
 | 7 | Телефон | DevTools, ширина 360 px | нет горизонтальной прокрутки, подписи графиков читаются |
-| 8 | Скорость | Lighthouse / вкладка Network | загрузка < 3 с; страница + артефакт < 100 КБ |
+| 8 | Скорость и размер | `python tests/check_site.py`, часть 1; вкладка Network | загрузка < 3 с; каждая страница вместе со своими данными (html + style.css + app.js + data/core.js + свой раздел) ≤ 100 КБ; внешние шрифты не считаются |
 | 9 | Доступность | осмотр кода | у каждого графика `<title>` (alt-текст); палитра Okabe–Ito |
 | 10 | Трассировка числа | взять 4,88% и 0,82% с сайта | находятся в ledger, prereg.md и outputs/*.csv |
 | 11 | (объявляется на Update Drill) | | |
 | 12 | (объявляется на Update Drill) | | |
 
-**Проверка №8 — состояние на 30.11.2026: не проходит.** После шага 6: главная страница = 127 КБ (index.html 21 +
+**Проверка №8 — история размеров** (до шага 9 сайт грузил единый `site/artifact.js`; с шага 9 он удалён и заменён `site/data/*.js` по страницам, D24 — актуальный размер даёт `python tests/check_site.py`). **Состояние на 30.11.2026 до шага 9: не проходит.** После шага 6: главная страница = 127 КБ (index.html 21 +
 style.css 12 + app.js 9 + site/artifact.js 85). После шага 7 (разделы prices_tenge, calculator, потери и S*): index.html 22 КБ +
 style.css 13 + app.js 16 + site/artifact.js 96 = **147 КБ** (`model/artifact.json` — 121 КБ). Не урезаем.
 После шага 8 (разделы scenarios, harvest, cities): index.html 22 + style.css 13 + app.js 16 + site/artifact.js 110 =
