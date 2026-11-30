@@ -6870,6 +6870,14 @@
    "why": "каждая страница грузит только свои данные; все числа — из артефакта",
    "changes_conclusion": "нет",
    "where": "DECISIONS.md"
+  },
+  {
+   "id": "D25",
+   "kind": "решение",
+   "what": "Reality Check ноября: протокол до факта, скрипт разбора, репетиция на октябре",
+   "why": "ошибка разбирается по правилам, записанным до публикации факта",
+   "changes_conclusion": "нет: модель, порог и правило из одной точки не меняются",
+   "where": "DECISIONS.md; prereg/reality_check_protocol.md"
   }
  ],
  "data_problems": [
@@ -7029,6 +7037,18 @@
   "loss_under": 3,
   "loss_over": 1,
   "min_past_errors": 24
+ },
+ "reality_check": {
+  "month": "2026-11",
+  "protocol": "prereg/reality_check_protocol.md",
+  "actual": null,
+  "expected": {
+   "date": "2026-12-08",
+   "release": "Индекс потребительских цен и производные показатели в Республике Казахстан (электронная таблица)",
+   "basis": "Отчётный месяц в календаре не указан; что это ноябрь — наш вывод: таблица ежемесячная и выходит в следующем месяце",
+   "url": "https://stat.gov.kz/ru/release-calendar/?date=8.12.2026",
+   "checked": "2026-11-30"
+  }
  },
  "headline": {
   "value_nov": {

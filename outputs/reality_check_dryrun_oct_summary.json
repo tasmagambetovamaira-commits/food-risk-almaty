@@ -1,0 +1,83 @@
+{
+ "month": "2026-10",
+ "dry_run": true,
+ "run_date": "2026-11-30",
+ "protocol": "prereg/reality_check_protocol.md",
+ "files": {
+  "food": "taldau_cpi_food_almaty_monthly_2026-11-29.json",
+  "potato": "taldau_cpi_potato_monthly_2026-11-22.xls",
+  "onion": "taldau_cpi_onion_monthly_2026-11-22.xls",
+  "carrot": "taldau_cpi_carrot_monthly_2026-11-22.xls",
+  "cabbage": "taldau_cpi_cabbage_monthly_2026-11-22.xls"
+ },
+ "facts": {
+  "food_rk": 0.2,
+  "food_almaty": 0.4,
+  "potato_almaty": 6.1,
+  "onion_almaty": -2.9,
+  "carrot_almaty": -2.3,
+  "cabbage_almaty": 21.8
+ },
+ "threshold": 4.88,
+ "revisions": 0,
+ "revision_notes": [
+  {
+   "series": "food",
+   "region": "rk",
+   "old_file": "taldau_cpi_food_monthly_2026-11-22.xls",
+   "new_file": "taldau_cpi_food_almaty_monthly_2026-11-29.json",
+   "months_compared": 189,
+   "revised": 0,
+   "missing_in_new": ""
+  },
+  {
+   "series": "food",
+   "region": "almaty",
+   "old_file": "taldau_cpi_food_monthly_2026-11-22.xls",
+   "new_file": "taldau_cpi_food_almaty_monthly_2026-11-29.json",
+   "months_compared": 189,
+   "revised": 0,
+   "missing_in_new": ""
+  },
+  {
+   "series": "potato",
+   "region": "almaty",
+   "note": "предыдущего файла нет — сравнивать не с чем"
+  },
+  {
+   "series": "onion",
+   "region": "almaty",
+   "note": "предыдущего файла нет — сравнивать не с чем"
+  },
+  {
+   "series": "carrot",
+   "region": "almaty",
+   "note": "предыдущего файла нет — сравнивать не с чем"
+  },
+  {
+   "series": "cabbage",
+   "region": "almaty",
+   "note": "предыдущего файла нет — сравнивать не с чем"
+  }
+ ],
+ "fx": {
+  "file": "nbk_usd_rub_kzt_daily_2026-11-22.xlsx",
+  "last_date": "2026-11-20",
+  "status": "есть",
+  "change_pct": 0.2,
+  "trigger": false
+ },
+ "triggers": {
+  "fact_above_hi80": false,
+  "fx_weaker_10pct": false
+ },
+ "season_after_fact": {
+  "season": "2027-01…2027-04",
+  "data_through": "2026-10",
+  "point": 4.2053,
+  "lo80": 3.8058,
+  "hi80": 6.8877,
+  "q75": 5.7845,
+  "n_seasons": 12
+ }
+}

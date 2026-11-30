@@ -275,13 +275,44 @@ def r_(x, n=2):
     return None if pd.isna(x) else round(float(x), n)
 
 
+# ---------------------------------------------------------------- шаг 10: Reality Check (D25)
+RC_TAG = "nov2026"     # только настоящий разбор; репетиция (outputs/reality_check_dryrun_*) на сайт не попадает
+
+
+def reality_check_section():
+    """Раздел Reality Check: пока факта нет — ожидаемая дата публикации из календаря БНС; после
+    src/reality_check_run.py — факт, ошибка, попадание в интервал, ранг и версия прогноза сезона после факта."""
+    cal = pd.read_csv("docs/sources/bns_release_calendar.csv").iloc[0]
+    out = {"month": str(cal.reporting_month), "protocol": "prereg/reality_check_protocol.md", "actual": None,
+           "expected": {"date": cal.release_date, "release": cal.release, "basis": cal.reporting_month_basis,
+                        "url": cal.url, "checked": cal.checked}}
+    f = Path(f"outputs/reality_check_{RC_TAG}.csv")
+    if not f.exists():
+        return out
+    t = pd.read_csv(f)
+    summ = json.loads(Path(f"outputs/reality_check_{RC_TAG}_summary.json").read_text(encoding="utf-8"))
+    sv = pd.read_csv(f"outputs/reality_check_{RC_TAG}_season.csv")
+    num = ["point", "lo80", "hi80", "fact", "error", "loss"]
+    out["actual"] = {"almaty": summ["facts"].get("food_almaty"), "rk": summ["facts"].get("food_rk")}
+    out["rows"] = [{**{k: row[k] for k in ["block", "series", "series_ru", "region", "model", "role"] if pd.notna(row[k])},
+                    **{k: r(row[k]) for k in num}, "hit": bool(row["hit"]), "ranked": bool(row["ranked"]),
+                    "useful": None if pd.isna(row["useful_by_rule"]) else bool(row["useful_by_rule"]),
+                    "rank_abs": r(row["rank_abs"], 0), "rank_loss": r(row["rank_loss"], 0), "rank_ref": r(row["rank_ref"], 0)}
+                   for row in t.to_dict("records")]
+    out["season"] = [{"version": v.version, "data_through": v.data_through, "point": r(v.point), "q75": r(v.q75),
+                      "threshold": r(v.threshold), "above": bool(v.above_threshold_q75)} for v in sv.itertuples()]
+    out.update(run_date=summ["run_date"], revisions=summ["revisions"], triggers=summ["triggers"], fx=summ["fx"],
+               postmortem="prereg/reality_check_postmortem.md")
+    return out
+
+
 # ---------------------------------------------------------------- шаг 9: данные сайта по страницам (D24)
 FROZEN_DATE = "2026-11-27"        # дата заморозки прогноза на ноябрь 2026 (prereg/prereg.md, §2)
 SITE_DATA = Path("site/data")
 # Каждая страница грузит core + свой раздел; model/artifact.json остаётся полным (для проверок и скачивания).
 PAGE_KEYS = {
     "core": ["meta", "decision", "seasons", "profile", "items", "items_def", "forecast", "model", "season_errors", "prereg", "headline"],
-    "forecast": ["quality_h1", "nowcast", "scenarios", "models_compare", "season_path"],
+    "forecast": ["quality_h1", "nowcast", "scenarios", "models_compare", "season_path", "reality_check"],
     "products": ["item_forecasts", "ifpa_latest", "prices_tenge", "harvest", "nowcast", "products_extra"],
     "calculator": ["calculator"],
     "value": ["decision_value", "cities", "ifpa_signal_brief"],
@@ -510,6 +541,7 @@ def main():
 
     art["meta"]["frozen"] = FROZEN_DATE
     art.update(site_extras(art, fc))
+    art["reality_check"] = reality_check_section()
     art["headline"] = headline(art)
 
     OUT.parent.mkdir(exist_ok=True)

@@ -27,4 +27,14 @@ artifact:
 serve:
 	$(PY) -m http.server 8000
 
-.PHONY: update artifact serve
+# Reality Check ноября 2026 (протокол prereg/reality_check_protocol.md, D25): скачивает факт; если ноября ещё нет —
+# «Ноябрь ещё не опубликован», ничего не меняется; если есть — свежие курсы НБРК (src/download_nbk.py), разбор,
+# черновик постмортема и make update
+reality-check:
+	$(PY) src/reality_check_run.py
+
+# Генеральная репетиция на октябре 2026 (без сети; сайт, prereg и постмортем не трогает)
+reality-check-dry:
+	$(PY) src/reality_check_run.py --dry-run-month 2026-10
+
+.PHONY: update artifact serve reality-check reality-check-dry

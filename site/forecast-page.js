@@ -58,6 +58,33 @@ loadArtifact().then(A => {
   tpr.insertAdjacentHTML("beforeend", `<tr><td>Наукаст по недельным ценам <span class="tag-exp">экспериментально</span></td>` +
     `<td>${pct(nb.point, 2)}</td><td>${num(nb.lo80, 2)} … ${num(nb.hi80, 2)} <small class="muted">условно</small></td><td>—</td></tr>`);
 
+  // 2а. Факт ноября: появляется, когда src/reality_check_run.py записал разбор (протокол prereg/reality_check_protocol.md)
+  const RC = A.reality_check;
+  if (!RC.actual) {
+    put("rcWaitText", `Факт за ${monthName(RC.month)} ещё не опубликован. По календарю БНС таблица «${RC.expected.release}» выходит ${dmy(RC.expected.date)}. ` +
+      `${RC.expected.basis} (календарь проверен ${dmy(RC.expected.checked)}). Как будет разобрана ошибка, записано заранее: ${RC.protocol}. Замороженные числа выше не меняются.`);
+  } else {
+    $("rcWait").hidden = true; $("rcFact").hidden = false;
+    const main = RC.rows.find(x => x.block === "food_almaty" && x.model === "ar1_seasonal");
+    put("rcLead", `Факт: цены на продукты в Алматы за ${monthName(RC.month)} ${main.fact >= 0 ? "выросли" : "снизились"} на ${pct(Math.abs(main.fact), 1)}. Замороженный прогноз — ${pct(main.point, 2)} ` +
+      `[${num(main.lo80, 2)}; ${num(main.hi80, 2)}]: факт ${main.hit ? "внутри интервала — согласуется с моделью" : "вне интервала — причина разбирается по списку из протокола"}. ` +
+      `Ошибка ${num(main.error, 2)} п.п. (${main.error > 0 ? "модель недооценила рост" : "модель переоценила рост"}). Одна точка мало говорит о качестве модели.`);
+    const reg = { almaty: "Алматы", rk: "Казахстан" };
+    const label = x => x.block === "veg" ? `${x.series_ru}: ${MODEL_RU.bridge_veg}${x.useful ? "" : " — только для справки"}`
+      : `Продукты, ${reg[x.region]}: ${MODEL_RU[x.model] || x.model}${x.model === "ar1_seasonal" ? " — основная, заморожена" : ""}${x.ranked ? "" : " (экспериментально)"}`;
+    const place = x => x.ranked ? `${x.rank_abs}-е из 4` : (x.rank_ref ? `вне зачёта (было бы ${x.rank_ref}-м)` : "—");
+    $("tRCFact").querySelector("tbody").innerHTML = RC.rows.map(x =>
+      `<tr class="${x.block === "food_almaty" && x.model === "ar1_seasonal" ? "ours" : ""}"><td>${label(x)}</td><td>${pct(x.point, 2)}</td>` +
+      `<td>${num(x.lo80, 2)} … ${num(x.hi80, 2)}</td><td>${pct(x.fact, 1)}</td><td>${num(x.error, 2)}</td><td>${x.hit ? "да" : "нет"}</td>` +
+      `<td>${num(x.loss, 2)}</td><td>${place(x)}</td></tr>`).join("");
+    const fz = RC.season.find(v => v.version === "frozen"), nw = RC.season.find(v => v.version === "after_fact");
+    put("rcSeasonLead", `Прогноз весны пересчитан с учётом факта как новая версия; замороженная версия остаётся. Модель, порог и правило решения из одной точки не меняются.`);
+    $("tRCSeason").querySelector("tbody").innerHTML = [[fz, "замороженная"], [nw, "после факта"]].map(([v, t]) =>
+      `<tr class="${v.version === "after_fact" ? "ours" : ""}"><td>${t}</td><td>${monthName(v.data_through)}</td><td>${pct(v.point, 2)}</td><td>${pct(v.q75, 2)}</td><td>${v.above ? "да" : "нет"} (порог ${pct(v.threshold, 2)})</td></tr>`).join("");
+    put("rcNote", `Разбор посчитан ${dmy(RC.run_date)}. Пересмотров прошлых месяцев: ${RC.revisions}. ` +
+      `Курс тенге за месяц: ${RC.fx.status === "есть" ? pct(RC.fx.change_pct, 2) : "не установлено"}. Черновик разбора с выводами команды — ${RC.postmortem}.`);
+  }
+
   // 3. Наукаст корзины
   const q = Object.fromEntries(N.quality_oos.map(x => [x.model, x]));
   put("fNowLead", `По недельным ценам 10 социально значимых продуктов (${N.weeks_used}) ноябрь оценивается в ${pct(nb.point, 2)} [${num(nb.lo80, 2)}; ${num(nb.hi80, 2)}]. ` +

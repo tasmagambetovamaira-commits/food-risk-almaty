@@ -47,8 +47,23 @@
     <thead><tr><th>Способ прогноза</th><th>Алматы, ноябрь</th><th>В 8 случаях из 10</th><th>Казахстан (запасной ряд)</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <div class="placeholder" role="status">
-    <p><b>Факт за ноябрь и разбор ошибки</b> появятся после публикации ИПЦ за ноябрь (БНС, 8–9 декабря 2026). Замороженные числа выше не меняются.</p>
+  <div class="placeholder" role="status" id="rcWait">
+    <p id="rcWaitText">…</p>
+  </div>
+  <div id="rcFact" hidden>
+    <h3>Факт и ошибка</h3>
+    <p id="rcLead">…</p>
+    <div class="table-wrap"><table id="tRCFact">
+      <thead><tr><th>Ряд и способ</th><th>Прогноз</th><th>В 8 случаях из 10</th><th>Факт</th><th>Ошибка, п.п.</th><th>Факт внутри интервала?</th><th>Потеря 3:1</th><th>Место по ошибке</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3>Прогноз весны после факта</h3>
+    <p id="rcSeasonLead">…</p>
+    <div class="table-wrap"><table id="tRCSeason">
+      <thead><tr><th>Версия</th><th>Данные по</th><th>Прогноз роста январь–апрель</th><th>Осторожная оценка</th><th>Выше порога?</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="muted" id="rcNote">…</p>
   </div>
 </section>
 
