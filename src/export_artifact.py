@@ -282,7 +282,7 @@ RC_TAG = "nov2026"     # только настоящий разбор; репе�
 def reality_check_section():
     """Раздел Reality Check: пока факта нет — ожидаемая дата публикации из календаря БНС; после
     src/reality_check_run.py — факт, ошибка, попадание в интервал, ранг и версия прогноза сезона после факта."""
-    cal = pd.read_csv("docs/sources/bns_release_calendar.csv").iloc[0]
+    cal = pd.read_csv("docs/sources/bns_release_calendar.csv").query("reporting_month == '2026-11'").iloc[0]
     out = {"month": str(cal.reporting_month), "protocol": "prereg/reality_check_protocol.md", "actual": None,
            "expected": {"date": cal.release_date, "release": cal.release, "basis": cal.reporting_month_basis,
                         "url": cal.url, "checked": cal.checked}}

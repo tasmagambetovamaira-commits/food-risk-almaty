@@ -6636,6 +6636,13 @@
    "source": "FAO, SDG indicator metadata 2.c.1 (обновлено 2024-07-29)",
    "url": "https://unstats.un.org/sdgs/metadata/files/Metadata-02-0C-01.pdf",
    "downloaded": "2026-11-29"
+  },
+  {
+   "id": "L24b",
+   "series": "Официальные курсы USD/KZT и RUB/KZT (дневные, рабочие дни после ручной выгрузки L24)",
+   "source": "Национальный Банк РК, RSS",
+   "url": "https://nationalbank.kz/rss/get_rates.cfm?fdate=ДД.ММ.ГГГГ",
+   "downloaded": "создаётся при make reality-check"
   }
  ],
  "decisions_index": [
